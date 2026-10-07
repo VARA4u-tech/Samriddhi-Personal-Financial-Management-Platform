@@ -130,7 +130,7 @@ const SEED_GOALS: SavingsGoal[] = [];
 const DEFAULT_PROFILE: Profile = {
   display_name: "",
   currency: "₹",
-  monthly_income: 90000,
+  monthly_income: 0,
   is_onboarded: false,
   tour_completed: false,
 };
