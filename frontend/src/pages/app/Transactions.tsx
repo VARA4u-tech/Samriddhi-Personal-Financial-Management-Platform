@@ -20,6 +20,7 @@ import { toast } from "sonner";
 import { AppLayout } from "@/components/AppLayout";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useTransactions, useCategories, useProfile, store } from "@/hooks/useFinanceData";
 
 const txSchema = z.object({
@@ -98,6 +99,7 @@ export default function TransactionsPage() {
   };
 
   const handleDelete = (id: string) => {
+    if (!window.confirm("Delete this transaction? This cannot be undone.")) return;
     store.deleteTransaction(id);
     toast.success("Deleted");
   };
@@ -223,6 +225,7 @@ export default function TransactionsPage() {
                 </span>
                 <button
                   onClick={() => handleDelete(t.id)}
+                  aria-label={`Delete ${t.merchant} transaction`}
                   className="opacity-100 sm:opacity-0 group-hover:opacity-100 size-7 rounded-lg hover:bg-flux-pink/20 flex flex-shrink-0 items-center justify-center text-white/30 hover:text-flux-pink transition-all"
                 >
                   <Trash2 size={14} />
@@ -370,32 +373,12 @@ function Modal({
   children: React.ReactNode;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <motion.div
-        initial={{ scale: 0.95, opacity: 0, y: 16 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.95, opacity: 0, y: 16 }}
-        transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
-        className="w-full max-w-md bg-[#111] border border-white/[0.1] rounded-2xl p-6 shadow-2xl"
-      >
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display font-semibold text-lg">{title}</h2>
-          <button
-            onClick={onClose}
-            className="size-7 rounded-full bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-white/50 hover:text-white transition-all"
-          >
-            <X size={14} />
-          </button>
-        </div>
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-[#111] border-white/10 p-6">
+        <DialogTitle className="font-display text-lg">{title}</DialogTitle>
         {children}
-      </motion.div>
-    </motion.div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
