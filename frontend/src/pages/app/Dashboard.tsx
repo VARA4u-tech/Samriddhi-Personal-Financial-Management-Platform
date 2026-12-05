@@ -85,6 +85,8 @@ export default function DashboardPage() {
     .filter((b) => b.value > 0);
   const fmt = (n: number) =>
     `${currency}${n.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+  const overBudgetCount = budgets.filter((budget) => budget.spent > budget.amount).length;
+  const monthlyNet = monthlyIncome - monthlyExpenses;
 
   return (
     <AppLayout title="Overview">
@@ -95,8 +97,31 @@ export default function DashboardPage() {
             {greeting}
             {profile.display_name ? `, ${profile.display_name}` : ""} 👋
           </h1>
-          <p className="text-white/50 text-sm mt-1">Here's your financial overview.</p>
+          <p className="text-white/70 text-sm mt-1">Here's your financial overview for {format(now, "MMMM yyyy")}.</p>
         </div>
+
+        <section aria-labelledby="monthly-insight" className="rounded-2xl border border-flux-orange/20 bg-flux-orange/[0.07] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 id="monthly-insight" className="text-xs font-semibold uppercase tracking-wider text-flux-orange">Your month at a glance</h2>
+            <p className="mt-2 font-display text-xl font-semibold text-white">
+              {thisMonthTx.length === 0
+                ? "Start tracking your finances"
+                : monthlyNet >= 0
+                  ? `${fmt(monthlyNet)} more income than expenses`
+                  : `${fmt(Math.abs(monthlyNet))} more expenses than income`}
+            </p>
+            <p className="mt-1 text-sm text-white/70">
+              {budgets.length === 0
+                ? "Create a budget to keep an eye on your spending."
+                : overBudgetCount > 0
+                  ? `${overBudgetCount} ${overBudgetCount === 1 ? "budget is" : "budgets are"} over its limit.`
+                  : "No budgets are over their limits."}
+            </p>
+          </div>
+          <Link to={budgets.length ? "/dashboard/budgets" : "/dashboard/transactions?add=1"} className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl bg-flux-orange px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-flux-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flux-orange focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:self-center">
+            {budgets.length ? "View budgets" : "Add transaction"} <ArrowUpRight size={16} />
+          </Link>
+        </section>
 
         {/* Metric cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -146,7 +171,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Cash flow area chart */}
           <div className="lg:col-span-2 rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <h2 className="font-display font-semibold text-base">Cash Flow · Last 6 Months</h2>
               <div className="flex items-center gap-4 text-xs text-white/50">
                 <span className="flex items-center gap-1.5">
