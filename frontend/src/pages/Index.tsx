@@ -20,14 +20,18 @@ import { useProfile } from "@/hooks/useFinanceData";
 gsap.registerPlugin(ScrollTrigger);
 
 const services = [
-  ["01", "Manual Budgets", "Set custom limits and track your spending manually without linking banks."],
   [
-    "02",
-    "Privacy Focused",
-    "Your data is stored locally in your browser. No remote databases.",
+    "01",
+    "Manual Budgets",
+    "Set custom limits and track your spending manually without linking banks.",
   ],
+  ["02", "Privacy Focused", "Your data is stored locally in your browser. No remote databases."],
   ["03", "Savings & Goals", "Define your targets and log your progress step-by-step."],
-  ["04", "Financial Notes", "Keep a simple personal record of income, expenses, and general notes."],
+  [
+    "04",
+    "Financial Notes",
+    "Keep a simple personal record of income, expenses, and general notes.",
+  ],
 ];
 
 const projects = [
@@ -229,7 +233,9 @@ export default function Index() {
               </h1>
 
               <p className="mt-8 max-w-xl text-lg sm:text-xl leading-relaxed text-muted-foreground">
-                A simple, privacy-focused tool for recording and organizing your personal financial information. No bank connections, just your manual notes stored locally in your browser.
+                A simple, privacy-focused tool for recording and organizing your personal financial
+                information. No bank connections, just your manual notes stored locally in your
+                browser.
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -240,7 +246,10 @@ export default function Index() {
                   {profile.is_onboarded ? "Go to Dashboard" : "Get Started"}
                   <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </button>
-                <a href="#features" className="group flex items-center gap-3 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors">
+                <a
+                  href="#features"
+                  className="group flex items-center gap-3 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+                >
                   <span className="grid size-10 place-items-center rounded-full border border-foreground/20 transition-colors group-hover:bg-foreground group-hover:text-background">
                     <ArrowDown className="size-4" />
                   </span>
@@ -337,9 +346,7 @@ export default function Index() {
                   <br />
                   <em className="font-normal">locally.</em>
                 </span>
-                <span className="text-xs uppercase tracking-[0.2em]">
-                  Absolute Privacy
-                </span>
+                <span className="text-xs uppercase tracking-[0.2em]">Absolute Privacy</span>
               </div>
             </div>
             {[
@@ -382,8 +389,8 @@ export default function Index() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <p className="max-w-5xl font-display text-[clamp(2.2rem,5.4vw,5.4rem)] font-medium leading-[0.95] tracking-[-0.045em]">
               Your financial data remains strictly on your{" "}
-              <span className="text-flux-orange">device</span> — giving you a secure, private place to record your{" "}
-              <span className="text-flux-pink">finances.</span>
+              <span className="text-flux-orange">device</span> — giving you a secure, private place
+              to record your <span className="text-flux-pink">finances.</span>
             </p>
           </div>
         </section>
@@ -452,7 +459,8 @@ export default function Index() {
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 md:grid-cols-12">
             <div className="md:col-span-7">
               <blockquote className="max-w-3xl font-display text-4xl font-medium leading-[0.95] tracking-[-0.04em] sm:text-6xl">
-                "Finally, a simple financial note-taking app that doesn't demand my bank passwords or track my every move."
+                "Finally, a simple financial note-taking app that doesn't demand my bank passwords
+                or track my every move."
               </blockquote>
               <p className="mt-8 text-sm text-muted-foreground">Alex Chen — Privacy Advocate</p>
             </div>
@@ -461,7 +469,8 @@ export default function Index() {
                 Privacy First
               </p>
               <p className="max-w-sm text-lg leading-relaxed text-muted-foreground">
-                This is not a financial tracking service. It is a simple tool for manual organization. Your data never leaves your browser's local storage.
+                This is not a financial tracking service. It is a simple tool for manual
+                organization. Your data never leaves your browser's local storage.
               </p>
             </div>
           </div>
@@ -653,10 +662,18 @@ export default function Index() {
                     Samriddhi
                   </span>
                 </span>
-                
+
                 {/* Center */}
                 <span className="font-display text-lg md:text-xl font-bold tracking-wide text-black drop-shadow-sm md:flex-1 md:text-center">
-                  Crafted & Served by <a href="https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Vara</a>
+                  Crafted & Served by{" "}
+                  <a
+                    href="https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline underline-offset-4"
+                  >
+                    Vara
+                  </a>
                 </span>
 
                 {/* Right */}

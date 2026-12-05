@@ -97,12 +97,22 @@ export default function DashboardPage() {
             {greeting}
             {profile.display_name ? `, ${profile.display_name}` : ""} 👋
           </h1>
-          <p className="text-white/70 text-sm mt-1">Here's your financial overview for {format(now, "MMMM yyyy")}.</p>
+          <p className="text-white/70 text-sm mt-1">
+            Here's your financial overview for {format(now, "MMMM yyyy")}.
+          </p>
         </div>
 
-        <section aria-labelledby="monthly-insight" className="rounded-2xl border border-flux-orange/20 bg-flux-orange/[0.07] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <section
+          aria-labelledby="monthly-insight"
+          className="rounded-2xl border border-flux-orange/20 bg-flux-orange/[0.07] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
           <div>
-            <h2 id="monthly-insight" className="text-xs font-semibold uppercase tracking-wider text-flux-orange">Your month at a glance</h2>
+            <h2
+              id="monthly-insight"
+              className="text-xs font-semibold uppercase tracking-wider text-flux-orange"
+            >
+              Your month at a glance
+            </h2>
             <p className="mt-2 font-display text-xl font-semibold text-white">
               {thisMonthTx.length === 0
                 ? "Start tracking your finances"
@@ -118,7 +128,10 @@ export default function DashboardPage() {
                   : "No budgets are over their limits."}
             </p>
           </div>
-          <Link to={budgets.length ? "/dashboard/budgets" : "/dashboard/transactions?add=1"} className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl bg-flux-orange px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-flux-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flux-orange focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:self-center">
+          <Link
+            to={budgets.length ? "/dashboard/budgets" : "/dashboard/transactions?add=1"}
+            className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl bg-flux-orange px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-flux-orange/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flux-orange focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:self-center"
+          >
             {budgets.length ? "View budgets" : "Add transaction"} <ArrowUpRight size={16} />
           </Link>
         </section>

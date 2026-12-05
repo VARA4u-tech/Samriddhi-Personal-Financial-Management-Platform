@@ -43,8 +43,9 @@ export default function ContactUs() {
                 Get in touch
               </h1>
               <p className="text-white/50 leading-relaxed max-w-md text-sm md:text-base">
-                Have questions about our open-source project? Found a bug, or want to suggest a new feature? 
-                We'd love to hear from you. Fill out the form and our community team will get back to you.
+                Have questions about our open-source project? Found a bug, or want to suggest a new
+                feature? We'd love to hear from you. Fill out the form and our community team will
+                get back to you.
               </p>
             </div>
 
@@ -64,9 +65,9 @@ export default function ContactUs() {
           {/* Right Column: Form */}
           <div className="bg-white/[0.02] border border-white/[0.05] p-6 md:p-8 rounded-[2rem] shadow-2xl relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-tr from-flux-orange/5 via-transparent to-flux-pink/5 pointer-events-none" />
-            
+
             {isSuccess ? (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12 relative z-10"
@@ -76,9 +77,10 @@ export default function ContactUs() {
                 </div>
                 <h3 className="text-xl font-bold text-white">Message Sent!</h3>
                 <p className="text-white/50 text-sm max-w-xs">
-                  Thank you for reaching out. Our team will review your message and get back to you shortly.
+                  Thank you for reaching out. Our team will review your message and get back to you
+                  shortly.
                 </p>
-                <button 
+                <button
                   onClick={() => setIsSuccess(false)}
                   className="mt-4 px-6 py-2 bg-white/10 hover:bg-white/15 text-white rounded-full transition-colors text-sm font-medium"
                 >
@@ -88,20 +90,24 @@ export default function ContactUs() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium text-white/70">Full Name</label>
-                  <input 
-                    type="text" 
+                  <label htmlFor="name" className="text-sm font-medium text-white/70">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
                     id="name"
                     required
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-flux-orange/50 focus:ring-1 focus:ring-flux-orange/50 transition-all text-sm"
                     placeholder="John Doe"
                   />
                 </div>
-                
+
                 <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-white/70">Email Address</label>
-                  <input 
-                    type="email" 
+                  <label htmlFor="email" className="text-sm font-medium text-white/70">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
                     id="email"
                     required
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-flux-orange/50 focus:ring-1 focus:ring-flux-orange/50 transition-all text-sm"
@@ -110,8 +116,10 @@ export default function ContactUs() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-sm font-medium text-white/70">Message</label>
-                  <textarea 
+                  <label htmlFor="message" className="text-sm font-medium text-white/70">
+                    Message
+                  </label>
+                  <textarea
                     id="message"
                     required
                     rows={4}
@@ -120,8 +128,8 @@ export default function ContactUs() {
                   />
                 </div>
 
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={isSubmitting}
                   className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-flux-orange to-flux-pink hover:opacity-90 text-white rounded-xl px-4 py-3.5 font-medium transition-opacity disabled:opacity-50"
                 >

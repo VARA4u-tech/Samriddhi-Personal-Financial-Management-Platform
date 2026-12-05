@@ -74,10 +74,38 @@ export default function App() {
           <Route path="/dashboard/profile" element={<ProfilePage />} />
 
           {/* Legal & Support */}
-          <Route path="/privacy-policy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
-          <Route path="/terms-and-conditions" element={<PageTransition><TermsAndConditions /></PageTransition>} />
-          <Route path="/help-center" element={<PageTransition><HelpCenter /></PageTransition>} />
-          <Route path="/contact-us" element={<PageTransition><ContactUs /></PageTransition>} />
+          <Route
+            path="/privacy-policy"
+            element={
+              <PageTransition>
+                <PrivacyPolicy />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/terms-and-conditions"
+            element={
+              <PageTransition>
+                <TermsAndConditions />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/help-center"
+            element={
+              <PageTransition>
+                <HelpCenter />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/contact-us"
+            element={
+              <PageTransition>
+                <ContactUs />
+              </PageTransition>
+            }
+          />
 
           {/* 404 */}
           <Route
