@@ -1,26 +1,24 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
 
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
 import PageTransition from "./components/PageTransition";
-import Onboarding from "./pages/Onboarding";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsAndConditions from "./pages/TermsAndConditions";
-import HelpCenter from "./pages/HelpCenter";
-import ContactUs from "./pages/ContactUs";
-
-// App pages — no auth guard, direct access
-import DashboardPage from "./pages/app/Dashboard";
-import TransactionsPage from "./pages/app/Transactions";
-import BudgetsPage from "./pages/app/Budgets";
-import CategoriesPage from "./pages/app/Categories";
-import RecurringPage from "./pages/app/RecurringExpenses";
-import SavingsGoalsPage from "./pages/app/SavingsGoals";
-import ReportsPage from "./pages/app/Reports";
-import ProfilePage from "./pages/app/Profile";
+const Index = lazy(() => import("./pages/Index"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Onboarding = lazy(() => import("./pages/Onboarding"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+const HelpCenter = lazy(() => import("./pages/HelpCenter"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const DashboardPage = lazy(() => import("./pages/app/Dashboard"));
+const TransactionsPage = lazy(() => import("./pages/app/Transactions"));
+const BudgetsPage = lazy(() => import("./pages/app/Budgets"));
+const CategoriesPage = lazy(() => import("./pages/app/Categories"));
+const RecurringPage = lazy(() => import("./pages/app/RecurringExpenses"));
+const SavingsGoalsPage = lazy(() => import("./pages/app/SavingsGoals"));
+const ReportsPage = lazy(() => import("./pages/app/Reports"));
+const ProfilePage = lazy(() => import("./pages/app/Profile"));
 
 export default function App() {
   const location = useLocation();
@@ -44,6 +42,7 @@ export default function App() {
         }}
       />
       <AnimatePresence mode="wait">
+        <Suspense fallback={<div role="status" className="flex min-h-screen items-center justify-center bg-background text-sm text-foreground/70">Loading page…</div>}>
         <Routes location={location} key={location.pathname}>
           {/* Landing */}
           <Route
@@ -117,6 +116,7 @@ export default function App() {
             }
           />
         </Routes>
+        </Suspense>
       </AnimatePresence>
     </>
   );
