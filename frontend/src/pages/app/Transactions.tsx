@@ -44,6 +44,7 @@ export default function TransactionsPage() {
   const [showModal, setShowModal] = useState(false);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<"all" | "income" | "expense">("all");
+  const selectedTransactionId = new URLSearchParams(location.search).get("transaction");
 
   const fmt = (n: number) =>
     `${currency}${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
@@ -83,6 +84,16 @@ export default function TransactionsPage() {
       navigate(location.pathname, { replace: true });
     }
   }, [location.pathname, location.search, navigate]);
+
+  useEffect(() => {
+    if (!selectedTransactionId) return;
+    setSearch("");
+    setTypeFilter("all");
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(`transaction-${selectedTransactionId}`)?.scrollIntoView({ block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selectedTransactionId]);
 
   const onSubmit = (data: TxForm) => {
     store.addTransaction({
@@ -167,15 +178,19 @@ export default function TransactionsPage() {
               </div>
               <div>
                 <p className="text-white font-medium text-lg">
-                  {search ? "No results found" : "No transactions yet"}
+                  {search || typeFilter !== "all" ? "No matching transactions" : "No transactions yet"}
                 </p>
                 <p className="text-white/40 text-sm mt-1 max-w-sm">
-                  {search
-                    ? "Try adjusting your search query."
+                  {search || typeFilter !== "all"
+                    ? "Try adjusting your search or filters."
                     : "Start tracking your finances by adding your first transaction."}
                 </p>
               </div>
-              {!search && (
+              {(search || typeFilter !== "all") ? (
+                <button onClick={() => { setSearch(""); setTypeFilter("all"); }} className="rounded-xl border border-white/20 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flux-orange">
+                  Clear filters
+                </button>
+              ) : (
                 <button
                   onClick={() => setShowModal(true)}
                   className="mt-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-flux-orange to-flux-pink text-white text-sm font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity"
@@ -188,10 +203,11 @@ export default function TransactionsPage() {
             filtered.map((t, i) => (
               <motion.div
                 key={t.id}
+                id={`transaction-${t.id}`}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.02 }}
-                className="flex items-center sm:grid sm:grid-cols-[1fr_auto_auto_auto] gap-3 sm:gap-4 px-4 py-3.5 border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors group last:border-0"
+                className={`flex items-center sm:grid sm:grid-cols-[1fr_auto_auto_auto] gap-3 sm:gap-4 px-4 py-3.5 border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors group last:border-0 ${selectedTransactionId === t.id ? "bg-flux-orange/10 ring-1 ring-inset ring-flux-orange/40" : ""}`}
               >
                 <div className="flex flex-1 items-center gap-3 min-w-0">
                   <div
