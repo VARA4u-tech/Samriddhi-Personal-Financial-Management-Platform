@@ -207,7 +207,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden min-w-0 relative z-10">
+      <main className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 relative z-10">
         {/* Top header */}
         <header className="h-16 lg:h-20 flex-shrink-0 flex items-center justify-between px-5 lg:px-10 z-10 relative">
           <div className="flex items-center gap-4">
@@ -236,6 +236,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             </button>
             <button
               onClick={() => setSearchOpen(true)}
+              aria-label="Search transactions"
               className="sm:hidden size-9 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white transition-colors backdrop-blur-md"
             >
               <Search size={16} />
@@ -249,6 +250,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 <DropdownMenuTrigger asChild>
                   <button
                     data-tour="tour-profile"
+                    aria-label="Open profile menu"
                     className="size-9 rounded-full bg-gradient-to-tr from-flux-violet to-flux-pink flex items-center justify-center text-xs font-bold text-white shadow-inner flex-shrink-0 outline-none overflow-hidden"
                   >
                     {profile.avatar ? (
@@ -281,7 +283,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
         </header>
 
         {/* Scrollable page content */}
-        <div className="flex-1 overflow-y-auto scrollbar-hide pb-24 lg:pb-10 relative">
+        <div className="flex-1 overflow-y-auto scrollbar-hide pb-[calc(9rem+env(safe-area-inset-bottom))] lg:pb-10 relative">
           <div className="lg:pr-8">
             <AnimatePresence mode="wait">
               <motion.div
@@ -302,7 +304,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             aria-label="Add transaction"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="fixed z-50 bottom-[6.75rem] right-4 flex size-14 items-center justify-center rounded-full bg-gradient-to-r from-flux-orange to-flux-pink text-white shadow-[0_4px_20px_rgba(255,123,0,0.4)] transition-shadow hover:shadow-[0_4px_30px_rgba(255,123,0,0.6)] lg:bottom-10 lg:right-10"
+            className="fixed z-50 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] right-4 flex size-14 items-center justify-center rounded-full bg-flux-orange text-black shadow-[0_4px_20px_rgba(255,123,0,0.4)] transition-shadow hover:shadow-[0_4px_30px_rgba(255,123,0,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:bottom-10 lg:right-10"
           >
             <Plus size={24} strokeWidth={2.5} />
           </motion.button>
@@ -319,6 +321,8 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               <Link
                 key={to}
                 to={to}
+                aria-label={label}
+                aria-current={active ? "page" : undefined}
                 data-tour={tourId}
                 className="relative z-10 flex-1 flex flex-col items-center justify-center gap-1 h-14"
               >
