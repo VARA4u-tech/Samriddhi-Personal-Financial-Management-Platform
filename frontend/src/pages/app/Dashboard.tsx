@@ -135,9 +135,9 @@ export default function DashboardPage() {
               >
                 {card.icon}
               </div>
-              <p className="text-xs text-white/50 uppercase tracking-wider mb-1">{card.label}</p>
+              <p className="text-xs text-white/70 uppercase tracking-wider mb-1">{card.label}</p>
               <p className="font-display text-2xl font-bold">{card.value}</p>
-              <p className="text-xs text-white/40 mt-1">This month</p>
+              <p className="text-xs text-white/60 mt-1">{i === 0 ? "All time" : "This month"}</p>
             </motion.div>
           ))}
         </div>
