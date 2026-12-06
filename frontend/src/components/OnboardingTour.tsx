@@ -61,26 +61,26 @@ export const OnboardingTour = () => {
 
   const isActive = profile.is_onboarded && profile.tour_completed !== true;
 
-  const updateTargetRect = () => {
-    if (!isActive) return;
-    const step = TOUR_STEPS[currentStep];
-    if (step?.targetId) {
-      const elements = document.querySelectorAll(`[data-tour="${step.targetId}"]`);
-      let foundRect: DOMRect | null = null;
-      for (const el of Array.from(elements)) {
-        const rect = el.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          foundRect = rect;
-          break;
-        }
-      }
-      setTargetRect(foundRect);
-    } else {
-      setTargetRect(null);
-    }
-  };
-
   useEffect(() => {
+    if (!isActive) return;
+    const updateTargetRect = () => {
+      const step = TOUR_STEPS[currentStep];
+      if (step?.targetId) {
+        const elements = document.querySelectorAll(`[data-tour="${step.targetId}"]`);
+        let foundRect: DOMRect | null = null;
+        for (const el of Array.from(elements)) {
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            foundRect = rect;
+            break;
+          }
+        }
+        setTargetRect(foundRect);
+      } else {
+        setTargetRect(null);
+      }
+    };
+
     updateTargetRect();
     window.addEventListener("resize", updateTargetRect);
     return () => window.removeEventListener("resize", updateTargetRect);
