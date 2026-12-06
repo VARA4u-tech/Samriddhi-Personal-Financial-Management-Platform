@@ -57,10 +57,11 @@ export default function DashboardPage() {
     transactions.filter((t) => t.transaction_type === "income").reduce((s, t) => s + t.amount, 0) -
     transactions.filter((t) => t.transaction_type === "expense").reduce((s, t) => s + t.amount, 0);
 
+  const monthStartTime = monthStart.getTime();
   const cashFlowData = useMemo(
     () =>
       Array.from({ length: 6 }, (_, i) => {
-        const month = subMonths(now, 5 - i);
+        const month = subMonths(monthStartTime, 5 - i);
         const start = startOfMonth(month);
         const end = endOfMonth(month);
         const mx = transactions.filter((t) =>
@@ -76,7 +77,7 @@ export default function DashboardPage() {
             .reduce((s, t) => s + t.amount, 0),
         };
       }),
-    [transactions],
+    [transactions, monthStartTime],
   );
 
   const recentTx = transactions.slice(0, 5);
