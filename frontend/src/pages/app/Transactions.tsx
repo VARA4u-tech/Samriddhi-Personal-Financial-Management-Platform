@@ -7,7 +7,7 @@ import {
   Plus,
   Search,
   Trash2,
-  X,
+  MoreHorizontal,
   ArrowUpRight,
   ArrowDownRight,
   Filter,
@@ -15,6 +15,12 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format } from "date-fns";
@@ -113,10 +119,15 @@ export default function TransactionsPage() {
     setShowModal(false);
   };
 
-  const handleDelete = (id: string) => {
-    if (!window.confirm("Delete this transaction? This cannot be undone.")) return;
+  const handleDelete = (id: string, merchant: string, amount: number) => {
+    if (
+      !window.confirm(
+        `Delete the ${fmt(amount)} transaction for ${merchant}? This cannot be undone.`,
+      )
+    )
+      return;
     store.deleteTransaction(id);
-    toast.success("Deleted");
+    toast.success("Transaction deleted");
   };
 
   return (
@@ -251,13 +262,25 @@ export default function TransactionsPage() {
                   {t.transaction_type === "income" ? "+" : "-"}
                   {fmt(t.amount)}
                 </span>
-                <button
-                  onClick={() => handleDelete(t.id)}
-                  aria-label={`Delete ${t.merchant} transaction`}
-                  className="opacity-100 sm:opacity-0 group-hover:opacity-100 size-7 rounded-lg hover:bg-flux-pink/20 flex flex-shrink-0 items-center justify-center text-white/30 hover:text-flux-pink transition-all"
-                >
-                  <Trash2 size={14} />
-                </button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label={`Actions for ${t.merchant}, ${fmt(t.amount)}`}
+                      className="flex size-11 shrink-0 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-flux-orange"
+                    >
+                      <MoreHorizontal size={18} />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                      className="min-h-11 text-flux-pink"
+                      onSelect={() => handleDelete(t.id, t.merchant, t.amount)}
+                    >
+                      <Trash2 size={16} /> Delete transaction
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </motion.div>
             ))
           )}
