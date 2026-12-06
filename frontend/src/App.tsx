@@ -42,80 +42,89 @@ export default function App() {
         }}
       />
       <AnimatePresence mode="wait">
-        <Suspense fallback={<div role="status" className="flex min-h-screen items-center justify-center bg-background text-sm text-foreground/70">Loading page…</div>}>
-        <Routes location={location} key={location.pathname}>
-          {/* Landing */}
-          <Route
-            path="/"
-            element={
-              <PageTransition>
-                <Index />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/onboarding"
-            element={
-              <PageTransition>
-                <Onboarding />
-              </PageTransition>
-            }
-          />
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              className="flex min-h-screen items-center justify-center bg-background text-sm text-foreground/70"
+            >
+              Loading page…
+            </div>
+          }
+        >
+          <Routes location={location} key={location.pathname}>
+            {/* Landing */}
+            <Route
+              path="/"
+              element={
+                <PageTransition>
+                  <Index />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/onboarding"
+              element={
+                <PageTransition>
+                  <Onboarding />
+                </PageTransition>
+              }
+            />
 
-          {/* App — no auth required */}
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/dashboard/transactions" element={<TransactionsPage />} />
-          <Route path="/dashboard/budgets" element={<BudgetsPage />} />
-          <Route path="/dashboard/categories" element={<CategoriesPage />} />
-          <Route path="/dashboard/recurring" element={<RecurringPage />} />
-          <Route path="/dashboard/savings" element={<SavingsGoalsPage />} />
-          <Route path="/dashboard/reports" element={<ReportsPage />} />
-          <Route path="/dashboard/profile" element={<ProfilePage />} />
+            {/* App — no auth required */}
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/dashboard/transactions" element={<TransactionsPage />} />
+            <Route path="/dashboard/budgets" element={<BudgetsPage />} />
+            <Route path="/dashboard/categories" element={<CategoriesPage />} />
+            <Route path="/dashboard/recurring" element={<RecurringPage />} />
+            <Route path="/dashboard/savings" element={<SavingsGoalsPage />} />
+            <Route path="/dashboard/reports" element={<ReportsPage />} />
+            <Route path="/dashboard/profile" element={<ProfilePage />} />
 
-          {/* Legal & Support */}
-          <Route
-            path="/privacy-policy"
-            element={
-              <PageTransition>
-                <PrivacyPolicy />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/terms-and-conditions"
-            element={
-              <PageTransition>
-                <TermsAndConditions />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/help-center"
-            element={
-              <PageTransition>
-                <HelpCenter />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/contact-us"
-            element={
-              <PageTransition>
-                <ContactUs />
-              </PageTransition>
-            }
-          />
+            {/* Legal & Support */}
+            <Route
+              path="/privacy-policy"
+              element={
+                <PageTransition>
+                  <PrivacyPolicy />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/terms-and-conditions"
+              element={
+                <PageTransition>
+                  <TermsAndConditions />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/help-center"
+              element={
+                <PageTransition>
+                  <HelpCenter />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/contact-us"
+              element={
+                <PageTransition>
+                  <ContactUs />
+                </PageTransition>
+              }
+            />
 
-          {/* 404 */}
-          <Route
-            path="*"
-            element={
-              <PageTransition>
-                <NotFound />
-              </PageTransition>
-            }
-          />
-        </Routes>
+            {/* 404 */}
+            <Route
+              path="*"
+              element={
+                <PageTransition>
+                  <NotFound />
+                </PageTransition>
+              }
+            />
+          </Routes>
         </Suspense>
       </AnimatePresence>
     </>
