@@ -64,7 +64,7 @@ export const OnboardingTour = () => {
   const updateTargetRect = () => {
     if (!isActive) return;
     const step = TOUR_STEPS[currentStep];
-    if (step.targetId) {
+    if (step?.targetId) {
       const elements = document.querySelectorAll(`[data-tour="${step.targetId}"]`);
       let foundRect: DOMRect | null = null;
       for (const el of Array.from(elements)) {
@@ -89,6 +89,7 @@ export const OnboardingTour = () => {
   if (!isActive) return null;
 
   const step = TOUR_STEPS[currentStep];
+  if (!step) return null;
   const isLast = currentStep === TOUR_STEPS.length - 1;
 
   const handleNext = () => {
