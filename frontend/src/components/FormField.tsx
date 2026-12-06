@@ -6,7 +6,7 @@ export function FormField({
   children,
 }: {
   label: string;
-  error?: string;
+  error?: string | undefined;
   children: ReactNode;
 }) {
   const id = useId();
