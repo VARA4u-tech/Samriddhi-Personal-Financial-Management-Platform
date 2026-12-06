@@ -1,7 +1,8 @@
 import { FormDialog as Modal } from "@/components/FormDialog";
+import { ModalActions } from "@/components/ModalActions";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, X } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -11,16 +12,16 @@ import { useCategories, store } from "@/hooks/useFinanceData";
 import { CATEGORY_ICON_OPTIONS, CategoryIcon } from "@/components/CategoryIcon";
 
 const PRESET_COLORS = [
-  "#ff7b00",
-  "#ff33a1",
-  "#9b5de5",
-  "#d1ff26",
-  "#00c878",
-  "#38bdf8",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#06b6d4",
+  { name: "Orange", value: "#ff7b00" },
+  { name: "Pink", value: "#ff33a1" },
+  { name: "Purple", value: "#9b5de5" },
+  { name: "Lime", value: "#d1ff26" },
+  { name: "Green", value: "#00c878" },
+  { name: "Sky blue", value: "#38bdf8" },
+  { name: "Amber", value: "#f59e0b" },
+  { name: "Red", value: "#ef4444" },
+  { name: "Violet", value: "#8b5cf6" },
+  { name: "Cyan", value: "#06b6d4" },
 ];
 
 const catSchema = z.object({
@@ -55,9 +56,10 @@ export default function CategoriesPage() {
     setShowModal(false);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id: string, name: string) => {
+    if (!window.confirm(`Delete the category “${name}”? This cannot be undone.`)) return;
     store.deleteCategory(id);
-    toast.success("Deleted");
+    toast.success(`Deleted category “${name}”.`);
   };
 
   return (
@@ -104,15 +106,13 @@ export default function CategoriesPage() {
                   <CategoryIcon icon={c.icon} name={c.name} size={21} className="text-white/80" />
                 </div>
                 <p className="font-medium text-sm truncate">{c.name}</p>
-                <div
-                  className="absolute top-3 right-3 size-2.5 rounded-full"
-                  style={{ background: c.color }}
-                />
                 <button
-                  onClick={() => handleDelete(c.id)}
-                  className="absolute top-2 right-2 opacity-100 sm:opacity-0 group-hover:opacity-100 size-6 rounded-lg bg-flux-pink/20 flex items-center justify-center text-flux-pink transition-all hover:bg-flux-pink/30"
+                  type="button"
+                  aria-label={`Delete category ${c.name}`}
+                  onClick={() => handleDelete(c.id, c.name)}
+                  className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-flux-pink/15 hover:text-flux-pink focus-visible:outline-2 focus-visible:outline-flux-orange"
                 >
-                  <Trash2 size={11} />
+                  <Trash2 size={16} />
                 </button>
               </motion.div>
             ))}
@@ -141,28 +141,31 @@ export default function CategoriesPage() {
                   <p className="text-xs text-flux-pink mt-1">{errors.name.message}</p>
                 )}
               </div>
-              <div>
-                <label className="block text-xs text-white/50 mb-2">Icon</label>
-                <div className="grid grid-cols-8 gap-2">
+              <fieldset className="min-w-0">
+                <legend className="mb-2 text-xs text-white/70">Icon</legend>
+                <div className="flex flex-wrap gap-2">
                   {CATEGORY_ICON_OPTIONS.map((icon) => (
                     <button
                       key={icon}
                       type="button"
                       onClick={() => setValue("icon", icon)}
                       aria-label={`Use ${icon} icon`}
+                      aria-pressed={selectedIcon === icon}
                       className={`size-9 rounded-xl flex items-center justify-center transition-all ${selectedIcon === icon ? "bg-flux-orange/20 text-flux-orange ring-2 ring-flux-orange/40" : "bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white"}`}
                     >
                       <CategoryIcon icon={icon} size={17} />
                     </button>
                   ))}
                 </div>
-              </div>
-              <div>
-                <label className="block text-xs text-white/50 mb-2">Color</label>
+              </fieldset>
+              <fieldset className="min-w-0">
+                <legend className="mb-2 text-xs text-white/70">Color</legend>
                 <div className="flex flex-wrap gap-2">
-                  {PRESET_COLORS.map((color) => (
+                  {PRESET_COLORS.map(({ name, value: color }) => (
                     <button
                       key={color}
+                      aria-label={name}
+                      aria-pressed={selectedColor === color}
                       type="button"
                       onClick={() => setValue("color", color)}
                       className={`size-8 rounded-full transition-all ${selectedColor === color ? "ring-2 ring-white/60 ring-offset-2 ring-offset-[#111] scale-110" : "hover:scale-105"}`}
@@ -170,7 +173,7 @@ export default function CategoriesPage() {
                     />
                   ))}
                 </div>
-              </div>
+              </fieldset>
               {/* Preview */}
               <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-3 flex items-center gap-3">
                 <div
@@ -199,25 +202,5 @@ export default function CategoriesPage() {
         )}
       </AnimatePresence>
     </AppLayout>
-  );
-}
-
-function ModalActions({ onCancel, label }: { onCancel: () => void; label: string }) {
-  return (
-    <div className="flex gap-3">
-      <button
-        type="button"
-        onClick={onCancel}
-        className="flex-1 py-2.5 rounded-xl border border-white/[0.1] text-sm text-white/60 hover:text-white transition-all"
-      >
-        Cancel
-      </button>
-      <button
-        type="submit"
-        className="flex-1 py-2.5 rounded-xl bg-flux-orange text-black font-semibold text-sm hover:bg-flux-orange/90 transition-colors"
-      >
-        {label}
-      </button>
-    </div>
   );
 }
