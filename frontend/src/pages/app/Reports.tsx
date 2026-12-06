@@ -32,11 +32,12 @@ export default function ReportsPage() {
     `${currency}${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 
   const now = new Date();
+  const monthStartTime = startOfMonth(now).getTime();
 
   const monthlyData = useMemo(
     () =>
       Array.from({ length: 12 }, (_, i) => {
-        const month = subMonths(now, 11 - i);
+        const month = subMonths(monthStartTime, 11 - i);
         const mx = transactions.filter((t) =>
           isWithinInterval(new Date(t.transaction_date), {
             start: startOfMonth(month),
@@ -51,7 +52,7 @@ export default function ReportsPage() {
           .reduce((s, t) => s + t.amount, 0);
         return { month: format(month, "MMM yy"), income, expenses, savings: income - expenses };
       }),
-    [transactions],
+    [transactions, monthStartTime],
   );
 
   const categoryData = useMemo(() => {
