@@ -62,7 +62,13 @@ export const GlobalSearch = ({
                   <Command.Item
                     key={tx.id}
                     value={`${tx.merchant} ${tx.amount} ${tx.notes || ""} ${tx.transaction_type}`}
-                    onSelect={() => runCommand(() => navigate(`/dashboard/transactions?transaction=${encodeURIComponent(tx.id)}`))}
+                    onSelect={() =>
+                      runCommand(() =>
+                        navigate(
+                          `/dashboard/transactions?transaction=${encodeURIComponent(tx.id)}`,
+                        ),
+                      )
+                    }
                     className="relative flex cursor-pointer select-none items-center rounded-xl px-4 py-3 text-sm outline-none aria-selected:bg-white/10 aria-selected:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
                   >
                     <div className="flex size-10 items-center justify-center rounded-full bg-white/5 mr-4 shrink-0">
