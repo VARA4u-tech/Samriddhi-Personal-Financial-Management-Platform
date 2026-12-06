@@ -1,4 +1,5 @@
 import { FormDialog as Modal } from "@/components/FormDialog";
+import { FormField } from "@/components/FormField";
 import { ModalActions } from "@/components/ModalActions";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -25,7 +26,7 @@ const PRESET_COLORS = [
 ];
 
 const catSchema = z.object({
-  name: z.string().min(1, "Required"),
+  name: z.string().trim().min(1, "Enter a category name."),
   icon: z.string().min(1, "Pick an icon"),
   color: z.string().min(1, "Pick a color"),
 });
@@ -130,17 +131,13 @@ export default function CategoriesPage() {
             title="New Category"
           >
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-              <div>
-                <label className="block text-xs text-white/50 mb-1.5">Name</label>
+              <FormField label="Category name" error={errors.name?.message}>
                 <input
                   {...register("name")}
                   placeholder="e.g. Food & Dining"
                   className="form-input w-full"
                 />
-                {errors.name && (
-                  <p className="text-xs text-flux-pink mt-1">{errors.name.message}</p>
-                )}
-              </div>
+              </FormField>
               <fieldset className="min-w-0">
                 <legend className="mb-2 text-xs text-white/70">Icon</legend>
                 <div className="flex flex-wrap gap-2">
