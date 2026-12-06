@@ -1,5 +1,6 @@
 import { FormField as Field } from "@/components/FormField";
 import { FormDialog as Modal } from "@/components/FormDialog";
+import { ModalActions } from "@/components/ModalActions";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Pencil, Trash2, X, AlertTriangle, Target } from "lucide-react";
@@ -240,25 +241,5 @@ export default function BudgetsPage() {
         )}
       </AnimatePresence>
     </AppLayout>
-  );
-}
-
-function ModalActions({ onCancel, label }: { onCancel: () => void; label: string }) {
-  return (
-    <div className="flex gap-3 pt-1">
-      <button
-        type="button"
-        onClick={onCancel}
-        className="flex-1 py-2.5 rounded-xl border border-white/[0.1] text-sm text-white/60 hover:text-white transition-all"
-      >
-        Cancel
-      </button>
-      <button
-        type="submit"
-        className="flex-1 py-2.5 rounded-xl bg-flux-orange text-black font-semibold text-sm hover:bg-flux-orange/90 transition-colors"
-      >
-        {label}
-      </button>
-    </div>
   );
 }
