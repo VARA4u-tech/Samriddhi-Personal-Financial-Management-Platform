@@ -1,3 +1,5 @@
+import { FormField as Field } from "@/components/FormField";
+import { FormDialog as Modal } from "@/components/FormDialog";
 import React, { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -20,7 +22,6 @@ import { toast } from "sonner";
 import { AppLayout } from "@/components/AppLayout";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useTransactions, useCategories, useProfile, store } from "@/hooks/useFinanceData";
 
 const txSchema = z.object({
@@ -90,7 +91,9 @@ export default function TransactionsPage() {
     setSearch("");
     setTypeFilter("all");
     const frame = requestAnimationFrame(() => {
-      document.getElementById(`transaction-${selectedTransactionId}`)?.scrollIntoView({ block: "center" });
+      document
+        .getElementById(`transaction-${selectedTransactionId}`)
+        ?.scrollIntoView({ block: "center" });
     });
     return () => cancelAnimationFrame(frame);
   }, [selectedTransactionId]);
@@ -178,7 +181,9 @@ export default function TransactionsPage() {
               </div>
               <div>
                 <p className="text-white font-medium text-lg">
-                  {search || typeFilter !== "all" ? "No matching transactions" : "No transactions yet"}
+                  {search || typeFilter !== "all"
+                    ? "No matching transactions"
+                    : "No transactions yet"}
                 </p>
                 <p className="text-white/40 text-sm mt-1 max-w-sm">
                   {search || typeFilter !== "all"
@@ -186,8 +191,14 @@ export default function TransactionsPage() {
                     : "Start tracking your finances by adding your first transaction."}
                 </p>
               </div>
-              {(search || typeFilter !== "all") ? (
-                <button onClick={() => { setSearch(""); setTypeFilter("all"); }} className="rounded-xl border border-white/20 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flux-orange">
+              {search || typeFilter !== "all" ? (
+                <button
+                  onClick={() => {
+                    setSearch("");
+                    setTypeFilter("all");
+                  }}
+                  className="rounded-xl border border-white/20 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flux-orange"
+                >
                   Clear filters
                 </button>
               ) : (
@@ -303,6 +314,7 @@ export default function TransactionsPage() {
                     <PopoverTrigger asChild>
                       <button
                         type="button"
+                        aria-label="Transaction date"
                         className="form-input flex items-center justify-between text-left"
                       >
                         <span className="flex items-center gap-2">
@@ -358,46 +370,6 @@ export default function TransactionsPage() {
         )}
       </AnimatePresence>
     </AppLayout>
-  );
-}
-
-function Field({
-  label,
-  error,
-  children,
-}: {
-  label: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label className="block text-xs text-white/50 mb-1.5">{label}</label>
-      {children}
-      {error && <p className="text-xs text-flux-pink mt-1">{error}</p>}
-    </div>
-  );
-}
-
-function Modal({
-  title,
-  onClose,
-  children,
-}: {
-  title: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        aria-describedby={undefined}
-        className="w-[calc(100%-2rem)] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-[#111] border-white/10 p-6"
-      >
-        <DialogTitle className="font-display text-lg">{title}</DialogTitle>
-        {children}
-      </DialogContent>
-    </Dialog>
   );
 }
 
