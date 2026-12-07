@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { format } from "date-fns";
+import { parseISO, format } from "date-fns";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { AppLayout } from "@/components/AppLayout";
@@ -249,7 +249,7 @@ export default function TransactionsPage() {
                     <p className="text-sm font-medium truncate">{t.merchant}</p>
                     <p className="text-xs text-muted-foreground truncate">
                       <span className="sm:hidden">
-                        {format(new Date(t.transaction_date), "MMM d")}
+                        {format(parseISO(t.transaction_date), "MMM d")}
                       </span>
                       {t.notes && <span className="sm:hidden"> • </span>}
                       {t.notes && <span>{t.notes}</span>}
@@ -257,7 +257,7 @@ export default function TransactionsPage() {
                   </div>
                 </div>
                 <span className="hidden sm:inline text-xs text-muted-foreground whitespace-nowrap">
-                  {format(new Date(t.transaction_date), "MMM d, yyyy")}
+                  {format(parseISO(t.transaction_date), "MMM d, yyyy")}
                 </span>
                 <span
                   className={`text-sm font-semibold whitespace-nowrap flex-shrink-0 ${t.transaction_type === "income" ? "text-flux-green" : "text-flux-pink"}`}
