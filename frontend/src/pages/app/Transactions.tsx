@@ -138,16 +138,19 @@ export default function TransactionsPage() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" size={16} />
             <input
+              type="search"
+              aria-label="Search transactions by merchant or notes"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search transactions…"
-              className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-flux-orange/40 transition-all placeholder:text-white/30"
+              className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl pl-9 pr-4 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-flux-orange placeholder:text-muted-foreground"
             />
           </div>
-          <div className="flex gap-2 w-full sm:w-auto">
+          <div role="group" aria-label="Transaction type" className="flex gap-2 w-full sm:w-auto">
             {(["all", "income", "expense"] as const).map((f) => (
               <button
                 key={f}
+                aria-pressed={typeFilter === f}
                 onClick={() => setTypeFilter(f)}
                 className={`flex-1 sm:flex-none px-3 py-2 rounded-xl text-sm font-medium transition-all capitalize whitespace-nowrap ${
                   typeFilter === f
@@ -156,7 +159,7 @@ export default function TransactionsPage() {
                       : f === "expense"
                         ? "bg-flux-pink/20 text-flux-pink border border-flux-pink/30"
                         : "bg-white/[0.1] text-white border border-white/[0.15]"
-                    : "text-white/50 hover:text-white hover:bg-white/[0.05] border border-transparent"
+                    : "text-muted-foreground hover:text-white hover:bg-white/[0.05] border border-transparent"
                 }`}
               >
                 {f === "all" ? (
@@ -180,7 +183,7 @@ export default function TransactionsPage() {
 
         {/* Table */}
         <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] overflow-hidden">
-          <div className="hidden sm:grid grid-cols-[1fr_auto_auto_auto] gap-4 px-4 py-3 border-b border-white/[0.06] text-xs text-white/40 uppercase tracking-wider">
+          <div className="hidden sm:grid grid-cols-[1fr_auto_auto_auto] gap-4 px-4 py-3 border-b border-white/[0.06] text-xs text-muted-foreground uppercase tracking-wider">
             <span>Merchant</span>
             <span>Date</span>
             <span>Amount</span>
@@ -197,7 +200,7 @@ export default function TransactionsPage() {
                     ? "No matching transactions"
                     : "No transactions yet"}
                 </p>
-                <p className="text-white/40 text-sm mt-1 max-w-sm">
+                <p className="text-muted-foreground text-sm mt-1 max-w-sm">
                   {search || typeFilter !== "all"
                     ? "Try adjusting your search or filters."
                     : "Start tracking your finances by adding your first transaction."}
@@ -244,7 +247,7 @@ export default function TransactionsPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium truncate">{t.merchant}</p>
-                    <p className="text-xs text-white/40 truncate">
+                    <p className="text-xs text-muted-foreground truncate">
                       <span className="sm:hidden">
                         {format(new Date(t.transaction_date), "MMM d")}
                       </span>
@@ -253,7 +256,7 @@ export default function TransactionsPage() {
                     </p>
                   </div>
                 </div>
-                <span className="hidden sm:inline text-xs text-white/40 whitespace-nowrap">
+                <span className="hidden sm:inline text-xs text-muted-foreground whitespace-nowrap">
                   {format(new Date(t.transaction_date), "MMM d, yyyy")}
                 </span>
                 <span
