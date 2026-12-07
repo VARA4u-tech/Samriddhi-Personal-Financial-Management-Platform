@@ -209,19 +209,19 @@ export function AppLayout({ children, title }: AppLayoutProps) {
       {/* Main content */}
       <main className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 relative z-10">
         {/* Top header */}
-        <header className="h-16 lg:h-20 flex-shrink-0 flex items-center justify-between px-5 lg:px-10 z-10 relative">
-          <div className="flex items-center gap-4">
-            <Link to="/" className="lg:hidden flex items-center justify-center mr-2">
+        <header className="min-h-16 lg:min-h-20 flex-shrink-0 flex items-center justify-between gap-2 px-3 py-2 sm:px-5 lg:px-10 z-10 relative">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+            <Link to="/" className="lg:hidden flex shrink-0 items-center justify-center sm:mr-2">
               <div className="relative size-10 flex items-center justify-center shrink-0">
                 <img src="/logo.png" alt="Samriddhi" className="w-full h-full object-contain" />
               </div>
             </Link>
-            <h1 className="font-display text-xl lg:text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white to-white/50 hidden sm:block">
+            <h1 className="font-display text-base leading-tight sm:text-xl lg:text-2xl font-bold tracking-tight text-foreground">
               {pageTitle}
             </h1>
           </div>
 
-          <div className="flex items-center gap-3 lg:gap-5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 lg:gap-5">
             {/* Command Search Mockup */}
             <button
               onClick={() => setSearchOpen(true)}
