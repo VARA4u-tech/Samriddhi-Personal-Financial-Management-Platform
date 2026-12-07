@@ -176,27 +176,33 @@ export default function RecurringPage() {
                       <p className="text-xs text-white/40">/{e.frequency}</p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity mt-2 sm:mt-0 pt-3 sm:pt-0 border-t border-white/[0.05] sm:border-0">
+                  <div className="flex shrink-0 justify-end gap-1">
                     <button
+                      type="button"
+                      aria-label={`${paused ? "Resume" : "Pause"} recurring expense ${e.name}`}
                       onClick={() => toggleStatus(e)}
-                      className="size-7 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-white/50 hover:text-white transition-all"
+                      className="size-11 focus-visible:outline-2 focus-visible:outline-flux-orange rounded-lg bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-white/70 hover:text-white transition-all"
                     >
-                      {paused ? <Play size={12} /> : <Pause size={12} />}
+                      {paused ? <Play size={16} /> : <Pause size={16} />}
                     </button>
                     <button
+                      type="button"
+                      aria-label={`Edit recurring expense ${e.name}`}
                       onClick={() => openEdit(e)}
-                      className="size-7 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-white/50 hover:text-white transition-all"
+                      className="size-11 focus-visible:outline-2 focus-visible:outline-flux-orange rounded-lg bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-white/70 hover:text-white transition-all"
                     >
-                      <Pencil size={12} />
+                      <Pencil size={16} />
                     </button>
                     <button
+                      type="button"
+                      aria-label={`Delete recurring expense ${e.name}`}
                       onClick={() => {
                         store.deleteRecurringExpense(e.id);
                         toast.success("Deleted");
                       }}
-                      className="size-7 rounded-lg bg-flux-pink/10 hover:bg-flux-pink/20 flex items-center justify-center text-flux-pink/50 hover:text-flux-pink transition-all"
+                      className="size-11 focus-visible:outline-2 focus-visible:outline-flux-orange rounded-lg bg-flux-pink/10 hover:bg-flux-pink/20 flex items-center justify-center text-flux-pink hover:text-flux-pink transition-all"
                     >
-                      <Trash2 size={12} />
+                      <Trash2 size={16} />
                     </button>
                   </div>
                 </motion.div>
