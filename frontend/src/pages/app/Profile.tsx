@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import { Save, Download, AlertTriangle, UserX, Check } from "lucide-react";
 import { AVATAR_OPTIONS } from "@/lib/avatars";
 import * as XLSX from "xlsx";
-import { format } from "date-fns";
+import { parseISO, format } from "date-fns";
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -32,7 +32,7 @@ export default function Profile() {
 
       // Transactions
       const txs = store.getTransactions().map((t) => ({
-        Date: format(new Date(t.transaction_date), "yyyy-MM-dd"),
+        Date: format(parseISO(t.transaction_date), "yyyy-MM-dd"),
         Type: t.transaction_type,
         Merchant: t.merchant,
         Category:
