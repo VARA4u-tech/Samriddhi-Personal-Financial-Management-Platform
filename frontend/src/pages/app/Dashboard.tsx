@@ -94,10 +94,10 @@ export default function DashboardPage() {
       <div className="p-5 lg:p-8 max-w-7xl mx-auto space-y-6 pb-16">
         {/* Welcome Greeting */}
         <div className="mb-2">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-white">
+          <p className="font-display text-3xl font-bold tracking-tight text-white">
             {greeting}
             {profile.display_name ? `, ${profile.display_name}` : ""} 👋
-          </h1>
+          </p>
           <p className="text-white/70 text-sm mt-1">
             Here's your financial overview for {format(now, "MMMM yyyy")}.
           </p>
