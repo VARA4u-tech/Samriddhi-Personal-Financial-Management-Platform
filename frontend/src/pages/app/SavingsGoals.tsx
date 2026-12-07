@@ -243,21 +243,25 @@ export default function SavingsGoalsPage() {
                   >
                     <PlusCircle size={13} /> Contribute
                   </button>
-                  <div className="absolute top-3 right-3 flex gap-1 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-3 flex justify-end gap-1">
                     <button
+                      type="button"
+                      aria-label={`Edit savings goal ${g.name}`}
                       onClick={() => openEdit(g)}
-                      className="size-6 rounded-md bg-white/[0.08] hover:bg-white/[0.15] flex items-center justify-center text-white/40 hover:text-white transition-all"
+                      className="size-11 focus-visible:outline-2 focus-visible:outline-flux-orange rounded-md bg-white/[0.08] hover:bg-white/[0.15] flex items-center justify-center text-white/70 hover:text-white transition-all"
                     >
-                      <Pencil size={11} />
+                      <Pencil size={16} />
                     </button>
                     <button
+                      type="button"
+                      aria-label={`Delete savings goal ${g.name}`}
                       onClick={() => {
                         store.deleteSavingsGoal(g.id);
                         toast.success("Deleted");
                       }}
-                      className="size-6 rounded-md bg-flux-pink/10 hover:bg-flux-pink/20 flex items-center justify-center text-flux-pink/50 hover:text-flux-pink transition-all"
+                      className="size-11 focus-visible:outline-2 focus-visible:outline-flux-orange rounded-md bg-flux-pink/10 hover:bg-flux-pink/20 flex items-center justify-center text-flux-pink hover:text-flux-pink transition-all"
                     >
-                      <Trash2 size={11} />
+                      <Trash2 size={16} />
                     </button>
                   </div>
                 </motion.div>

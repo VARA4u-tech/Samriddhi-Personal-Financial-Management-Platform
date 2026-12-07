@@ -5,6 +5,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Plus,
+  Pencil,
   Search,
   Trash2,
   MoreHorizontal,
@@ -50,6 +51,7 @@ export default function TransactionsPage() {
   const navigate = useNavigate();
 
   const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<"all" | "income" | "expense">("all");
   const selectedTransactionId = new URLSearchParams(location.search).get("transaction");
@@ -86,35 +88,49 @@ export default function TransactionsPage() {
   const selectedType = watch("transaction_type");
   const selectedDate = watch("transaction_date");
 
+  const openAdd = React.useCallback(() => {
+    setEditingId(null);
+    reset({
+      merchant: "",
+      notes: "",
+      category_id: "",
+      transaction_type: "expense",
+      transaction_date: format(new Date(), "yyyy-MM-dd"),
+    });
+    setShowModal(true);
+  }, [reset]);
+
   useEffect(() => {
     if (new URLSearchParams(location.search).get("add") === "1") {
-      setShowModal(true);
+      openAdd();
       navigate(location.pathname, { replace: true });
     }
-  }, [location.pathname, location.search, navigate]);
+  }, [location.pathname, location.search, navigate, openAdd]);
 
   useEffect(() => {
     if (!selectedTransactionId) return;
     setSearch("");
     setTypeFilter("all");
     const frame = requestAnimationFrame(() => {
-      document
-        .getElementById(`transaction-${selectedTransactionId}`)
-        ?.scrollIntoView({ block: "center" });
+      const row = document.getElementById(`transaction-${selectedTransactionId}`);
+      row?.focus({ preventScroll: true });
+      row?.scrollIntoView({ block: "center" });
     });
     return () => cancelAnimationFrame(frame);
-  }, [selectedTransactionId]);
+  }, [selectedTransactionId, location.key]);
 
   const onSubmit = (data: TxForm) => {
-    store.addTransaction({
+    const values = {
       merchant: data.merchant,
       amount: data.amount,
       transaction_type: data.transaction_type,
       category_id: data.category_id || null,
       transaction_date: data.transaction_date,
       notes: data.notes || null,
-    });
-    toast.success("Transaction added!");
+    };
+    if (editingId) store.updateTransaction(editingId, values);
+    else store.addTransaction(values);
+    toast.success(editingId ? "Transaction updated" : "Transaction added!");
     reset({ transaction_type: "expense", transaction_date: format(new Date(), "yyyy-MM-dd") });
     setShowModal(false);
   };
@@ -174,7 +190,7 @@ export default function TransactionsPage() {
             ))}
           </div>
           <button
-            onClick={() => setShowModal(true)}
+            onClick={openAdd}
             className="flex items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors flex-shrink-0"
           >
             <Plus size={16} /> Add
@@ -218,7 +234,7 @@ export default function TransactionsPage() {
                 </button>
               ) : (
                 <button
-                  onClick={() => setShowModal(true)}
+                  onClick={openAdd}
                   className="mt-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-flux-orange to-flux-pink text-white text-sm font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity"
                 >
                   <Plus size={16} /> Add Transaction
@@ -230,6 +246,7 @@ export default function TransactionsPage() {
               <motion.div
                 key={t.id}
                 id={`transaction-${t.id}`}
+                tabIndex={-1}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.02 }}
@@ -277,6 +294,16 @@ export default function TransactionsPage() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem
+                      className="min-h-11"
+                      onSelect={() => {
+                        setEditingId(t.id);
+                        reset({ ...t, notes: t.notes ?? "", category_id: t.category_id ?? "" });
+                        setShowModal(true);
+                      }}
+                    >
+                      <Pencil size={16} /> Edit transaction
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
                       className="min-h-11 text-flux-pink"
                       onSelect={() => handleDelete(t.id, t.merchant, t.amount)}
                     >
@@ -297,7 +324,7 @@ export default function TransactionsPage() {
               setShowModal(false);
               reset();
             }}
-            title="Add Transaction"
+            title={editingId ? "Edit Transaction" : "Add Transaction"}
           >
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="flex gap-2">
@@ -390,7 +417,7 @@ export default function TransactionsPage() {
                   setShowModal(false);
                   reset();
                 }}
-                label="Add Transaction"
+                label={editingId ? "Save changes" : "Add Transaction"}
               />
             </form>
           </Modal>
