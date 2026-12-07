@@ -22,6 +22,13 @@ const reSchema = z.object({
 });
 type REForm = z.infer<typeof reSchema>;
 
+const PAYMENTS_PER_YEAR: Record<RecurringExpense["frequency"], number> = {
+  daily: 365,
+  weekly: 52,
+  monthly: 12,
+  yearly: 1,
+};
+
 const FREQ_COLORS: Record<string, string> = {
   daily: "#d1ff26",
   weekly: "#38bdf8",
@@ -39,19 +46,9 @@ export default function RecurringPage() {
   const [showModal, setShowModal] = useState(false);
   const [editing, setEditing] = useState<RecurringExpense | null>(null);
 
-  const totalMonthly = expenses
+  const annualEstimate = expenses
     .filter((e) => e.status === "active")
-    .reduce((s, e) => {
-      const m =
-        e.frequency === "daily"
-          ? 30
-          : e.frequency === "weekly"
-            ? 4.3
-            : e.frequency === "monthly"
-              ? 1
-              : 1 / 12;
-      return s + e.amount * m;
-    }, 0);
+    .reduce((sum, e) => sum + e.amount * PAYMENTS_PER_YEAR[e.frequency], 0);
 
   const {
     register,
@@ -106,10 +103,13 @@ export default function RecurringPage() {
       <div className="p-5 lg:p-8 max-w-4xl mx-auto pb-16 space-y-5">
         <div className="rounded-2xl bg-gradient-to-br from-flux-orange/15 to-flux-violet/10 border border-flux-orange/20 p-5 flex items-center justify-between">
           <div>
-            <p className="text-xs text-white/40 uppercase tracking-wider mb-1">
-              Est. Monthly Total (active)
+            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
+              Estimated monthly average
             </p>
-            <p className="font-display text-3xl font-bold">{fmt(totalMonthly)}</p>
+            <p className="font-display text-3xl font-bold">{fmt(annualEstimate / 12)}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Based on active recurring expenses.
+            </p>
           </div>
           <RefreshCw size={32} className="text-flux-orange/40" />
         </div>
