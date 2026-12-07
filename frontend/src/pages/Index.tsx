@@ -129,13 +129,14 @@ export default function Index() {
   const heroY = useTransform(smoothY, [0, 900], [0, 170]);
 
   useEffect(() => {
-    const lenis = prefersReducedMotion ? null : new Lenis({ duration: 1.15, smoothWheel: true });
+    if (prefersReducedMotion) return;
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     let frame = 0;
     const raf = (time: number) => {
-      lenis?.raf(time);
+      lenis.raf(time);
       frame = requestAnimationFrame(raf);
     };
-    if (lenis) frame = requestAnimationFrame(raf);
+    frame = requestAnimationFrame(raf);
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-gsap-reveal]").forEach((element) => {
         gsap.fromTo(
@@ -153,7 +154,7 @@ export default function Index() {
     }, containerRef);
     return () => {
       cancelAnimationFrame(frame);
-      lenis?.destroy();
+      lenis.destroy();
       ctx.revert();
     };
   }, [prefersReducedMotion]);
@@ -195,7 +196,7 @@ export default function Index() {
       <main id="top">
         <section className="relative px-5 pb-10 pt-20 sm:px-8 sm:pt-32 lg:pt-16 overflow-hidden bg-background">
           <motion.div
-            style={{ y: heroY }}
+            style={{ y: prefersReducedMotion ? 0 : heroY }}
             className="mx-auto max-w-7xl grid lg:grid-cols-12 gap-12 lg:gap-8 items-center"
           >
             {/* Left side text content */}
@@ -268,28 +269,28 @@ export default function Index() {
               >
                 {/* Large outlined circle */}
                 <motion.div
-                  animate={{ rotate: 360 }}
+                  animate={prefersReducedMotion ? false : { rotate: 360 }}
                   transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
                   className="absolute -right-[20%] -top-[10%] size-[80%] rounded-full border-[clamp(20px,5vw,60px)] border-foreground/10"
                 />
 
                 {/* Pink filled circle */}
                 <motion.div
-                  animate={{ y: [0, -20, 0] }}
+                  animate={prefersReducedMotion ? false : { y: [0, -20, 0] }}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute top-[20%] left-[15%] size-[25%] rounded-full bg-flux-pink"
                 />
 
                 {/* Orange pill */}
                 <motion.div
-                  animate={{ x: [0, 20, 0] }}
+                  animate={prefersReducedMotion ? false : { x: [0, 20, 0] }}
                   transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute bottom-[25%] left-[20%] h-[15%] w-[40%] rounded-full bg-flux-orange"
                 />
 
                 {/* Lime square/rounded box */}
                 <motion.div
-                  animate={{ y: [0, 15, 0], rotate: [0, 5, 0] }}
+                  animate={prefersReducedMotion ? false : { y: [0, 15, 0], rotate: [0, 5, 0] }}
                   transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute bottom-[10%] right-[15%] size-[30%] rounded-[1.5rem] bg-flux-lime"
                 />
