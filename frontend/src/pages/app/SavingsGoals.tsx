@@ -7,7 +7,7 @@ import { Plus, Pencil, Trash2, X, Target, PlusCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { toast } from "sonner";
 import { AppLayout } from "@/components/AppLayout";
 import { useSavingsGoals, useProfile, store } from "@/hooks/useFinanceData";
@@ -226,8 +226,11 @@ export default function SavingsGoalsPage() {
                   </div>
                   <h3 className="font-display font-semibold text-center truncate mb-1">{g.name}</h3>
                   {g.target_date && (
-                    <p className="text-xs text-white/30 text-center mb-3">
-                      Target: {format(new Date(g.target_date), "MMM yyyy")}
+                    <p className="text-xs text-muted-foreground text-center mb-3">
+                      Target:{" "}
+                      <time dateTime={g.target_date}>
+                        {format(parseISO(g.target_date), "MMM d, yyyy")}
+                      </time>
                     </p>
                   )}
                   <p className="text-sm text-center text-white/50">
