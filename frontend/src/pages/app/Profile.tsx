@@ -67,7 +67,7 @@ export default function Profile() {
         Name: g.name,
         "Target Amount": g.target_amount,
         "Current Amount": g.current_amount,
-        "Target Date": g.target_date ? format(new Date(g.target_date), "yyyy-MM-dd") : "",
+        "Target Date": g.target_date ? format(parseISO(g.target_date), "yyyy-MM-dd") : "",
       }));
       const wsGoals = XLSX.utils.json_to_sheet(goals);
       XLSX.utils.book_append_sheet(wb, wsGoals, "Savings Goals");
@@ -77,7 +77,7 @@ export default function Profile() {
         Name: r.name,
         Amount: r.amount,
         Frequency: r.frequency,
-        "Next Date": r.next_date ? format(new Date(r.next_date), "yyyy-MM-dd") : "",
+        "Next Date": r.next_date ? format(parseISO(r.next_date), "yyyy-MM-dd") : "",
         Status: r.status,
       }));
       const wsRecurring = XLSX.utils.json_to_sheet(recurring);
