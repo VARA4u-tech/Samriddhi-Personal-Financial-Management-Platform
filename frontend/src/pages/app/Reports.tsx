@@ -16,7 +16,7 @@ import {
   AreaChart,
   Area,
 } from "recharts";
-import { format, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
+import { parseISO, format, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { AppLayout } from "@/components/AppLayout";
 import { useTransactions, useCategories, useProfile } from "@/hooks/useFinanceData";
 
@@ -39,7 +39,7 @@ export default function ReportsPage() {
       Array.from({ length: 12 }, (_, i) => {
         const month = subMonths(monthStartTime, 11 - i);
         const mx = transactions.filter((t) =>
-          isWithinInterval(new Date(t.transaction_date), {
+          isWithinInterval(parseISO(t.transaction_date), {
             start: startOfMonth(month),
             end: endOfMonth(month),
           }),
