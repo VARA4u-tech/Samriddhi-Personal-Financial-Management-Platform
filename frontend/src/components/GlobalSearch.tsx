@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { parseISO } from "date-fns";
 import { Command } from "cmdk";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Search, TrendingUp, TrendingDown } from "lucide-react";
@@ -82,7 +83,7 @@ export const GlobalSearch = ({
                       <p className="font-medium truncate text-white">{tx.merchant}</p>
                       <p className="text-xs text-white/50 truncate">
                         {tx.notes ? `${tx.notes} • ` : ""}
-                        {new Date(tx.transaction_date).toLocaleDateString()}
+                        {parseISO(tx.transaction_date).toLocaleDateString()}
                       </p>
                     </div>
                     <div className="text-right ml-4">
