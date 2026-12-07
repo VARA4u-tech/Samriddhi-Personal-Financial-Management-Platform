@@ -22,7 +22,7 @@ import {
   Pie,
   Cell,
 } from "recharts";
-import { format, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
+import { parseISO, format, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { AppLayout } from "@/components/AppLayout";
 import { useTransactions, useBudgets, useSavingsGoals, useProfile } from "@/hooks/useFinanceData";
 
@@ -44,7 +44,7 @@ export default function DashboardPage() {
   const monthEnd = endOfMonth(now);
 
   const thisMonthTx = transactions.filter((t) =>
-    isWithinInterval(new Date(t.transaction_date), { start: monthStart, end: monthEnd }),
+    isWithinInterval(parseISO(t.transaction_date), { start: monthStart, end: monthEnd }),
   );
 
   const monthlyIncome = thisMonthTx
@@ -65,7 +65,7 @@ export default function DashboardPage() {
         const start = startOfMonth(month);
         const end = endOfMonth(month);
         const mx = transactions.filter((t) =>
-          isWithinInterval(new Date(t.transaction_date), { start, end }),
+          isWithinInterval(parseISO(t.transaction_date), { start, end }),
         );
         return {
           month: format(month, "MMM"),
@@ -352,7 +352,7 @@ export default function DashboardPage() {
                       <div>
                         <p className="text-sm font-medium leading-tight">{t.merchant}</p>
                         <p className="text-xs text-white/40">
-                          {format(new Date(t.transaction_date), "MMM d")}
+                          {format(parseISO(t.transaction_date), "MMM d")}
                         </p>
                       </div>
                     </div>
