@@ -92,29 +92,21 @@ export function AppLayout({ children, title }: AppLayoutProps) {
       {/* Desktop segmented sidebar */}
       <aside className="fixed inset-y-0 left-0 z-50 hidden w-72 flex-col lg:static lg:flex lg:w-[320px] lg:bg-transparent lg:p-6 lg:border-none">
         <div className="relative h-full flex flex-col lg:gap-4 z-10">
-          {/* Logo Island */}
-          <div className="flex items-center justify-between px-6 lg:px-6 pt-8 pb-6 lg:py-6 lg:bg-gradient-to-br lg:from-[#111111]/80 lg:to-[#1a1118]/80 lg:backdrop-blur-3xl lg:border lg:border-flux-orange/20 lg:rounded-[2rem] lg:shadow-[0_10px_40px_rgba(255,123,0,0.05)] shrink-0 relative overflow-hidden group">
-            {/* Subtle glow effect on hover */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-flux-orange/0 via-flux-orange/5 to-flux-pink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+          <div className="shrink-0 px-5 py-4">
             <Link to="/" className="flex items-center gap-3">
               <div className="relative size-12 flex items-center justify-center shrink-0">
                 <img src="/logo.png" alt="Samriddhi" className="w-full h-full object-contain" />
               </div>
-              <span className="font-display text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60">
+              <span className="font-display text-xl font-bold tracking-tight text-foreground">
                 Samriddhi
               </span>
             </Link>
-            <button className="lg:hidden size-8 rounded-full bg-white/[0.05] flex items-center justify-center text-white/50 hover:text-white transition-colors shrink-0">
-              <X size={16} />
-            </button>
           </div>
 
-          {/* Navigation Island */}
-          <nav className="flex-1 flex flex-col px-4 lg:px-4 py-2 lg:py-4 space-y-1.5 overflow-y-auto scrollbar-hide lg:bg-[#111111]/70 lg:backdrop-blur-3xl lg:border lg:border-white/[0.08] lg:rounded-[2rem] lg:shadow-[0_10px_40px_rgba(0,0,0,0.3)] relative group/navcontainer">
-            {/* Subtle Grid Texture Background */}
-            <div className="absolute inset-0 flux-grid-bg opacity-[0.03] pointer-events-none rounded-[2rem]" />
-            {/* Ambient hover glow that follows the mouse (CSS approximation via group hover) */}
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-flux-violet/10 to-transparent opacity-0 group-hover/navcontainer:opacity-100 transition-opacity duration-1000 pointer-events-none rounded-b-[2rem]" />
+          <nav
+            aria-label="Main navigation"
+            className="flex-1 space-y-1 overflow-y-auto rounded-2xl border border-border bg-card p-3"
+          >
             {navItems.map(({ to, icon: Icon, label }) => {
               const active = location.pathname === to;
               // Extract the base path name for the tour ID (e.g., /dashboard/transactions -> transactions, /dashboard -> dashboard)
@@ -123,22 +115,18 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 <Link
                   key={to}
                   to={to}
+                  aria-current={active ? "page" : undefined}
                   data-tour={tourId}
-                  className={`group flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all duration-300 relative ${
-                    active ? "text-white" : "text-white/40 hover:text-white/80"
+                  className={`group flex items-center gap-3.5 px-4 py-3.5 rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-flux-orange relative ${
+                    active
+                      ? "bg-flux-orange/10 text-foreground"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
                   {active && (
                     <motion.div
-                      layoutId="sidebar-active"
-                      className="absolute inset-0 rounded-2xl bg-gradient-to-r from-flux-orange/10 via-flux-pink/5 to-transparent border border-white/[0.05] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                    />
-                  )}
-                  {active && (
-                    <motion.div
                       layoutId="sidebar-active-indicator"
-                      className="absolute left-0 top-1/4 bottom-1/4 w-1 rounded-r-full bg-gradient-to-b from-flux-orange to-flux-pink shadow-[0_0_10px_rgba(255,123,0,0.5)]"
+                      className="absolute left-0 top-1/4 bottom-1/4 w-1 rounded-r-full bg-flux-orange"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                     />
                   )}
@@ -148,10 +136,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                   />
                   <span className="relative z-10 font-medium text-[15px]">{label}</span>
                   {active && (
-                    <ChevronRight
-                      size={14}
-                      className="relative z-10 ml-auto opacity-50 text-flux-pink"
-                    />
+                    <ChevronRight size={14} className="relative z-10 ml-auto text-flux-orange" />
                   )}
                 </Link>
               );
@@ -162,11 +147,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
           <div className="p-4 lg:p-0 mt-auto hidden lg:block shrink-0 relative">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <div
+                <button
+                  type="button"
                   data-tour="tour-profile"
-                  className="lg:bg-[#111111]/70 lg:backdrop-blur-3xl lg:border lg:border-white/[0.08] hover:lg:border-flux-violet/30 lg:rounded-[2rem] lg:shadow-[0_10px_40px_rgba(0,0,0,0.3)] rounded-2xl bg-white/[0.03] border border-white/[0.05] p-3 lg:p-4 flex items-center gap-4 hover:bg-white/[0.05] transition-all duration-500 cursor-pointer group overflow-hidden relative outline-none"
+                  className="group flex w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left hover:bg-secondary focus-visible:outline-2 focus-visible:outline-flux-orange"
                 >
-                  <div className="size-11 shrink-0 rounded-xl bg-gradient-to-tr from-flux-violet to-flux-pink flex items-center justify-center text-sm font-bold text-white shadow-inner relative z-10 overflow-hidden">
+                  <span className="size-11 shrink-0 rounded-xl bg-gradient-to-tr from-flux-violet to-flux-pink flex items-center justify-center text-sm font-bold text-white shadow-inner relative z-10 overflow-hidden">
                     {profile.avatar ? (
                       <img
                         src={profile.avatar}
@@ -176,17 +162,16 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                     ) : (
                       initials
                     )}
-                  </div>
-                  <div className="min-w-0 flex-1 relative z-10">
-                    <p className="text-sm font-semibold truncate group-hover:text-white text-white/90 transition-colors">
+                  </span>
+                  <span className="min-w-0 flex-1 relative z-10">
+                    <span className="block text-sm font-semibold truncate group-hover:text-white text-white/90 transition-colors">
                       {displayName}
-                    </p>
-                    <p className="text-xs text-white/40 truncate mt-0.5">
+                    </span>
+                    <span className="block text-xs text-muted-foreground truncate mt-0.5">
                       {profile.currency} · {profile.monthly_income.toLocaleString("en-IN")}/mo
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-r from-flux-violet/0 via-flux-violet/5 to-flux-pink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2rem]" />
-                </div>
+                    </span>
+                  </span>
+                </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
