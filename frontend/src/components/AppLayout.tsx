@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -15,9 +15,12 @@ import {
   Search,
   MoreHorizontal,
   Plus,
+  MessageSquarePlus,
 } from "lucide-react";
 import { useProfile, useFinanceData } from "@/hooks/useFinanceData";
 import { store } from "@/lib/store";
+import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback";
+import { FeedbackDialog } from "./FeedbackDialog";
 import { GlobalSearch } from "./GlobalSearch";
 import { NotificationBell } from "./NotificationBell";
 import { OnboardingTour } from "./OnboardingTour";
@@ -53,6 +56,13 @@ export function AppLayout({ children, title }: AppLayoutProps) {
   const navigate = useNavigate();
   const profile = useFinanceData().profile;
   const [searchOpen, setSearchOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpenFeedback = () => setFeedbackOpen(true);
+    window.addEventListener(OPEN_FEEDBACK_EVENT, handleOpenFeedback);
+    return () => window.removeEventListener(OPEN_FEEDBACK_EVENT, handleOpenFeedback);
+  }, []);
 
   const displayName = profile.display_name || "User";
   const initials = displayName
@@ -74,6 +84,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
   return (
     <div className="min-h-screen bg-background text-foreground flex overflow-hidden relative selection:bg-flux-orange/30">
       <GlobalSearch open={searchOpen} setOpen={setSearchOpen} />
+      <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
       <OnboardingTour />
       {/* Ambient background glow & grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -185,6 +196,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 >
                   Profile Settings
                 </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setFeedbackOpen(true)}
+                  className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+                >
+                  <MessageSquarePlus size={15} /> Send Feedback
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -227,6 +244,19 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               <Search size={16} />
             </button>
 
+            <button
+              type="button"
+              onClick={() => setFeedbackOpen(true)}
+              aria-label="Send feedback"
+              className="size-9 md:w-auto lg:h-11 md:px-3.5 flex items-center justify-center gap-2 rounded-full bg-white/[0.03] border border-white/[0.08] text-white/70 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md group cursor-pointer"
+            >
+              <MessageSquarePlus
+                size={16}
+                className="group-hover:text-flux-orange transition-colors"
+              />
+              <span className="hidden md:inline text-[13px] font-medium">Feedback</span>
+            </button>
+
             <NotificationBell />
 
             {/* Mobile User Profile */}
@@ -260,6 +290,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                     className="cursor-pointer focus:bg-white/10 focus:text-white"
                   >
                     Profile Settings
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setFeedbackOpen(true)}
+                    className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+                  >
+                    <MessageSquarePlus size={15} /> Send Feedback
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -385,6 +421,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
                 Profile Settings
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => setFeedbackOpen(true)}
+                className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+              >
+                <MessageSquarePlus size={16} /> Send Feedback
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
