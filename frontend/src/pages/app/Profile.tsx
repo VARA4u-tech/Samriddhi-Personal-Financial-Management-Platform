@@ -5,8 +5,9 @@ import { useProfile } from "@/hooks/useFinanceData";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Save, Download, AlertTriangle, UserX, Check } from "lucide-react";
+import { Save, Download, AlertTriangle, UserX, Check, MessageSquarePlus } from "lucide-react";
 import { AVATAR_OPTIONS } from "@/lib/avatars";
+import { openFeedbackDialog } from "@/lib/feedback";
 import * as XLSX from "xlsx";
 import { parseISO, format } from "date-fns";
 
@@ -194,6 +195,24 @@ export default function Profile() {
             className="rounded-2xl bg-flux-lime/10 border border-flux-lime/20 text-flux-lime font-semibold py-4 px-6 flex items-center justify-center gap-2 transition-all hover:bg-flux-lime/20"
           >
             <Download size={20} /> Download My Data
+          </motion.button>
+        </section>
+
+        {/* Feedback Section */}
+        <section className="bg-card border border-foreground/10 rounded-3xl p-6 sm:p-8">
+          <h2 className="text-2xl font-display font-semibold mb-2">Share Feedback</h2>
+          <p className="text-muted-foreground mb-6 max-w-xl">
+            Spotted a bug or have an idea to make Samriddhi better? Send feedback via a pre-filled
+            GitHub Issue or email without exposing any of your financial data.
+          </p>
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={openFeedbackDialog}
+            className="rounded-2xl bg-flux-orange/15 border border-flux-orange/30 text-flux-orange font-semibold py-4 px-6 flex items-center justify-center gap-2 transition-all hover:bg-flux-orange/25 cursor-pointer"
+          >
+            <MessageSquarePlus size={20} /> Send Feedback
           </motion.button>
         </section>
 
