@@ -5,15 +5,27 @@ import { useProfile } from "@/hooks/useFinanceData";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Save, Download, AlertTriangle, UserX, Check, MessageSquarePlus } from "lucide-react";
+import {
+  Save,
+  Download,
+  AlertTriangle,
+  UserX,
+  Check,
+  MessageSquarePlus,
+  Smartphone,
+  CheckCircle2,
+  Share,
+} from "lucide-react";
 import { AVATAR_OPTIONS } from "@/lib/avatars";
 import { openFeedbackDialog } from "@/lib/feedback";
+import { usePwaInstall } from "@/hooks/usePwa";
 import * as XLSX from "xlsx";
 import { parseISO, format } from "date-fns";
 
 export default function Profile() {
   const navigate = useNavigate();
   const profile = useProfile();
+  const { canInstall, isInstalled, isIosInstallable, promptInstall } = usePwaInstall();
 
   const [name, setName] = useState(profile.display_name);
   const [selectedAvatar, setSelectedAvatar] = useState(profile.avatar || "");
@@ -178,6 +190,51 @@ export default function Profile() {
               <Save size={20} /> Save Changes
             </motion.button>
           </form>
+        </section>
+
+        {/* Install App (PWA) Section */}
+        <section className="bg-card border border-foreground/10 rounded-3xl p-6 sm:p-8">
+          <h2 className="text-2xl font-display font-semibold mb-2">Install as App (PWA)</h2>
+          <p className="text-muted-foreground mb-6 max-w-xl">
+            Install Samriddhi on your phone or desktop for fast home-screen launch and full offline
+            access. All your financial records stay locally in your browser.
+          </p>
+
+          {isInstalled ? (
+            <div className="inline-flex items-center gap-2.5 rounded-2xl bg-flux-green/15 border border-flux-green/30 px-5 py-3.5 text-sm font-semibold text-flux-green">
+              <CheckCircle2 size={18} />
+              Samriddhi is installed on this device
+            </div>
+          ) : canInstall ? (
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={async () => {
+                const outcome = await promptInstall();
+                if (outcome === "accepted") {
+                  toast.success("Samriddhi installed!");
+                }
+              }}
+              className="rounded-2xl bg-flux-orange text-[#0f0e0d] font-semibold py-4 px-6 flex items-center justify-center gap-2 transition-all hover:bg-flux-orange/90 cursor-pointer"
+            >
+              <Smartphone size={20} /> Install Samriddhi App
+            </motion.button>
+          ) : isIosInstallable ? (
+            <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-sm text-muted-foreground space-y-1.5 max-w-lg">
+              <p className="font-medium text-white flex items-center gap-2">
+                <Share size={16} className="text-flux-orange" /> Install on iPhone / iPad
+              </p>
+              <p>1. Tap the Share button in Safari&apos;s toolbar.</p>
+              <p>2. Scroll down and select &ldquo;Add to Home Screen&rdquo;.</p>
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Open your browser&apos;s menu and choose{" "}
+              <span className="text-white font-medium">Install App</span> or{" "}
+              <span className="text-white font-medium">Add to Home Screen</span> anytime.
+            </p>
+          )}
         </section>
 
         {/* Data Export Section */}
