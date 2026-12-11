@@ -18,10 +18,9 @@ import {
   MessageSquarePlus,
   Download,
   WifiOff,
-  Share,
 } from "lucide-react";
 import { useProfile, useFinanceData } from "@/hooks/useFinanceData";
-import { useOnlineStatus, usePwaInstall } from "@/hooks/usePwa";
+import { openInstallGuide, useOnlineStatus, usePwaInstall } from "@/hooks/usePwa";
 import { store } from "@/lib/store";
 import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback";
 import { FeedbackDialog } from "./FeedbackDialog";
@@ -78,6 +77,14 @@ export function AppLayout({ children, title }: AppLayoutProps) {
   }, []);
 
   const displayName = profile.display_name || "User";
+  const handleInstallClick = async () => {
+    if (canInstall) {
+      const outcome = await promptInstall();
+      if (outcome === "unavailable") openInstallGuide();
+    } else {
+      openInstallGuide();
+    }
+  };
   const initials = displayName
     .split(" ")
     .map((n: string) => n[0])
@@ -168,36 +175,42 @@ export function AppLayout({ children, title }: AppLayoutProps) {
           </nav>
 
           {/* Install App Card (Desktop Sidebar) */}
-          {(canInstall || isIosInstallable) && !isInstalled && !bannerDismissed && (
+          {!isInstalled && !bannerDismissed && (
             <div className="hidden lg:block shrink-0 rounded-2xl border border-flux-orange/25 bg-flux-orange/[0.08] p-3.5 relative">
               <button
                 type="button"
                 onClick={dismissBanner}
-                aria-label="Dismiss install prompt"
+                aria-label="Snooze install prompt for 7 days"
                 className="absolute top-2.5 right-2.5 size-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X size={13} />
               </button>
               <p className="text-xs font-semibold text-white pr-6">Install Samriddhi App</p>
               <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-                {isIosInstallable
-                  ? "Tap Share then Add to Home Screen for instant offline access."
-                  : "Launch from your dock and track finances offline."}
+                {canInstall
+                  ? "Launch from your dock and track finances offline."
+                  : isIosInstallable
+                    ? "Add to Home Screen in Safari for instant offline access."
+                    : "Install for a fast standalone window and offline access."}
               </p>
-              {canInstall && (
+              <div className="mt-2.5 flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => void promptInstall()}
-                  className="mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-xl bg-flux-orange px-3 py-2 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
+                  onClick={() => void handleInstallClick()}
+                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-flux-orange px-3 py-2 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
                 >
-                  <Download size={13} /> Install App
+                  <Download size={13} /> {canInstall ? "Install App" : "How to Install"}
                 </button>
-              )}
-              {isIosInstallable && !canInstall && (
-                <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-flux-orange">
-                  <Share size={12} /> Use Safari Share menu
-                </div>
-              )}
+                {canInstall && (
+                  <button
+                    type="button"
+                    onClick={openInstallGuide}
+                    className="rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 text-[11px] font-medium text-white/80 hover:bg-white/[0.1] hover:text-white transition-colors cursor-pointer"
+                  >
+                    Guide
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -249,6 +262,14 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 >
                   <MessageSquarePlus size={15} /> Send Feedback
                 </DropdownMenuItem>
+                {!isInstalled && (
+                  <DropdownMenuItem
+                    onClick={() => void handleInstallClick()}
+                    className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+                  >
+                    <Download size={15} /> Install App
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -353,6 +374,14 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                   >
                     <MessageSquarePlus size={15} /> Send Feedback
                   </DropdownMenuItem>
+                  {!isInstalled && (
+                    <DropdownMenuItem
+                      onClick={() => void handleInstallClick()}
+                      className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+                    >
+                      <Download size={15} /> Install App
+                    </DropdownMenuItem>
+                  )}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -361,6 +390,42 @@ export function AppLayout({ children, title }: AppLayoutProps) {
 
         {/* Scrollable page content */}
         <div className="flex-1 overflow-y-auto scrollbar-hide pb-[calc(9rem+env(safe-area-inset-bottom))] lg:pb-10 relative">
+          {!isInstalled && !bannerDismissed && (
+            <div className="lg:hidden px-4 pt-1 pb-2">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-flux-orange/25 bg-[#181412]/95 px-3.5 py-2.5 shadow-md">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <img
+                    src="/pwa-192x192.png"
+                    alt="Samriddhi"
+                    className="size-8 rounded-lg border border-white/10 bg-[#141210] p-0.5 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-white truncate">Get Samriddhi App</p>
+                    <p className="text-[11px] text-muted-foreground truncate">
+                      Install for fast offline access
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => void handleInstallClick()}
+                    className="rounded-xl bg-flux-orange px-3 py-1.5 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
+                  >
+                    Install
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismissBanner}
+                    aria-label="Snooze install banner for 7 days"
+                    className="size-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
           <div className="lg:pr-8">
             <AnimatePresence mode="wait">
               <motion.div
@@ -484,6 +549,14 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               >
                 <MessageSquarePlus size={16} /> Send Feedback
               </DropdownMenuItem>
+              {!isInstalled && (
+                <DropdownMenuItem
+                  onClick={() => void handleInstallClick()}
+                  className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+                >
+                  <Download size={16} /> Install App
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
