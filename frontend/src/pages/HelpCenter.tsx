@@ -1,9 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, LifeBuoy, Search, Book, HelpCircle, Settings } from "lucide-react";
+import { ArrowLeft, LifeBuoy, Search, Book, HelpCircle, Settings, Download } from "lucide-react";
 import { motion } from "framer-motion";
+import { openInstallGuide } from "@/hooks/usePwa";
 
 const faqs = [
+  {
+    q: "How do I install Samriddhi as an app on my phone or desktop?",
+    a: "Samriddhi is a Progressive Web App (PWA) that works offline. On Chrome/Edge click Install in the address bar or top menu; on iPhone/iPad open in Safari, tap Share, and choose Add to Home Screen.",
+    hasInstallAction: true,
+  },
   {
     q: "Is my financial data secure?",
     a: "Absolutely. Samriddhi uses a 100% local architecture. All your data is saved directly in your browser's Local Storage. We do not have access to your data, and it is never sent to any remote servers.",
@@ -108,6 +114,15 @@ export default function HelpCenter() {
                 >
                   <h4 className="text-lg font-medium text-white mb-2">{faq.q}</h4>
                   <p className="text-sm text-white/50 leading-relaxed">{faq.a}</p>
+                  {"hasInstallAction" in faq && faq.hasInstallAction && (
+                    <button
+                      type="button"
+                      onClick={openInstallGuide}
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-flux-orange hover:underline cursor-pointer"
+                    >
+                      <Download size={13} /> Open Install Guide
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
