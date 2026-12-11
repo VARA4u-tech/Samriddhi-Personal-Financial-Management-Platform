@@ -11,11 +11,12 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Navigation, BrandMark, MagneticLink } from "@/components/Navigation";
 import { useProfile } from "@/hooks/useFinanceData";
+import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -124,6 +125,7 @@ export default function Index() {
   const { scrollY, scrollYProgress } = useScroll();
   const navigate = useNavigate();
   const profile = useProfile();
+  const { canInstall, isInstalled, promptInstall } = usePwaInstall();
   const getStartedLink = profile.is_onboarded ? "/dashboard" : "/onboarding";
   const smoothY = useSpring(scrollY, { stiffness: 80, damping: 22, mass: 0.4 });
   const heroY = useTransform(smoothY, [0, 900], [0, 170]);
@@ -239,14 +241,31 @@ export default function Index() {
                 browser.
               </p>
 
-              <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <div className="mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
                 <button
                   onClick={() => navigate(getStartedLink)}
-                  className="group flex items-center justify-center gap-2 rounded-full bg-flux-orange px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-105 active:scale-95"
+                  className="group flex items-center justify-center gap-2 rounded-full bg-flux-orange px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   {profile.is_onboarded ? "Go to Dashboard" : "Get Started"}
                   <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </button>
+                {!isInstalled && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (canInstall) {
+                        const outcome = await promptInstall();
+                        if (outcome === "unavailable") openInstallGuide();
+                      } else {
+                        openInstallGuide();
+                      }
+                    }}
+                    className="group flex items-center gap-2 rounded-full border border-foreground/20 bg-card/80 px-5 py-3 text-sm font-semibold text-foreground hover:border-flux-orange/60 hover:bg-card transition-colors cursor-pointer"
+                  >
+                    <Download className="size-4 text-flux-orange transition-transform group-hover:-translate-y-0.5" />
+                    Install App
+                  </button>
+                )}
                 <a
                   href="#features"
                   className="group flex items-center gap-3 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
