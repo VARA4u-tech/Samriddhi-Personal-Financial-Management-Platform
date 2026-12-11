@@ -6,7 +6,19 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
-const DISMISS_STORAGE_KEY = "samriddhi_pwa_banner_dismissed";
+const DISMISS_STORAGE_KEY = "samriddhi_pwa_dismissed_at";
+export const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+export const OPEN_INSTALL_GUIDE_EVENT = "samriddhi:open-install-guide";
+
+export type InstallEnvironment =
+  | "installed"
+  | "chromium-prompt"
+  | "ios-safari"
+  | "ios-other-browser"
+  | "macos-safari"
+  | "desktop-manual";
+
+export type InstallPlatformTab = "android" | "ios" | "desktop";
 
 export function isStandaloneDisplayMode(): boolean {
   if (typeof window === "undefined") return false;
@@ -21,6 +33,49 @@ export function isIosSafariUserAgent(ua: string, maxTouchPoints = 0): boolean {
   if (!isIosDevice) return false;
   const isThirdPartyIosBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(ua);
   return !isThirdPartyIosBrowser && /Safari/i.test(ua);
+}
+
+export function getInstallEnvironment(
+  ua: string,
+  maxTouchPoints: number,
+  canPrompt: boolean,
+  isInstalled: boolean,
+): InstallEnvironment {
+  if (isInstalled) return "installed";
+  if (canPrompt) return "chromium-prompt";
+
+  const isIos = /iPad|iPhone|iPod/i.test(ua) || (/Macintosh/i.test(ua) && maxTouchPoints > 1);
+  if (isIos) {
+    return isIosSafariUserAgent(ua, maxTouchPoints) ? "ios-safari" : "ios-other-browser";
+  }
+
+  const isMacSafari =
+    /Macintosh/i.test(ua) && /Safari/i.test(ua) && !/Chrome|Chromium|Edg/i.test(ua);
+  return isMacSafari ? "macos-safari" : "desktop-manual";
+}
+
+export function getSuggestedInstallTab(
+  ua: string,
+  maxTouchPoints: number,
+  env: InstallEnvironment,
+): InstallPlatformTab {
+  if (env === "ios-safari" || env === "ios-other-browser") return "ios";
+  if (/Android/i.test(ua)) return "android";
+  if (/iPad|iPhone|iPod/i.test(ua) || (/Macintosh/i.test(ua) && maxTouchPoints > 1)) return "ios";
+  return "desktop";
+}
+
+export function isBannerSnoozed(rawTimestamp: string | null, nowMs = Date.now()): boolean {
+  if (!rawTimestamp) return false;
+  const dismissedAt = Number(rawTimestamp);
+  if (!Number.isFinite(dismissedAt) || dismissedAt <= 0) return false;
+  return nowMs - dismissedAt < DISMISS_COOLDOWN_MS;
+}
+
+export function openInstallGuide(): void {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(OPEN_INSTALL_GUIDE_EVENT));
+  }
 }
 
 function subscribeOnline(cb: () => void) {
@@ -53,7 +108,10 @@ let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let installedState = isStandaloneDisplayMode();
 let dismissedState = (() => {
   try {
-    return typeof localStorage !== "undefined" && localStorage.getItem(DISMISS_STORAGE_KEY) === "1";
+    return (
+      typeof localStorage !== "undefined" &&
+      isBannerSnoozed(localStorage.getItem(DISMISS_STORAGE_KEY))
+    );
   } catch {
     return false;
   }
@@ -102,10 +160,22 @@ function getInstallSnapshot(): InstallSnapshot {
 export function usePwaInstall() {
   const snapshot = useSyncExternalStore(subscribeInstall, getInstallSnapshot, getInstallSnapshot);
 
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  const maxTouchPoints = typeof navigator !== "undefined" ? (navigator.maxTouchPoints ?? 0) : 0;
+
   const isIosInstallable =
     typeof navigator !== "undefined" &&
     !snapshot.isInstalled &&
-    isIosSafariUserAgent(navigator.userAgent, navigator.maxTouchPoints ?? 0);
+    isIosSafariUserAgent(ua, maxTouchPoints);
+
+  const installEnvironment = getInstallEnvironment(
+    ua,
+    maxTouchPoints,
+    snapshot.canInstall,
+    snapshot.isInstalled,
+  );
+
+  const suggestedTab = getSuggestedInstallTab(ua, maxTouchPoints, installEnvironment);
 
   const promptInstall = useCallback(async (): Promise<"accepted" | "dismissed" | "unavailable"> => {
     if (!deferredPrompt) return "unavailable";
@@ -122,7 +192,7 @@ export function usePwaInstall() {
   const dismissBanner = useCallback(() => {
     dismissedState = true;
     try {
-      localStorage.setItem(DISMISS_STORAGE_KEY, "1");
+      localStorage.setItem(DISMISS_STORAGE_KEY, String(Date.now()));
     } catch {
       /* ignore storage failure */
     }
@@ -134,6 +204,8 @@ export function usePwaInstall() {
     isInstalled: snapshot.isInstalled,
     bannerDismissed: snapshot.bannerDismissed,
     isIosInstallable,
+    installEnvironment,
+    suggestedTab,
     promptInstall,
     dismissBanner,
   };
