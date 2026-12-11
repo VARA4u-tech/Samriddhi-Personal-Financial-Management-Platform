@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
 
 import PageTransition from "./components/PageTransition";
+import { PwaManager } from "./components/PwaManager";
 const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
@@ -29,6 +30,7 @@ export default function App() {
 
   return (
     <>
+      <PwaManager />
       <Toaster
         position="top-right"
         toastOptions={{
