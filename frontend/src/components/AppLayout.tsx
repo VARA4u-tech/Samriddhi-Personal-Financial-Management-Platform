@@ -16,8 +16,12 @@ import {
   MoreHorizontal,
   Plus,
   MessageSquarePlus,
+  Download,
+  WifiOff,
+  Share,
 } from "lucide-react";
 import { useProfile, useFinanceData } from "@/hooks/useFinanceData";
+import { useOnlineStatus, usePwaInstall } from "@/hooks/usePwa";
 import { store } from "@/lib/store";
 import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback";
 import { FeedbackDialog } from "./FeedbackDialog";
@@ -55,6 +59,15 @@ export function AppLayout({ children, title }: AppLayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const profile = useFinanceData().profile;
+  const isOnline = useOnlineStatus();
+  const {
+    canInstall,
+    isInstalled,
+    isIosInstallable,
+    bannerDismissed,
+    promptInstall,
+    dismissBanner,
+  } = usePwaInstall();
   const [searchOpen, setSearchOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
@@ -154,6 +167,40 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             })}
           </nav>
 
+          {/* Install App Card (Desktop Sidebar) */}
+          {(canInstall || isIosInstallable) && !isInstalled && !bannerDismissed && (
+            <div className="hidden lg:block shrink-0 rounded-2xl border border-flux-orange/25 bg-flux-orange/[0.08] p-3.5 relative">
+              <button
+                type="button"
+                onClick={dismissBanner}
+                aria-label="Dismiss install prompt"
+                className="absolute top-2.5 right-2.5 size-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <X size={13} />
+              </button>
+              <p className="text-xs font-semibold text-white pr-6">Install Samriddhi App</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
+                {isIosInstallable
+                  ? "Tap Share then Add to Home Screen for instant offline access."
+                  : "Launch from your dock and track finances offline."}
+              </p>
+              {canInstall && (
+                <button
+                  type="button"
+                  onClick={() => void promptInstall()}
+                  className="mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-xl bg-flux-orange px-3 py-2 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
+                >
+                  <Download size={13} /> Install App
+                </button>
+              )}
+              {isIosInstallable && !canInstall && (
+                <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-flux-orange">
+                  <Share size={12} /> Use Safari Share menu
+                </div>
+              )}
+            </div>
+          )}
+
           {/* User Profile Island */}
           <div className="p-4 lg:p-0 mt-auto hidden lg:block shrink-0 relative">
             <DropdownMenu>
@@ -221,6 +268,15 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             <h1 className="font-display text-base leading-tight sm:text-xl lg:text-2xl font-bold tracking-tight text-foreground">
               {pageTitle}
             </h1>
+            {!isOnline && (
+              <span
+                role="status"
+                className="inline-flex items-center gap-1.5 rounded-full border border-flux-orange/30 bg-flux-orange/15 px-2.5 py-1 text-[11px] font-medium text-flux-orange shrink-0"
+              >
+                <WifiOff size={12} />
+                <span className="hidden sm:inline">Offline</span>
+              </span>
+            )}
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 lg:gap-5">
