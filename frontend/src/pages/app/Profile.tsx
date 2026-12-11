@@ -14,11 +14,11 @@ import {
   MessageSquarePlus,
   Smartphone,
   CheckCircle2,
-  Share,
+  HelpCircle,
 } from "lucide-react";
 import { AVATAR_OPTIONS } from "@/lib/avatars";
 import { openFeedbackDialog } from "@/lib/feedback";
-import { usePwaInstall } from "@/hooks/usePwa";
+import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 import * as XLSX from "xlsx";
 import { parseISO, format } from "date-fns";
 
@@ -205,35 +205,49 @@ export default function Profile() {
               <CheckCircle2 size={18} />
               Samriddhi is installed on this device
             </div>
-          ) : canInstall ? (
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={async () => {
-                const outcome = await promptInstall();
-                if (outcome === "accepted") {
-                  toast.success("Samriddhi installed!");
-                }
-              }}
-              className="rounded-2xl bg-flux-orange text-[#0f0e0d] font-semibold py-4 px-6 flex items-center justify-center gap-2 transition-all hover:bg-flux-orange/90 cursor-pointer"
-            >
-              <Smartphone size={20} /> Install Samriddhi App
-            </motion.button>
-          ) : isIosInstallable ? (
-            <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-sm text-muted-foreground space-y-1.5 max-w-lg">
-              <p className="font-medium text-white flex items-center gap-2">
-                <Share size={16} className="text-flux-orange" /> Install on iPhone / iPad
-              </p>
-              <p>1. Tap the Share button in Safari&apos;s toolbar.</p>
-              <p>2. Scroll down and select &ldquo;Add to Home Screen&rdquo;.</p>
-            </div>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              Open your browser&apos;s menu and choose{" "}
-              <span className="text-white font-medium">Install App</span> or{" "}
-              <span className="text-white font-medium">Add to Home Screen</span> anytime.
-            </p>
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                {canInstall && (
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={async () => {
+                      const outcome = await promptInstall();
+                      if (outcome === "accepted") {
+                        toast.success("Samriddhi installed!");
+                      } else if (outcome === "unavailable") {
+                        openInstallGuide();
+                      }
+                    }}
+                    className="rounded-2xl bg-flux-orange text-[#0f0e0d] font-semibold py-4 px-6 flex items-center justify-center gap-2 transition-all hover:bg-flux-orange/90 cursor-pointer"
+                  >
+                    <Smartphone size={20} /> Install Samriddhi App
+                  </motion.button>
+                )}
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={openInstallGuide}
+                  className={
+                    canInstall
+                      ? "rounded-2xl border border-foreground/15 bg-white/[0.04] text-foreground font-semibold py-4 px-6 flex items-center justify-center gap-2 transition-all hover:bg-white/[0.08] cursor-pointer"
+                      : "rounded-2xl bg-flux-orange text-[#0f0e0d] font-semibold py-4 px-6 flex items-center justify-center gap-2 transition-all hover:bg-flux-orange/90 cursor-pointer"
+                  }
+                >
+                  <HelpCircle size={20} />
+                  {canInstall ? "View Install Guide" : "How to Install App"}
+                </motion.button>
+              </div>
+              {isIosInstallable && !canInstall && (
+                <p className="text-xs text-muted-foreground">
+                  In Safari, tap <span className="text-white font-medium">Share</span> then choose{" "}
+                  <span className="text-white font-medium">Add to Home Screen</span>.
+                </p>
+              )}
+            </div>
           )}
         </section>
 
