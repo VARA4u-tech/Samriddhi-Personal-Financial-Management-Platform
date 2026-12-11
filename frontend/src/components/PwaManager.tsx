@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { toast } from "sonner";
-import { useOnlineStatus } from "@/hooks/usePwa";
+import { OPEN_INSTALL_GUIDE_EVENT, useOnlineStatus } from "@/hooks/usePwa";
+import { InstallGuideDialog } from "@/components/InstallGuideDialog";
 
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000;
 
@@ -9,6 +10,7 @@ export function PwaManager() {
   const isOnline = useOnlineStatus();
   const wasOfflineRef = useRef(!isOnline);
   const intervalRef = useRef<number | null>(null);
+  const [installGuideOpen, setInstallGuideOpen] = useState(false);
 
   const {
     needRefresh: [needRefresh, setNeedRefresh],
@@ -29,7 +31,20 @@ export function PwaManager() {
   });
 
   useEffect(() => {
+    const handleOpenInstallGuide = () => setInstallGuideOpen(true);
+    const handleAppInstalled = () => {
+      setInstallGuideOpen(false);
+      toast.success("Samriddhi installed!", {
+        id: "pwa-installed",
+        description: "Launch anytime from your home screen or desktop apps menu.",
+      });
+    };
+
+    window.addEventListener(OPEN_INSTALL_GUIDE_EVENT, handleOpenInstallGuide);
+    window.addEventListener("appinstalled", handleAppInstalled);
     return () => {
+      window.removeEventListener(OPEN_INSTALL_GUIDE_EVENT, handleOpenInstallGuide);
+      window.removeEventListener("appinstalled", handleAppInstalled);
       if (intervalRef.current !== null) {
         window.clearInterval(intervalRef.current);
       }
@@ -79,5 +94,5 @@ export function PwaManager() {
     }
   }, [isOnline]);
 
-  return null;
+  return <InstallGuideDialog open={installGuideOpen} onOpenChange={setInstallGuideOpen} />;
 }
