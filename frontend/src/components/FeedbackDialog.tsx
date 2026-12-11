@@ -30,6 +30,7 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useOnlineStatus } from "@/hooks/usePwa";
 import {
   buildFeedbackPayload,
   FEEDBACK_SENTIMENTS,
@@ -57,6 +58,7 @@ const TOPIC_ICONS: Record<
 
 export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
   const isMobile = useIsMobile();
+  const isOnline = useOnlineStatus();
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const pillLayoutId = useId();
@@ -388,6 +390,12 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
           </div>
 
           {/* Zero-backend Delivery Actions */}
+          {!isOnline && (
+            <p className="text-xs text-flux-orange bg-flux-orange/10 border border-flux-orange/25 rounded-xl px-3 py-2">
+              You&apos;re offline right now — use Copy to save your feedback, or send via
+              GitHub/Email once connected.
+            </p>
+          )}
           <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
             <motion.button
               type="button"
