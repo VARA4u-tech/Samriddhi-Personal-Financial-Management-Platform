@@ -15,6 +15,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Navigation, BrandMark, MagneticLink } from "@/components/Navigation";
+import { WorkspacePreview } from "@/components/landing/WorkspacePreview";
 import { useProfile } from "@/hooks/useFinanceData";
 import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 
@@ -414,6 +415,11 @@ export default function Index() {
             </p>
           </div>
         </section>
+
+        <WorkspacePreview
+          onGetStarted={() => navigate(getStartedLink)}
+          ctaLabel={profile.is_onboarded ? "Open Live Dashboard" : "Try Live Workspace"}
+        />
 
         <section
           id="capabilities"
