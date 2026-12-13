@@ -12,6 +12,7 @@ import Lenis from "lenis";
 import { ArrowDown, ArrowUp, ArrowUpRight, Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { toast } from "sonner";
 import { Navigation, BrandMark, MagneticLink } from "@/components/Navigation";
 import { WorkspacePreview } from "@/components/landing/WorkspacePreview";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
@@ -497,12 +498,14 @@ export default function Index() {
                   <p className="font-display mb-2 sm:mb-3 text-xs uppercase tracking-[0.2em] opacity-60">
                     Sitemap
                   </p>
-                  <ul className="space-y-1.5 sm:space-y-2 font-display text-sm sm:text-base font-medium">
+                  <ul className="space-y-1 sm:space-y-1.5 font-display text-sm font-medium">
                     {[
-                      ["Features", "#features"],
+                      ["Preview", "#preview"],
+                      ["How It Works", "#how-it-works"],
                       ["Capabilities", "#capabilities"],
-                      ["Platform", "#platform"],
-                      ["Top", "#top"],
+                      ["Modules", "#features"],
+                      ["Install App", "#install-app"],
+                      ["FAQ", "#faq"],
                     ].map(([label, href]) => (
                       <li key={label}>
                         <a href={href} className="hover:underline underline-offset-2">
@@ -514,29 +517,47 @@ export default function Index() {
                 </div>
               </div>
 
-              {/* Socials — lime block */}
+              {/* Community / Links — lime block */}
               <div
                 className="flux-float col-span-1 min-h-[160px] flex flex-col justify-between rounded-tl-xl rounded-br-xl rounded-tr-[3rem] rounded-bl-[3rem] bg-flux-lime p-5 sm:p-6 text-primary-foreground lg:col-span-3 lg:min-h-[200px]"
                 style={{ animationDelay: "-1.5s" }}
               >
                 <span className="font-display text-4xl sm:text-7xl lg:text-8xl font-semibold leading-none">
-                  Social
+                  Links
                 </span>
                 <div>
-                  <p className="font-display mb-2 sm:mb-3 text-xs uppercase tracking-[0.2em] opacity-60">
-                    Socials
+                  <p className="font-display mb-2 sm:mb-3 text-xs uppercase tracking-[0.2em] opacity-75">
+                    Open Source
                   </p>
                   <ul className="space-y-1.5 sm:space-y-2 font-display text-sm sm:text-base font-medium">
-                    {["Instagram", "Twitter", "LinkedIn"].map((label) => (
-                      <li key={label}>
-                        <button
-                          type="button"
-                          onClick={(e) => e.preventDefault()}
+                    {[
+                      {
+                        label: "GitHub",
+                        href: "https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform",
+                        external: true,
+                      },
+                      {
+                        label: "Report Issue",
+                        href: "https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform/issues",
+                        external: true,
+                      },
+                      {
+                        label: "Email Team",
+                        href: "mailto:hello@samriddhi.app",
+                        external: false,
+                      },
+                    ].map((item) => (
+                      <li key={item.label}>
+                        <a
+                          href={item.href}
+                          {...(item.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
                           className="group inline-flex items-center gap-1.5 hover:underline underline-offset-2"
                         >
-                          {label}
-                          <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
-                        </button>
+                          {item.label}
+                          <ArrowUpRight className="size-3 opacity-60 transition-all group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </a>
                       </li>
                     ))}
                   </ul>
@@ -598,21 +619,27 @@ export default function Index() {
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
+                      const trimmed = email.trim();
+                      if (!trimmed) return;
+                      toast.success("You're on the early-access list!", {
+                        description: `Updates will be shared with ${trimmed}.`,
+                      });
                       setEmail("");
                     }}
                     className="flex flex-col sm:flex-row gap-3"
                   >
                     <input
                       type="email"
+                      required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       aria-label="Email address for newsletter"
                       placeholder="your@email.com"
-                      className="font-display flex-1 rounded-full border border-black/30 bg-black/20 px-5 py-3 text-sm text-black outline-none placeholder:text-black placeholder:opacity-60 focus:border-black/60 transition-colors"
+                      className="font-display flex-1 rounded-full border border-black/25 bg-white/85 px-5 py-3 text-sm text-black outline-none placeholder:text-black/55 focus:border-black transition-colors"
                     />
                     <button
                       type="submit"
-                      className="font-display rounded-full bg-black px-7 py-3 text-sm font-semibold text-flux-lime transition-opacity hover:opacity-80 whitespace-nowrap"
+                      className="font-display rounded-full bg-black px-7 py-3 text-sm font-semibold text-flux-lime transition-opacity hover:opacity-85 whitespace-nowrap cursor-pointer"
                     >
                       Subscribe →
                     </button>
