@@ -1,15 +1,12 @@
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowUpRight, ArrowDownRight, Plus, BarChart3 } from "lucide-react";
 import {
-  TrendingUp,
-  TrendingDown,
-  Wallet,
-  ArrowUpRight,
-  ArrowDownRight,
-  Plus,
-  BarChart3,
-} from "lucide-react";
+  AnimatedTrendingDownIcon,
+  AnimatedTrendingUpIcon,
+  AnimatedWalletIcon,
+} from "@/components/icons/AnimatedIcons";
 import {
   AreaChart,
   Area,
@@ -143,21 +140,21 @@ export default function DashboardPage() {
             {
               label: "Total Balance",
               value: fmt(totalBalance),
-              icon: <Wallet size={20} />,
+              icon: <AnimatedWalletIcon size={20} />,
               color: "from-flux-orange/20 to-flux-orange/5",
               ic: "text-flux-orange",
             },
             {
               label: "Monthly Income",
               value: fmt(monthlyIncome),
-              icon: <TrendingUp size={20} />,
+              icon: <AnimatedTrendingUpIcon size={20} />,
               color: "from-flux-green/20 to-flux-green/5",
               ic: "text-flux-green",
             },
             {
               label: "Monthly Expenses",
               value: fmt(monthlyExpenses),
-              icon: <TrendingDown size={20} />,
+              icon: <AnimatedTrendingDownIcon size={20} />,
               color: "from-flux-pink/20 to-flux-pink/5",
               ic: "text-flux-pink",
             },

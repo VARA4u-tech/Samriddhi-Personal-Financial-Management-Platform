@@ -3,13 +3,13 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Compass,
-  Download,
   Monitor,
   ShieldCheck,
   Smartphone,
   WifiOff,
   Zap,
 } from "lucide-react";
+import { AnimatedDownloadIcon } from "@/components/icons/AnimatedIcons";
 import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 
 const TARGET_PLATFORMS = [
@@ -116,7 +116,7 @@ export function PwaShowcaseSection() {
                   onClick={() => void handlePrimaryInstall()}
                   className="inline-flex items-center gap-2 rounded-full bg-flux-orange px-6 py-3 text-sm font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
                 >
-                  <Download size={16} />
+                  <AnimatedDownloadIcon size={16} />
                   {canInstall ? "Install App Now" : "How to Install"}
                 </button>
               )}
