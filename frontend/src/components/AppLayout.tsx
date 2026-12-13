@@ -2,23 +2,27 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  LayoutDashboard,
-  ArrowLeftRight,
-  PieChart,
-  Tag,
-  RefreshCw,
-  Target,
-  BarChart3,
   X,
-  Bell,
   ChevronRight,
-  Search,
   MoreHorizontal,
   Plus,
   MessageSquarePlus,
   Download,
   WifiOff,
 } from "lucide-react";
+import {
+  AnimatedBudgetsIcon,
+  AnimatedCategoriesIcon,
+  AnimatedDashboardIcon,
+  AnimatedDownloadIcon,
+  AnimatedFeedbackIcon,
+  AnimatedGoalsIcon,
+  AnimatedRecurringIcon,
+  AnimatedReportsIcon,
+  AnimatedSearchIcon,
+  AnimatedTransactionsIcon,
+  type AnimatedIconComponent,
+} from "@/components/icons/AnimatedIcons";
 import { useProfile, useFinanceData } from "@/hooks/useFinanceData";
 import { openInstallGuide, useOnlineStatus, usePwaInstall } from "@/hooks/usePwa";
 import { store } from "@/lib/store";
@@ -36,14 +40,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const navItems = [
-  { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-  { to: "/dashboard/transactions", icon: ArrowLeftRight, label: "Transactions" },
-  { to: "/dashboard/budgets", icon: PieChart, label: "Budgets" },
-  { to: "/dashboard/categories", icon: Tag, label: "Categories" },
-  { to: "/dashboard/recurring", icon: RefreshCw, label: "Recurring" },
-  { to: "/dashboard/savings", icon: Target, label: "Savings Goals" },
-  { to: "/dashboard/reports", icon: BarChart3, label: "Reports" },
+const navItems: readonly { to: string; icon: AnimatedIconComponent; label: string }[] = [
+  { to: "/dashboard", icon: AnimatedDashboardIcon, label: "Dashboard" },
+  { to: "/dashboard/transactions", icon: AnimatedTransactionsIcon, label: "Transactions" },
+  { to: "/dashboard/budgets", icon: AnimatedBudgetsIcon, label: "Budgets" },
+  { to: "/dashboard/categories", icon: AnimatedCategoriesIcon, label: "Categories" },
+  { to: "/dashboard/recurring", icon: AnimatedRecurringIcon, label: "Recurring" },
+  { to: "/dashboard/savings", icon: AnimatedGoalsIcon, label: "Savings Goals" },
+  { to: "/dashboard/reports", icon: AnimatedReportsIcon, label: "Reports" },
 ];
 
 const bottomNavLabels = ["Transactions", "Budgets", "Dashboard", "Reports"];
@@ -199,7 +203,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                   onClick={() => void handleInstallClick()}
                   className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-flux-orange px-3 py-2 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
                 >
-                  <Download size={13} /> {canInstall ? "Install App" : "How to Install"}
+                  <AnimatedDownloadIcon size={13} /> {canInstall ? "Install App" : "How to Install"}
                 </button>
                 {canInstall && (
                   <button
@@ -306,7 +310,10 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               onClick={() => setSearchOpen(true)}
               className="hidden sm:flex items-center gap-2 px-3 py-2 lg:px-4 lg:py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-white/40 hover:bg-white/[0.08] hover:text-white transition-all group backdrop-blur-md"
             >
-              <Search size={16} className="group-hover:text-flux-orange transition-colors" />
+              <AnimatedSearchIcon
+                size={16}
+                className="group-hover:text-flux-orange transition-colors"
+              />
               <span className="text-[13px] font-medium hidden sm:block">Search anything...</span>
               <div className="hidden lg:flex items-center gap-0.5 ml-6 text-[10px] font-bold text-white/30 bg-white/5 px-2 py-0.5 rounded-md shadow-inner border border-white/5">
                 <span>⌘</span>
@@ -318,7 +325,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               aria-label="Search transactions"
               className="sm:hidden size-9 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white transition-colors backdrop-blur-md"
             >
-              <Search size={16} />
+              <AnimatedSearchIcon size={16} />
             </button>
 
             <button
@@ -327,7 +334,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               aria-label="Send feedback"
               className="size-9 md:w-auto lg:h-11 md:px-3.5 flex items-center justify-center gap-2 rounded-full bg-white/[0.03] border border-white/[0.08] text-white/70 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md group cursor-pointer"
             >
-              <MessageSquarePlus
+              <AnimatedFeedbackIcon
                 size={16}
                 className="group-hover:text-flux-orange transition-colors"
               />
@@ -482,7 +489,6 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 >
                   <Icon
                     size={22}
-                    strokeWidth={active ? 2.5 : 2}
                     className={`transition-colors duration-300 ${
                       active ? "text-white" : "text-white/40 hover:text-white/80"
                     }`}
@@ -522,19 +528,19 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 onClick={() => navigate("/dashboard/categories")}
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
-                <Tag size={16} /> Categories
+                <AnimatedCategoriesIcon size={16} /> Categories
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => navigate("/dashboard/recurring")}
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
-                <RefreshCw size={16} /> Recurring
+                <AnimatedRecurringIcon size={16} /> Recurring
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => navigate("/dashboard/savings")}
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
-                <Target size={16} /> Savings Goals
+                <AnimatedGoalsIcon size={16} /> Savings Goals
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/10" />
               <DropdownMenuItem
