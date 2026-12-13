@@ -17,6 +17,7 @@ import { WorkspacePreview } from "@/components/landing/WorkspacePreview";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { PlatformModules } from "@/components/landing/PlatformModules";
 import { PwaShowcaseSection } from "@/components/landing/PwaShowcaseSection";
+import { LandingFaqSection } from "@/components/landing/LandingFaqSection";
 import { useProfile } from "@/hooks/useFinanceData";
 import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 
@@ -439,6 +440,8 @@ export default function Index() {
         </section>
 
         <PwaShowcaseSection />
+
+        <LandingFaqSection />
 
         <footer id="contact" className="p-2 pt-0 sm:p-3" data-gsap-reveal>
           <div className="w-full h-full">
