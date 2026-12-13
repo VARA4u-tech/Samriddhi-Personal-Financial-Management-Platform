@@ -1,5 +1,10 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, FileSpreadsheet, Layers, UserCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import {
+  AnimatedLayersIcon,
+  AnimatedSpreadsheetIcon,
+  AnimatedUserCheckIcon,
+} from "@/components/icons/AnimatedIcons";
 
 interface HowItWorksSectionProps {
   onGetStarted: () => void;
@@ -12,7 +17,7 @@ const STEPS = [
     title: "Quick Local Setup",
     description:
       "Enter your name and pick an avatar — no email, password, or bank credentials required. Your workspace initializes straight in your browser.",
-    icon: UserCheck,
+    icon: AnimatedUserCheckIcon,
     badge: "Takes ~10 seconds",
     secondaryTag: "No Sign-Up",
     accentBorder: "hover:border-flux-orange/40",
@@ -24,7 +29,7 @@ const STEPS = [
     title: "Track & Organize Daily",
     description:
       "Record income and expenses manually, customize categories, set monthly budget caps, and stay ahead of recurring bills and savings goals.",
-    icon: Layers,
+    icon: AnimatedLayersIcon,
     badge: "100% Private",
     secondaryTag: "⌘K Search",
     accentBorder: "hover:border-flux-violet/40",
@@ -36,7 +41,7 @@ const STEPS = [
     title: "Analyze, Export & Install",
     description:
       "Explore 12-month visual reports, download multi-sheet Excel (.xlsx) backups anytime, or install Samriddhi as an offline app on any device.",
-    icon: FileSpreadsheet,
+    icon: AnimatedSpreadsheetIcon,
     badge: "Offline PWA",
     secondaryTag: ".xlsx Export",
     accentBorder: "hover:border-flux-green/40",
