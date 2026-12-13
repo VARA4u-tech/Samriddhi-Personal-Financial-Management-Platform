@@ -1,7 +1,5 @@
 import {
   motion,
-  useMotionValue,
-  useMotionTemplate,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -17,109 +15,57 @@ import { useNavigate, Link } from "react-router-dom";
 import { Navigation, BrandMark, MagneticLink } from "@/components/Navigation";
 import { WorkspacePreview } from "@/components/landing/WorkspacePreview";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
+import { PlatformModules } from "@/components/landing/PlatformModules";
 import { PwaShowcaseSection } from "@/components/landing/PwaShowcaseSection";
 import { useProfile } from "@/hooks/useFinanceData";
 import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const services = [
-  [
-    "01",
-    "Manual Budgets",
-    "Set custom limits and track your spending manually without linking banks.",
-  ],
-  ["02", "Privacy Focused", "Your data is stored locally in your browser. No remote databases."],
-  ["03", "Savings & Goals", "Define your targets and log your progress step-by-step."],
-  [
-    "04",
-    "Financial Notes",
-    "Keep a simple personal record of income, expenses, and general notes.",
-  ],
-];
-
-const projects = [
+const capabilities = [
   {
-    name: "Unified Dashboard",
-    type: "Overview / Planning",
-    className: "md:col-span-7",
-    color: "bg-flux-orange",
+    number: "01",
+    title: "Budgets & Limits",
+    description:
+      "Set weekly, monthly, or yearly caps per category and monitor spend progress without linking banks.",
+    to: "/dashboard/budgets",
   },
   {
-    name: "Expense Recording",
-    type: "Manual Entry",
-    className: "md:col-span-5",
-    color: "bg-flux-violet",
+    number: "02",
+    title: "Recurring Bills",
+    description:
+      "Track daily, weekly, monthly, and yearly subscriptions with active/paused toggles and monthly totals.",
+    to: "/dashboard/recurring",
   },
   {
-    name: "Local Storage",
-    type: "Privacy / Security",
-    className: "md:col-span-5",
-    color: "bg-flux-green",
+    number: "03",
+    title: "Reports & Analytics",
+    description:
+      "Explore 12-month cash flow charts, category breakdowns, savings rate trends, and top merchants.",
+    to: "/dashboard/reports",
   },
   {
-    name: "Financial Notes",
-    type: "Organization",
-    className: "md:col-span-7",
-    color: "bg-flux-pink",
+    number: "04",
+    title: "Savings & Milestones",
+    description:
+      "Create personal savings targets with target dates, custom colors, and step-by-step contributions.",
+    to: "/dashboard/savings",
   },
-];
-
-function ProjectTile({ project, index }: { project: (typeof projects)[number]; index: number }) {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
-  return (
-    <motion.a
-      href="#contact"
-      className={`group block shrink-0 w-[85vw] sm:w-[45vw] md:w-auto snap-center ${project.className}`}
-      initial={{ opacity: 0, y: 48 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.75, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      onMouseMove={handleMouseMove}
-    >
-      <div
-        data-tilt
-        className="flux-tilt relative aspect-[1.45] overflow-hidden rounded-[1.5rem] border border-foreground/10 bg-card transition-transform duration-700 group-hover:-translate-y-2"
-      >
-        <motion.div
-          className="pointer-events-none absolute -inset-px rounded-[1.5rem] opacity-0 transition duration-300 group-hover:opacity-100 z-10"
-          style={{
-            background: useMotionTemplate`
-              radial-gradient(
-                650px circle at ${mouseX}px ${mouseY}px,
-                rgba(255,255,255,0.1),
-                transparent 80%
-              )
-            `,
-          }}
-        />
-        <div className={`size-full ${project.color} flux-grid-bg relative overflow-hidden`}>
-          <div className="absolute inset-[13%] rounded-full border-[clamp(18px,4vw,64px)] border-primary-foreground/80" />
-          <div className="absolute bottom-[13%] right-[14%] size-[30%] rounded-[1.5rem] bg-primary-foreground/80" />
-          {index % 2 === 0 && (
-            <div className="absolute left-[12%] top-[15%] h-[38%] w-[18%] rounded-full bg-primary-foreground/80" />
-          )}
-        </div>
-        <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-background/75 px-4 py-2 text-xs uppercase tracking-[0.18em] text-foreground backdrop-blur-md">
-          <span>{project.type.split(" /")[0]}</span>
-          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </div>
-      </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-xl font-medium tracking-tight">{project.name}</h3>
-        <span className="text-sm text-muted-foreground">{project.type.split(" / ")[1]}</span>
-      </div>
-    </motion.a>
-  );
-}
+  {
+    number: "05",
+    title: "Search ⌘K & Categories",
+    description:
+      "Organize entries with custom icons and jump straight to any transaction or note via Command Search.",
+    to: "/dashboard/categories",
+  },
+  {
+    number: "06",
+    title: "Local Vault, .xlsx & PWA",
+    description:
+      "Keep 100% of records in browser storage, export Excel backups anytime, and install offline as a PWA.",
+    to: "/dashboard/profile",
+  },
+] as const;
 
 export default function Index() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -442,10 +388,11 @@ export default function Index() {
             </span>
           </div>
           <div className="divide-y divide-foreground/10 border-y border-foreground/10">
-            {services.map(([number, title, description]) => (
-              <div
+            {capabilities.map(({ number, title, description, to }) => (
+              <Link
                 key={number}
-                className="group flex flex-col gap-3 py-6 transition-colors hover:bg-foreground/[0.03] sm:flex-row sm:items-baseline sm:justify-between"
+                to={to}
+                className="group flex flex-col gap-3 py-6 px-2 -mx-2 rounded-xl transition-colors hover:bg-foreground/[0.03] sm:flex-row sm:items-baseline sm:justify-between"
               >
                 <div className="flex items-baseline gap-5">
                   <span className="text-sm tabular-nums text-muted-foreground transition-colors group-hover:text-flux-orange">
@@ -454,35 +401,17 @@ export default function Index() {
                   <h3 className="font-display text-2xl font-medium tracking-tight transition-transform duration-300 group-hover:translate-x-2 sm:text-3xl">
                     {title}
                   </h3>
-                  <ArrowUpRight className="size-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                  <ArrowUpRight className="size-4 -translate-x-2 opacity-0 text-flux-orange transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                 </div>
                 <p className="max-w-sm text-sm text-muted-foreground sm:text-right">
                   {description}
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
 
-        <section
-          id="features"
-          className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32"
-          data-gsap-reveal
-        >
-          <div className="mb-10 flex items-end justify-between">
-            <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
-              Platform Modules
-            </h2>
-            <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              All-in-one Dashboard
-            </span>
-          </div>
-          <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x md:snap-none snap-mandatory gap-5 pb-8 md:pb-0 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 md:grid-cols-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {projects.map((project, index) => (
-              <ProjectTile key={project.name} project={project} index={index} />
-            ))}
-          </div>
-        </section>
+        <PlatformModules />
 
         <section
           id="platform"
