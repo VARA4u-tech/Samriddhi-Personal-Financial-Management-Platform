@@ -17,6 +17,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { Navigation, BrandMark, MagneticLink } from "@/components/Navigation";
 import { WorkspacePreview } from "@/components/landing/WorkspacePreview";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
+import { PwaShowcaseSection } from "@/components/landing/PwaShowcaseSection";
 import { useProfile } from "@/hooks/useFinanceData";
 import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 
@@ -507,6 +508,8 @@ export default function Index() {
             </div>
           </div>
         </section>
+
+        <PwaShowcaseSection />
 
         <footer id="contact" className="p-2 pt-0 sm:p-3" data-gsap-reveal>
           <div className="w-full h-full">
