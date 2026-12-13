@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
-import { Bell, CheckCircle2, Circle, AlertTriangle, IndianRupee } from "lucide-react";
+import { CheckCircle2, Circle, AlertTriangle } from "lucide-react";
+import { AnimatedBellIcon } from "@/components/icons/AnimatedIcons";
 import { store } from "@/lib/store";
 import { useFinanceData } from "@/hooks/useFinanceData";
 
@@ -13,8 +14,11 @@ export const NotificationBell = () => {
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
-        <button className="relative size-9 lg:size-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white hover:bg-white/[0.08] transition-all backdrop-blur-md outline-none">
-          <Bell size={16} className="lg:scale-110" />
+        <button
+          aria-label="Notifications"
+          className="relative size-9 lg:size-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white hover:bg-white/[0.08] transition-all backdrop-blur-md outline-none"
+        >
+          <AnimatedBellIcon size={17} active={unreadCount > 0} />
           {unreadCount > 0 && (
             <span className="absolute top-2 right-2 lg:top-2.5 lg:right-2.5 flex size-4 items-center justify-center rounded-full bg-flux-orange text-[10px] font-bold text-white shadow-[0_0_8px_rgba(255,123,0,0.8)]">
               {unreadCount > 9 ? "9+" : unreadCount}
