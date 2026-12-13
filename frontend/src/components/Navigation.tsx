@@ -3,6 +3,7 @@ import {
   AnimatePresence,
   useScroll,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   type HTMLMotionProps,
 } from "framer-motion";
@@ -55,9 +56,11 @@ export function MagneticLink({ children, className, ...props }: HTMLMotionProps<
 }
 
 const menuLinks = [
-  ["Features", "#features"],
+  ["Preview", "#preview"],
+  ["How It Works", "#how-it-works"],
   ["Capabilities", "#capabilities"],
-  ["Platform", "#platform"],
+  ["Install App", "#install-app"],
+  ["FAQ", "#faq"],
   ["Contact", "#contact"],
 ];
 
@@ -71,11 +74,9 @@ export function Navigation() {
   const profile = useProfile();
   const getStartedLink = profile.is_onboarded ? "/dashboard" : "/onboarding";
 
-  useEffect(() => {
-    return scrollY.onChange((latest) => {
-      setIsScrolled(latest > 100);
-    });
-  }, [scrollY]);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsScrolled(latest > 100);
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -89,13 +90,21 @@ export function Navigation() {
     return () => observer.disconnect();
   }, []);
 
-  // Lock body scroll when menu is open
+  // Lock body scroll & support Escape key when menu is open
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    if (!menuOpen) {
       document.body.style.overflow = "";
+      return;
     }
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [menuOpen]);
 
   // Stagger variants for the huge menu text
@@ -192,7 +201,9 @@ export function Navigation() {
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 active:scale-95"
+              aria-label="Open navigation menu"
+              aria-expanded={menuOpen}
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 active:scale-95 cursor-pointer"
             >
               <Menu className="size-4" />
             </button>
@@ -229,8 +240,10 @@ export function Navigation() {
                 <span className="font-display text-lg font-bold tracking-tight">Samriddhi</span>
               </div>
               <button
+                type="button"
                 onClick={() => setMenuOpen(false)}
-                className="text-black/50 hover:text-black transition-colors p-4 group"
+                aria-label="Close navigation menu"
+                className="text-black/70 hover:text-black transition-colors p-4 group cursor-pointer"
               >
                 <X className="size-8 transition-transform group-hover:rotate-90" />
               </button>
@@ -241,18 +254,18 @@ export function Navigation() {
               initial="initial"
               animate="open"
               exit="initial"
-              className="flex flex-col h-full justify-center gap-2 sm:gap-4 relative z-10 overflow-y-auto scrollbar-hide py-10"
+              className="flex flex-col h-full justify-center gap-1.5 sm:gap-2.5 relative z-10 overflow-y-auto scrollbar-hide py-6"
             >
               {menuLinks.map(([label, href], i) => (
-                <div key={i} className="overflow-hidden py-2">
+                <div key={i} className="overflow-hidden py-1.5">
                   <motion.div variants={linkVars}>
                     <a
                       href={href}
                       onClick={() => setMenuOpen(false)}
-                      className="group flex items-center text-4xl sm:text-5xl font-display font-medium leading-[0.85] tracking-tight hover:opacity-70 transition-opacity"
+                      className="group flex items-center text-3xl sm:text-4xl font-display font-medium leading-[0.95] tracking-tight hover:opacity-70 transition-opacity"
                     >
                       {label}
-                      <ArrowUpRight className="ml-4 size-[0.6em] opacity-0 -translate-x-10 translate-y-10 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500 ease-out" />
+                      <ArrowUpRight className="ml-3 size-[0.65em] opacity-0 -translate-x-8 translate-y-8 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500 ease-out" />
                     </a>
                   </motion.div>
                 </div>
@@ -264,10 +277,10 @@ export function Navigation() {
                   <Link
                     to={getStartedLink}
                     onClick={() => setMenuOpen(false)}
-                    className="group flex items-center text-4xl font-display font-medium leading-[0.85] tracking-tight text-white hover:opacity-70 transition-opacity"
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-black px-6 py-3.5 text-lg font-display font-semibold text-white hover:bg-black/85 transition-colors"
                   >
                     {profile.is_onboarded ? "Dashboard" : "Get Started"}
-                    <ArrowUpRight className="ml-4 size-[0.6em] opacity-0 -translate-x-10 translate-y-10 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500 ease-out" />
+                    <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </motion.div>
               </div>
