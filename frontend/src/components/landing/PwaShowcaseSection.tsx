@@ -1,15 +1,14 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import {
-  ArrowUpRight,
-  CheckCircle2,
-  Compass,
-  Monitor,
-  ShieldCheck,
-  Smartphone,
-  WifiOff,
-  Zap,
-} from "lucide-react";
-import { AnimatedDownloadIcon } from "@/components/icons/AnimatedIcons";
+  AnimatedCompassIcon,
+  AnimatedDownloadIcon,
+  AnimatedMonitorIcon,
+  AnimatedShieldCheckIcon,
+  AnimatedSmartphoneIcon,
+  AnimatedWifiOffIcon,
+  AnimatedZapIcon,
+} from "@/components/icons/AnimatedIcons";
 import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
 
 const TARGET_PLATFORMS = [
@@ -17,21 +16,21 @@ const TARGET_PLATFORMS = [
     name: "Android",
     browser: "Chrome · Edge · Brave",
     tip: "1-tap install prompt or ⋮ Menu → Install app",
-    icon: Smartphone,
+    icon: AnimatedSmartphoneIcon,
     accent: "text-flux-green bg-flux-green/15 border-flux-green/30",
   },
   {
     name: "iPhone & iPad",
     browser: "Safari",
     tip: "Tap Share → Add to Home Screen",
-    icon: Compass,
+    icon: AnimatedCompassIcon,
     accent: "text-flux-orange bg-flux-orange/15 border-flux-orange/30",
   },
   {
     name: "Desktop & Mac",
     browser: "Chrome · Edge · Mac Safari",
     tip: "Address-bar Install icon or File → Add to Dock",
-    icon: Monitor,
+    icon: AnimatedMonitorIcon,
     accent: "text-flux-violet bg-flux-violet/15 border-flux-violet/30",
   },
 ] as const;
@@ -72,7 +71,7 @@ export function PwaShowcaseSection() {
           {/* Left Column */}
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-flux-green/30 bg-flux-green/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-flux-green">
-              <WifiOff size={13} />
+              <AnimatedWifiOffIcon size={13} />
               Installable PWA · Works Offline
             </div>
 
@@ -89,9 +88,9 @@ export function PwaShowcaseSection() {
             {/* Quick capability pills */}
             <div className="flex flex-wrap gap-2">
               {[
-                { icon: Zap, label: "Instant Launch" },
-                { icon: WifiOff, label: "Offline Ready" },
-                { icon: ShieldCheck, label: "Home-Screen Shortcuts" },
+                { icon: AnimatedZapIcon, label: "Instant Launch" },
+                { icon: AnimatedWifiOffIcon, label: "Offline Ready" },
+                { icon: AnimatedShieldCheckIcon, label: "Home-Screen Shortcuts" },
               ].map(({ icon: Icon, label }) => (
                 <span
                   key={label}
