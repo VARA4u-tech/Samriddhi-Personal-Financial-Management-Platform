@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, Check } from "lucide-react";
 import { store } from "@/lib/store";
 import { useFinanceData } from "@/hooks/useFinanceData";
+import { useLegalConsent } from "@/lib/consent";
 
 const TOUR_STEPS = [
   {
@@ -56,10 +57,11 @@ const TOUR_STEPS = [
 
 export const OnboardingTour = () => {
   const { profile } = useFinanceData();
+  const { hasConsented } = useLegalConsent();
   const [currentStep, setCurrentStep] = useState(0);
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
 
-  const isActive = profile.is_onboarded && profile.tour_completed !== true;
+  const isActive = hasConsented && profile.is_onboarded && profile.tour_completed !== true;
 
   useEffect(() => {
     if (!isActive) return;
