@@ -1,6 +1,12 @@
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, BarChart3, FileSpreadsheet, ShieldCheck, WifiOff } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  AnimatedReportsIcon,
+  AnimatedShieldCheckIcon,
+  AnimatedSpreadsheetIcon,
+  AnimatedWifiOffIcon,
+} from "@/components/icons/AnimatedIcons";
 
 interface ModuleItem {
   name: string;
@@ -112,10 +118,10 @@ function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
         <div className="relative flex flex-col items-center gap-3 rounded-3xl border border-black/15 bg-black/15 px-6 py-5 backdrop-blur-sm text-black">
           <div className="flex items-center gap-3">
             <div className="size-11 rounded-2xl bg-black/80 text-flux-green flex items-center justify-center">
-              <ShieldCheck size={22} />
+              <AnimatedShieldCheckIcon size={22} />
             </div>
             <div className="size-11 rounded-2xl bg-black/80 text-flux-lime flex items-center justify-center">
-              <WifiOff size={20} />
+              <AnimatedWifiOffIcon size={20} />
             </div>
           </div>
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
@@ -146,7 +152,7 @@ function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
                 strokeDashoffset={48}
               />
             </svg>
-            <BarChart3 size={18} className="absolute text-black" />
+            <AnimatedReportsIcon size={18} className="absolute text-black" />
           </div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-black">
             Savings Rate
@@ -154,7 +160,7 @@ function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
         </div>
 
         <div className="rounded-2xl border border-black/15 bg-black/15 p-4 flex flex-col justify-between gap-3 backdrop-blur-sm text-black">
-          <FileSpreadsheet size={22} />
+          <AnimatedSpreadsheetIcon size={22} />
           <div className="space-y-1.5">
             <div className="h-2.5 w-full rounded-full bg-black/75" />
             <div className="h-2 w-3/4 rounded-full bg-black/45" />
