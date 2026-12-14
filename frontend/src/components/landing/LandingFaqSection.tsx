@@ -1,4 +1,5 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { AnimatedDownloadIcon } from "@/components/icons/AnimatedIcons";
 import { Link } from "react-router-dom";
 import {
   Accordion,
@@ -80,7 +81,7 @@ export function LandingFaqSection() {
               onClick={openInstallGuide}
               className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background px-4 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors cursor-pointer"
             >
-              <Download size={14} className="text-flux-orange" />
+              <AnimatedDownloadIcon size={14} className="text-flux-orange" />
               Install Guide
             </button>
           </div>
@@ -107,7 +108,7 @@ export function LandingFaqSection() {
                       onClick={openInstallGuide}
                       className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-flux-orange hover:underline cursor-pointer"
                     >
-                      <Download size={13} /> Open Install Guide
+                      <AnimatedDownloadIcon size={13} /> Open Install Guide
                     </button>
                   )}
                 </AccordionContent>
