@@ -2,8 +2,8 @@ import type { ComponentType } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 export interface AnimatedIconProps {
-  size?: number;
-  className?: string;
+  size?: number | undefined;
+  className?: string | undefined;
 }
 
 export type AnimatedIconComponent = ComponentType<AnimatedIconProps>;
@@ -478,7 +478,7 @@ export function AnimatedTrendingDownIcon({ size = 20, className }: AnimatedIconP
   );
 }
 
-/** User Check — subtle checkmark bounce */
+/** User Check — crisp continuous checkmark draw & gentle nod */
 export function AnimatedUserCheckIcon({ size = 20, className }: AnimatedIconProps) {
   const animate = useIconMotion();
   return (
@@ -494,19 +494,37 @@ export function AnimatedUserCheckIcon({ size = 20, className }: AnimatedIconProp
       aria-hidden="true"
       className={className}
     >
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <motion.polyline
-        points="16 11 18 13 22 9"
-        animate={animate ? { scale: [1, 1.18, 1], y: [0, -1, 0] } : {}}
+      <motion.g
+        animate={animate ? { y: [0, -1.2, 0] } : {}}
         transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-        style={{ transformOrigin: "19px 11px" }}
+      >
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+      </motion.g>
+      <motion.path
+        d="M15.5 11.5 18 14l4.5-5"
+        animate={
+          animate
+            ? {
+                pathLength: [0.2, 1, 1, 0.2],
+                opacity: [0.45, 1, 1, 0.45],
+                scale: [0.92, 1.12, 1, 0.92],
+              }
+            : {}
+        }
+        transition={{
+          duration: 2.6,
+          repeat: Infinity,
+          ease: "easeInOut",
+          times: [0, 0.35, 0.78, 1],
+        }}
+        style={{ transformOrigin: "19px 11.5px" }}
       />
     </svg>
   );
 }
 
-/** Layers — stacked layers gently breathe vertically */
+/** Layers — stacked sheets cascade smoothly in staggered vertical motion */
 export function AnimatedLayersIcon({ size = 20, className }: AnimatedIconProps) {
   const animate = useIconMotion();
   return (
@@ -524,20 +542,25 @@ export function AnimatedLayersIcon({ size = 20, className }: AnimatedIconProps) 
     >
       <motion.path
         d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-        animate={animate ? { y: [0, -1.1, 0] } : {}}
-        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+        animate={animate ? { y: [0, -2.4, 0], scale: [1, 1.04, 1] } : {}}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "12px 7px" }}
       />
-      <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+      <motion.path
+        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+        animate={animate ? { y: [0, -0.8, 0.8, 0], opacity: [0.7, 1, 0.85, 0.7] } : {}}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 0.18 }}
+      />
       <motion.path
         d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-        animate={animate ? { y: [0, 1.1, 0] } : {}}
-        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+        animate={animate ? { y: [0, 2.2, 0], opacity: [0.6, 1, 0.6] } : {}}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 0.32 }}
       />
     </svg>
   );
 }
 
-/** Spreadsheet — table cells shimmer sequentially */
+/** Spreadsheet — sheet gently floats while data cells sweep in cadence */
 export function AnimatedSpreadsheetIcon({ size = 20, className }: AnimatedIconProps) {
   const animate = useIconMotion();
   return (
@@ -553,28 +576,268 @@ export function AnimatedSpreadsheetIcon({ size = 20, className }: AnimatedIconPr
       aria-hidden="true"
       className={className}
     >
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <motion.g
+        animate={animate ? { y: [0, -1, 0] } : {}}
+        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+        <motion.path
+          d="M8 12.5h3"
+          animate={animate ? { pathLength: [0.2, 1, 0.2], opacity: [0.4, 1, 0.4] } : {}}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0 }}
+        />
+        <motion.path
+          d="M13.5 12.5H16"
+          animate={animate ? { pathLength: [0.2, 1, 0.2], opacity: [0.4, 1, 0.4] } : {}}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.25 }}
+        />
+        <motion.path
+          d="M8 16.5h3"
+          animate={animate ? { pathLength: [0.2, 1, 0.2], opacity: [0.4, 1, 0.4] } : {}}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        />
+        <motion.path
+          d="M13.5 16.5H16"
+          animate={animate ? { pathLength: [0.2, 1, 0.2], opacity: [0.4, 1, 0.4] } : {}}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.75 }}
+        />
+      </motion.g>
+    </svg>
+  );
+}
+
+/** Arrow Down — subtle downward invitation bob */
+export function AnimatedArrowDownIcon({ size = 16, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <motion.g
+        animate={animate ? { y: [-1.5, 1.8, -1.5] } : {}}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </motion.g>
+    </svg>
+  );
+}
+
+/** Shield Check — shield check stroke gently breathes */
+export function AnimatedShieldCheckIcon({ size = 18, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
       <motion.path
-        d="M8 13h2"
+        d="m9 12 2 2 4-4"
+        animate={animate ? { scale: [1, 1.16, 1], opacity: [0.75, 1, 0.75] } : {}}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "12px 12px" }}
+      />
+    </svg>
+  );
+}
+
+/** Wifi Off — signal arcs shimmer gently */
+export function AnimatedWifiOffIcon({ size = 16, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 20h.01" />
+      <motion.path
+        d="M8.5 16.429a5 5 0 0 1 7 0"
+        animate={animate ? { opacity: [0.45, 1, 0.45] } : {}}
+        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.path
+        d="M5 12.859a10 10 0 0 1 5.17-2.69"
+        animate={animate ? { opacity: [1, 0.45, 1] } : {}}
+        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+      />
+      <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+      <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+      <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+      <path d="m2 2 20 20" />
+    </svg>
+  );
+}
+
+/** Zap — lightning bolt subtle energy pulse */
+export function AnimatedZapIcon({ size = 16, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <motion.path
+        d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+        animate={animate ? { scale: [1, 1.1, 1], opacity: [0.8, 1, 0.8] } : {}}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "12px 12px" }}
+      />
+    </svg>
+  );
+}
+
+/** Smartphone — phone screen dot pulses softly */
+export function AnimatedSmartphoneIcon({ size = 18, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <motion.rect
+        width="14"
+        height="20"
+        x="5"
+        y="2"
+        rx="2"
+        ry="2"
+        animate={animate ? { y: [0, -0.8, 0] } : {}}
+        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.path
+        d="M12 18h.01"
         animate={animate ? { opacity: [0.4, 1, 0.4] } : {}}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.path
-        d="M14 13h2"
-        animate={animate ? { opacity: [1, 0.4, 1] } : {}}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+    </svg>
+  );
+}
+
+/** Compass — needle gently oscillates */
+export function AnimatedCompassIcon({ size = 18, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="10" />
+      <motion.polygon
+        points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"
+        animate={animate ? { rotate: [-12, 12, -12] } : {}}
+        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "12px 12px" }}
       />
-      <motion.path
-        d="M8 17h2"
-        animate={animate ? { opacity: [1, 0.4, 1] } : {}}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+    </svg>
+  );
+}
+
+/** Monitor — screen gently illuminates with subtle pulse */
+export function AnimatedMonitorIcon({ size = 18, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <motion.rect
+        width="20"
+        height="14"
+        x="2"
+        y="3"
+        rx="2"
+        animate={animate ? { opacity: [0.75, 1, 0.75] } : {}}
+        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.path
-        d="M14 17h2"
-        animate={animate ? { opacity: [0.4, 1, 0.4] } : {}}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-      />
+      <line x1="8" x2="16" y1="21" y2="21" />
+      <line x1="12" x2="12" y1="17" y2="21" />
+    </svg>
+  );
+}
+
+/** Arrow Up Right — directional nudge inviting action */
+export function AnimatedArrowUpRightIcon({ size = 16, className }: AnimatedIconProps) {
+  const animate = useIconMotion();
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <motion.g
+        animate={animate ? { x: [-1, 1.4, -1], y: [1, -1.4, 1] } : {}}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </motion.g>
     </svg>
   );
 }
