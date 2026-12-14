@@ -19,6 +19,7 @@ import {
 import { AVATAR_OPTIONS } from "@/lib/avatars";
 import { openFeedbackDialog } from "@/lib/feedback";
 import { openInstallGuide, usePwaInstall } from "@/hooks/usePwa";
+import { OpenSourceSupportCard } from "@/components/OpenSourceBadge";
 import * as XLSX from "xlsx";
 import { parseISO, format } from "date-fns";
 
@@ -286,6 +287,9 @@ export default function Profile() {
             <MessageSquarePlus size={20} /> Send Feedback
           </motion.button>
         </section>
+
+        {/* Open Source Support Section */}
+        <OpenSourceSupportCard />
 
         {/* Danger Zone */}
         <section className="bg-destructive/5 border border-destructive/10 rounded-3xl p-6 sm:p-8">

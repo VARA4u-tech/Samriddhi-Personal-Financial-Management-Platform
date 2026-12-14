@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
 import { Navigation, BrandMark, MagneticLink } from "@/components/Navigation";
+import { GitHubStarPill } from "@/components/OpenSourceBadge";
 import { WorkspacePreview } from "@/components/landing/WorkspacePreview";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { PlatformModules } from "@/components/landing/PlatformModules";
@@ -527,9 +528,13 @@ export default function Index() {
                   Links
                 </span>
                 <div>
-                  <p className="font-display mb-2 sm:mb-3 text-xs uppercase tracking-[0.2em] opacity-75">
+                  <p className="font-display mb-1.5 text-xs uppercase tracking-[0.2em] opacity-75">
                     Open Source
                   </p>
+                  <p className="mb-2.5 text-xs leading-snug opacity-80">
+                    Enjoying the app? Star or fork on GitHub to support it.
+                  </p>
+                  <GitHubStarPill className="mb-3 border-black/20 bg-black text-white hover:border-black hover:bg-black/85 hover:text-flux-lime" />
                   <ul className="space-y-1.5 sm:space-y-2 font-display text-sm sm:text-base font-medium">
                     {[
                       {
