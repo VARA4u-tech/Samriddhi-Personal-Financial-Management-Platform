@@ -10,6 +10,7 @@ import {
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useProfile } from "@/hooks/useFinanceData";
+import { GitHubMark, SAMRIDDHI_GITHUB_URL } from "@/components/OpenSourceBadge";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 export function BrandMark({
@@ -286,9 +287,21 @@ export function Navigation() {
               </div>
             </motion.div>
 
-            <div className="mt-auto flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between text-xs sm:text-sm uppercase tracking-[0.2em] opacity-50 relative z-10">
-              <p>Personal Financial Management</p>
-              <p>Est. 2026</p>
+            <div className="mt-auto flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 justify-between text-xs sm:text-sm uppercase tracking-[0.2em] relative z-10">
+              <p className="opacity-55">Personal Financial Management</p>
+              <div className="flex items-center justify-between sm:justify-end gap-4">
+                <a
+                  href={SAMRIDDHI_GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Star Samriddhi on GitHub"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/20 bg-black/10 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/80 hover:bg-black hover:text-white transition-colors"
+                >
+                  <GitHubMark className="size-3.5" />
+                  Star on GitHub
+                </a>
+                <p className="opacity-55">Est. 2026</p>
+              </div>
             </div>
           </motion.div>
         )}
