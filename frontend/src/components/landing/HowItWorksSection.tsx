@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import {
+  AnimatedArrowUpRightIcon,
   AnimatedLayersIcon,
   AnimatedSpreadsheetIcon,
   AnimatedUserCheckIcon,
@@ -20,8 +20,10 @@ const STEPS = [
     icon: AnimatedUserCheckIcon,
     badge: "Takes ~10 seconds",
     secondaryTag: "No Sign-Up",
-    accentBorder: "hover:border-flux-orange/40",
-    accentBg: "bg-flux-orange/15 text-flux-orange border-flux-orange/30",
+    accentBorder: "hover:border-flux-orange/45",
+    accentBg: "bg-flux-orange/15 text-flux-orange border-flux-orange/35",
+    accentGlow: "bg-flux-orange/25",
+    accentDot: "bg-flux-orange",
     accentNumber: "text-flux-orange",
   },
   {
@@ -32,8 +34,10 @@ const STEPS = [
     icon: AnimatedLayersIcon,
     badge: "100% Private",
     secondaryTag: "⌘K Search",
-    accentBorder: "hover:border-flux-violet/40",
-    accentBg: "bg-flux-violet/15 text-flux-violet border-flux-violet/30",
+    accentBorder: "hover:border-flux-violet/45",
+    accentBg: "bg-flux-violet/15 text-flux-violet border-flux-violet/35",
+    accentGlow: "bg-flux-violet/25",
+    accentDot: "bg-flux-violet",
     accentNumber: "text-flux-violet",
   },
   {
@@ -44,8 +48,10 @@ const STEPS = [
     icon: AnimatedSpreadsheetIcon,
     badge: "Offline PWA",
     secondaryTag: ".xlsx Export",
-    accentBorder: "hover:border-flux-green/40",
-    accentBg: "bg-flux-green/15 text-flux-green border-flux-green/30",
+    accentBorder: "hover:border-flux-green/45",
+    accentBg: "bg-flux-green/15 text-flux-green border-flux-green/35",
+    accentGlow: "bg-flux-green/25",
+    accentDot: "bg-flux-green",
     accentNumber: "text-flux-green",
   },
 ] as const;
@@ -62,7 +68,17 @@ export function HowItWorksSection({ onGetStarted, ctaLabel }: HowItWorksSectionP
       <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-flux-orange">
-            <span className="size-1.5 rounded-full bg-flux-orange" />
+            <span className="relative flex size-2 items-center justify-center">
+              {!prefersReducedMotion && (
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ scale: [1, 1.9, 1], opacity: [0.65, 0, 0.65] }}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 rounded-full bg-flux-orange"
+                />
+              )}
+              <span className="relative size-1.5 rounded-full bg-flux-orange" />
+            </span>
             How It Works
           </p>
           <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
@@ -76,16 +92,24 @@ export function HowItWorksSection({ onGetStarted, ctaLabel }: HowItWorksSectionP
           className="group inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-foreground/15 bg-card px-5 py-2.5 text-sm font-semibold text-foreground hover:border-flux-orange/60 hover:bg-card/80 transition-colors cursor-pointer"
         >
           {ctaLabel}
-          <ArrowUpRight className="size-4 text-flux-orange transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <AnimatedArrowUpRightIcon size={16} className="text-flux-orange" />
         </button>
       </div>
 
       <div className="relative grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-        {/* Subtle desktop connector line */}
+        {/* Desktop animated connector beam across Steps 01 -> 02 -> 03 */}
         <div
           aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute left-[16%] right-[16%] top-11 h-px bg-gradient-to-r from-flux-orange/30 via-flux-violet/30 to-flux-green/30"
-        />
+          className="hidden md:block pointer-events-none absolute left-[16%] right-[16%] top-[3.25rem] h-[2px] overflow-hidden rounded-full bg-gradient-to-r from-flux-orange/30 via-flux-violet/30 to-flux-green/30"
+        >
+          {!prefersReducedMotion && (
+            <motion.div
+              animate={{ x: ["-100%", "420%"] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+              className="h-full w-1/4 rounded-full bg-gradient-to-r from-transparent via-flux-orange to-flux-green opacity-90"
+            />
+          )}
+        </div>
 
         {STEPS.map((item, index) => {
           const Icon = item.icon;
@@ -100,18 +124,56 @@ export function HowItWorksSection({ onGetStarted, ctaLabel }: HowItWorksSectionP
                 delay: prefersReducedMotion ? 0 : index * 0.09,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`relative z-10 flex flex-col justify-between rounded-[1.75rem] border border-foreground/10 bg-card/90 p-6 transition-all duration-300 hover:-translate-y-1 ${item.accentBorder}`}
+              className={`group relative z-10 flex flex-col justify-between rounded-[1.75rem] border border-foreground/10 bg-card/90 p-6 transition-all duration-300 hover:-translate-y-1 ${item.accentBorder}`}
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div
-                    className={`size-12 rounded-2xl border flex items-center justify-center ${item.accentBg}`}
-                  >
-                    <Icon size={20} />
+                  <div className="relative size-14 flex items-center justify-center">
+                    {!prefersReducedMotion && (
+                      <motion.span
+                        aria-hidden="true"
+                        animate={{ scale: [1, 1.18, 1], opacity: [0.25, 0.55, 0.25] }}
+                        transition={{
+                          duration: 3,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: index * 0.55,
+                        }}
+                        className={`absolute inset-0 rounded-2xl blur-sm ${item.accentGlow}`}
+                      />
+                    )}
+                    <motion.div
+                      animate={prefersReducedMotion ? {} : { y: [0, -2, 0] }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: index * 0.55,
+                      }}
+                      className={`relative size-14 rounded-2xl border flex items-center justify-center ${item.accentBg}`}
+                    >
+                      <Icon size={24} />
+                    </motion.div>
                   </div>
+
                   <span
-                    className={`font-display text-sm font-bold tracking-widest tabular-nums ${item.accentNumber}`}
+                    className={`inline-flex items-center gap-2 font-display text-sm font-bold tracking-widest tabular-nums ${item.accentNumber}`}
                   >
+                    <motion.span
+                      aria-hidden="true"
+                      animate={
+                        prefersReducedMotion
+                          ? {}
+                          : { opacity: [0.45, 1, 0.45], scale: [0.9, 1.25, 0.9] }
+                      }
+                      transition={{
+                        duration: 2.4,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: index * 0.55,
+                      }}
+                      className={`size-1.5 rounded-full ${item.accentDot}`}
+                    />
                     STEP {item.step}
                   </span>
                 </div>
