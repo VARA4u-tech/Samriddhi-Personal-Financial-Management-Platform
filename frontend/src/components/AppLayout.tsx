@@ -28,6 +28,7 @@ import { openInstallGuide, useOnlineStatus, usePwaInstall } from "@/hooks/usePwa
 import { store } from "@/lib/store";
 import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback";
 import { FeedbackDialog } from "./FeedbackDialog";
+import { AboutOpenSourceDialog, GitHubMark } from "./OpenSourceBadge";
 import { GlobalSearch } from "./GlobalSearch";
 import { NotificationBell } from "./NotificationBell";
 import { OnboardingTour } from "./OnboardingTour";
@@ -73,6 +74,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
   } = usePwaInstall();
   const [searchOpen, setSearchOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   useEffect(() => {
     const handleOpenFeedback = () => setFeedbackOpen(true);
@@ -109,6 +111,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
     <div className="min-h-screen bg-background text-foreground flex overflow-hidden relative selection:bg-flux-orange/30">
       <GlobalSearch open={searchOpen} setOpen={setSearchOpen} />
       <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
+      <AboutOpenSourceDialog open={aboutOpen} onOpenChange={setAboutOpen} />
       <OnboardingTour />
       {/* Ambient background glow & grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -266,6 +269,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 >
                   <MessageSquarePlus size={15} /> Send Feedback
                 </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setAboutOpen(true)}
+                  className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+                >
+                  <GitHubMark className="size-3.5" /> About &amp; Open Source
+                </DropdownMenuItem>
                 {!isInstalled && (
                   <DropdownMenuItem
                     onClick={() => void handleInstallClick()}
@@ -380,6 +389,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                     className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
                   >
                     <MessageSquarePlus size={15} /> Send Feedback
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setAboutOpen(true)}
+                    className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+                  >
+                    <GitHubMark className="size-3.5" /> About &amp; Open Source
                   </DropdownMenuItem>
                   {!isInstalled && (
                     <DropdownMenuItem
@@ -554,6 +569,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
                 <MessageSquarePlus size={16} /> Send Feedback
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => setAboutOpen(true)}
+                className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
+              >
+                <GitHubMark className="size-4" /> About &amp; Open Source
               </DropdownMenuItem>
               {!isInstalled && (
                 <DropdownMenuItem
