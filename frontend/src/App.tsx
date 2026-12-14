@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 
 import PageTransition from "./components/PageTransition";
 import { PwaManager } from "./components/PwaManager";
+import { ConsentGate, RequireConsent } from "./components/ConsentGate";
 const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
@@ -21,6 +22,17 @@ const SavingsGoalsPage = lazy(() => import("./pages/app/SavingsGoals"));
 const ReportsPage = lazy(() => import("./pages/app/Reports"));
 const ProfilePage = lazy(() => import("./pages/app/Profile"));
 
+const DASHBOARD_ROUTES = [
+  ["/dashboard", DashboardPage],
+  ["/dashboard/transactions", TransactionsPage],
+  ["/dashboard/budgets", BudgetsPage],
+  ["/dashboard/categories", CategoriesPage],
+  ["/dashboard/recurring", RecurringPage],
+  ["/dashboard/savings", SavingsGoalsPage],
+  ["/dashboard/reports", ReportsPage],
+  ["/dashboard/profile", ProfilePage],
+] as const;
+
 export default function App() {
   const location = useLocation();
 
@@ -31,6 +43,7 @@ export default function App() {
   return (
     <>
       <PwaManager />
+      <ConsentGate />
       <Toaster
         position="top-right"
         toastOptions={{
@@ -73,15 +86,18 @@ export default function App() {
               }
             />
 
-            {/* App — no auth required */}
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/dashboard/transactions" element={<TransactionsPage />} />
-            <Route path="/dashboard/budgets" element={<BudgetsPage />} />
-            <Route path="/dashboard/categories" element={<CategoriesPage />} />
-            <Route path="/dashboard/recurring" element={<RecurringPage />} />
-            <Route path="/dashboard/savings" element={<SavingsGoalsPage />} />
-            <Route path="/dashboard/reports" element={<ReportsPage />} />
-            <Route path="/dashboard/profile" element={<ProfilePage />} />
+            {/* App — gated behind explicit legal consent */}
+            {DASHBOARD_ROUTES.map(([path, PageComponent]) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <RequireConsent>
+                    <PageComponent />
+                  </RequireConsent>
+                }
+              />
+            ))}
 
             {/* Legal & Support */}
             <Route
