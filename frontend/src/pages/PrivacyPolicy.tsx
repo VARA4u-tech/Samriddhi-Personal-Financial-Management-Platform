@@ -1,10 +1,15 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, Shield } from "lucide-react";
-import { motion } from "framer-motion";
-import PageTransition from "../components/PageTransition";
+import { motion, useReducedMotion } from "framer-motion";
+import { LEGAL_LAST_UPDATED, LEGAL_POLICY_VERSION, useLegalConsent } from "@/lib/consent";
 
 export default function PrivacyPolicy() {
+  const prefersReducedMotion = useReducedMotion();
+  const location = useLocation();
+  const { hasConsented } = useLegalConsent();
+  const fromState = (location.state as { from?: string } | null)?.from;
+  const returnTo = typeof fromState === "string" ? fromState : "/";
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col items-center selection:bg-flux-orange/30">
       {/* Background glow */}
@@ -21,92 +26,149 @@ export default function PrivacyPolicy() {
       </div>
 
       <div className="w-full max-w-4xl px-6 py-12 lg:py-20 relative z-10">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors mb-8"
-        >
-          <ArrowLeft size={16} />
-          <span>Back to Home</span>
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <Link
+            to={returnTo}
+            className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors"
+          >
+            <ArrowLeft size={16} />
+            <span>{hasConsented ? "Back to Home" : "Back to Consent Prompt"}</span>
+          </Link>
+
+          <Link
+            to="/terms-and-conditions"
+            state={{ from: returnTo }}
+            className="text-xs sm:text-sm font-medium text-flux-orange hover:underline underline-offset-4"
+          >
+            Read Terms &amp; Conditions →
+          </Link>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="space-y-8"
         >
           <div className="flex items-center gap-4 border-b border-white/10 pb-8">
-            <div className="size-16 rounded-2xl bg-gradient-to-tr from-flux-orange/20 to-flux-pink/20 flex items-center justify-center border border-white/10">
+            <div className="size-16 rounded-2xl bg-gradient-to-tr from-flux-orange/20 to-flux-pink/20 flex items-center justify-center border border-white/10 shrink-0">
               <Shield className="text-flux-orange" size={32} />
             </div>
             <div>
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60">
                 Privacy Policy
               </h1>
-              <p className="text-white/40 mt-2 text-sm md:text-base">Last updated: October 2026</p>
+              <p className="text-white/50 mt-2 text-sm md:text-base">
+                Last updated: {LEGAL_LAST_UPDATED} · Version {LEGAL_POLICY_VERSION}
+              </p>
             </div>
           </div>
 
-          <div className="prose prose-invert prose-orange max-w-none text-white/70 space-y-6">
+          <div className="prose prose-invert prose-orange max-w-none text-white/75 space-y-6">
             <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">1. Introduction</h2>
+              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
+                1. Local-First Privacy Architecture
+              </h2>
               <p className="leading-relaxed">
-                At Samriddhi, your privacy is our absolute priority. This application is a
-                <strong> manual financial note-taking tool</strong> designed for local use. Your
-                financial notes are stored entirely on your device's browser, and we do not have
-                access to them.
+                Samriddhi is a <strong>privacy-first, browser-local personal finance tool</strong>.
+                Your income records, expenses, budgets, categories, recurring bills, and savings
+                goals stay strictly on your own device. Samriddhi has no user accounts, no cloud
+                databases, and no third-party bank or financial API connections.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                2. Data We Do NOT Collect
+                2. Data Stored Locally on Your Device (localStorage)
               </h2>
               <p className="leading-relaxed mb-2">
-                Because Samriddhi operates locally in your browser's Local Storage, we do not
-                collect, transmit, or store:
+                To keep your workspace persistent across refreshes and offline sessions, Samriddhi
+                stores the following strictly inside your browser&apos;s <code>localStorage</code>:
               </p>
-              <ul className="list-disc pl-5 space-y-2 text-white/60">
-                <li>Your manually entered financial notes, budgets, or savings goals.</li>
+              <ul className="list-disc pl-5 space-y-2 text-white/65">
                 <li>
-                  Your personal identity, bank account details, or passwords. (Please do not enter
-                  highly sensitive information).
+                  Your profile display preferences (name, currency preference, monthly income goal,
+                  and avatar selection).
                 </li>
-                <li>Analytics data regarding your financial habits.</li>
+                <li>
+                  Your financial notes: transactions, budgets, custom categories, recurring bills,
+                  savings goals, and local in-app notifications.
+                </li>
+                <li>
+                  Lightweight UI preference flags such as your Terms/Privacy consent timestamp (
+                  <code>samriddhi_legal_consent</code>), guided tour completion state, and PWA
+                  install-banner snooze state.
+                </li>
+              </ul>
+              <p className="leading-relaxed mt-3 text-white/65">
+                You remain the sole controller of this data. Clearing browser site data, using
+                Incognito/Private mode, or uninstalling the browser permanently erases local records
+                unless you download a backup first.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
+                3. Progressive Web App (PWA) Caching &amp; Offline Storage
+              </h2>
+              <p className="leading-relaxed">
+                When installed or accessed as a Progressive Web App (PWA), Samriddhi registers a
+                Workbox Service Worker that stores static application assets (HTML, JavaScript, CSS,
+                manifest, icons, and fonts) inside Browser Cache Storage so the workspace loads
+                reliably offline. Cached app files never transmit, index, or synchronize your
+                financial records to any external server.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
+                4. Optional Analytics, Diagnostics &amp; Hosting Logs
+              </h2>
+              <p className="leading-relaxed mb-2">
+                Samriddhi includes{" "}
+                <strong>zero behavioral analytics, ad pixels, or tracking cookies</strong> by
+                default. Optional diagnostics occur strictly on your explicit action:
+              </p>
+              <ul className="list-disc pl-5 space-y-2 text-white/65">
+                <li>
+                  <strong>Opt-In Feedback Diagnostics:</strong> When using the Feedback form,
+                  attaching technical context (current route and viewport size) is optional via an
+                  explicit toggle and never includes your financial entries. Submitting feedback
+                  opens a pre-filled GitHub Issue, email draft, or clipboard copy that only sends if
+                  you confirm submission.
+                </li>
+                <li>
+                  <strong>Static Web Hosting:</strong> Static asset delivery (such as Vercel Edge
+                  Network) may temporarily process standard HTTP request metadata (IP address and
+                  User-Agent) strictly for security, routing, and DDoS mitigation.
+                </li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                3. How Your Data is Stored
+                5. Data Portability, Control &amp; Erasure
               </h2>
               <p className="leading-relaxed">
-                All data generated while using Samriddhi is saved in your web browser's Local
-                Storage. If you clear your browser data, use incognito mode, or uninstall your
-                browser, your financial notes will be permanently deleted unless you have manually
-                exported a backup. You are entirely responsible for maintaining your own backups.
+                Because Samriddhi does not store your records on remote servers, you have immediate
+                portability and deletion control at any time: export all records to a multi-sheet
+                Excel (<code>.xlsx</code>) workbook or wipe your workspace under{" "}
+                <strong>Profile Settings</strong>.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                4. Third-Party Services & Tracking
+                6. Open-Source Transparency &amp; Policy Updates
               </h2>
               <p className="leading-relaxed">
-                Samriddhi does not connect to banks, financial institutions, or automatic
-                transaction tracking services. While the application is hosted on Vercel, which may
-                collect standard web server logs (such as IP addresses) for security, your actual
-                financial notes never leave your device.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                5. Changes to this Policy
-              </h2>
-              <p className="leading-relaxed">
-                We may update our Privacy Policy from time to time. We will notify you of any
-                changes by posting the new Privacy Policy on this page and updating the "Last
-                updated" date.
+                Samriddhi&apos;s source code is publicly auditable under the GNU GPL-3.0 license on
+                GitHub. Material updates to this Privacy Policy will increment the version number (
+                <code>{LEGAL_POLICY_VERSION}</code>) and may require re-confirmation before
+                dashboard access. Questions can be submitted through{" "}
+                <Link to="/contact-us" className="text-flux-orange hover:underline">
+                  Contact Us
+                </Link>
+                .
               </p>
             </section>
           </div>
