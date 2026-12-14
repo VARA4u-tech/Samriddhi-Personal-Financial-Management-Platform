@@ -151,18 +151,6 @@ npm install
 npm run dev
 ```
 
-### Useful Scripts (inside `frontend/`)
-
-| Command | Purpose |
-| :--- | :--- |
-| `npm run dev` | Start Vite development server on `http://localhost:8080` |
-| `npm run build` | Build production bundle + Workbox `sw.js` & `manifest.webmanifest` |
-| `npm run preview` | Serve the production build locally (recommended for testing PWA offline & install) |
-| `npm test` | Run Vitest unit tests |
-| `npm run lint` | Run ESLint + Prettier checks |
-
----
-
 ## ⚠️ Disclaimer
 This tool is provided for personal organization and record-keeping purposes only. It does not provide financial, investment, tax, legal, or accounting advice. Always verify important financial information independently.
 
