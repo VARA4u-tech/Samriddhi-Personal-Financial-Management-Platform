@@ -9,7 +9,8 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { ArrowDown, ArrowUp, ArrowUpRight, Download } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { AnimatedArrowDownIcon, AnimatedDownloadIcon } from "@/components/icons/AnimatedIcons";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
@@ -213,7 +214,7 @@ export default function Index() {
                     }}
                     className="group flex items-center gap-2 rounded-full border border-foreground/20 bg-card/80 px-5 py-3 text-sm font-semibold text-foreground hover:border-flux-orange/60 hover:bg-card transition-colors cursor-pointer"
                   >
-                    <Download className="size-4 text-flux-orange transition-transform group-hover:-translate-y-0.5" />
+                    <AnimatedDownloadIcon size={16} className="text-flux-orange" />
                     Install App
                   </button>
                 )}
@@ -222,7 +223,7 @@ export default function Index() {
                   className="group flex items-center gap-3 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <span className="grid size-10 place-items-center rounded-full border border-foreground/20 transition-colors group-hover:bg-foreground group-hover:text-background">
-                    <ArrowDown className="size-4" />
+                    <AnimatedArrowDownIcon size={16} />
                   </span>
                   Explore features
                 </a>

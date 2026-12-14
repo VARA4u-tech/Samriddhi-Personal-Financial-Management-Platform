@@ -1,20 +1,21 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowUpRight,
-  BarChart3,
-  FileSpreadsheet,
-  LayoutDashboard,
-  PieChart,
-  Search,
-  ShieldCheck,
-  Target,
-  TrendingDown,
-  TrendingUp,
-  Wallet,
-  WifiOff,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import {
+  AnimatedBudgetsIcon,
+  AnimatedDashboardIcon,
+  AnimatedGoalsIcon,
+  AnimatedReportsIcon,
+  AnimatedSearchIcon,
+  AnimatedShieldCheckIcon,
+  AnimatedSpreadsheetIcon,
+  AnimatedTrendingDownIcon,
+  AnimatedTrendingUpIcon,
+  AnimatedWalletIcon,
+  AnimatedWifiOffIcon,
+  type AnimatedIconComponent,
+} from "@/components/icons/AnimatedIcons";
 
 type PreviewTabId = "overview" | "budgets" | "reports";
 
@@ -26,11 +27,11 @@ interface WorkspacePreviewProps {
 const PREVIEW_TABS: readonly {
   id: PreviewTabId;
   label: string;
-  icon: typeof LayoutDashboard;
+  icon: AnimatedIconComponent;
 }[] = [
-  { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "budgets", label: "Budgets & Goals", icon: PieChart },
-  { id: "reports", label: "Reports & Backup", icon: BarChart3 },
+  { id: "overview", label: "Overview", icon: AnimatedDashboardIcon },
+  { id: "budgets", label: "Budgets & Goals", icon: AnimatedBudgetsIcon },
+  { id: "reports", label: "Reports & Backup", icon: AnimatedReportsIcon },
 ];
 
 const SAMPLE_TRANSACTIONS = [
@@ -128,7 +129,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
               <span className="size-2.5 rounded-full bg-flux-green/70" />
             </div>
             <div className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/70 px-3 py-1.5 text-xs text-muted-foreground">
-              <Search size={13} className="text-flux-orange" />
+              <AnimatedSearchIcon size={13} className="text-flux-orange" />
               <span>Search transactions...</span>
               <span className="hidden sm:inline rounded bg-foreground/10 px-1.5 py-0.5 text-[10px] font-semibold text-foreground/70">
                 ⌘K
@@ -138,7 +139,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
 
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-flux-green/30 bg-flux-green/10 px-2.5 py-1 text-[11px] font-medium text-flux-green">
-              <WifiOff size={11} />
+              <AnimatedWifiOffIcon size={11} />
               Offline Ready
             </span>
             <span className="rounded-full border border-foreground/10 bg-background/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
@@ -186,7 +187,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
           </div>
 
           <p className="hidden lg:flex items-center gap-1.5 text-xs text-muted-foreground">
-            <ShieldCheck size={14} className="text-flux-green" />
+            <AnimatedShieldCheckIcon size={14} className="text-flux-green" />
             100% stored in your browser — zero server sync
           </p>
         </div>
@@ -210,21 +211,21 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                       label: "Total Balance",
                       value: "₹1,42,850",
                       note: "All-time net balance",
-                      icon: Wallet,
+                      icon: AnimatedWalletIcon,
                       accent: "from-flux-orange/20 to-flux-orange/5 text-flux-orange",
                     },
                     {
                       label: "Monthly Income",
                       value: "₹85,000",
                       note: "+12% vs last month",
-                      icon: TrendingUp,
+                      icon: AnimatedTrendingUpIcon,
                       accent: "from-flux-green/20 to-flux-green/5 text-flux-green",
                     },
                     {
                       label: "Monthly Expenses",
                       value: "₹38,420",
                       note: "45.2% of income",
-                      icon: TrendingDown,
+                      icon: AnimatedTrendingDownIcon,
                       accent: "from-flux-pink/20 to-flux-pink/5 text-flux-pink",
                     },
                   ].map(({ label, value, note, icon: Icon, accent }) => (
@@ -414,7 +415,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                 <div className="rounded-2xl border border-foreground/10 bg-card/70 p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-display text-sm font-semibold flex items-center gap-1.5">
-                      <Target size={15} className="text-flux-violet" /> Savings Goals
+                      <AnimatedGoalsIcon size={15} className="text-flux-violet" /> Savings Goals
                     </span>
                     <span className="text-[11px] text-muted-foreground tabular-nums">
                       ₹1,55,000 saved
@@ -484,7 +485,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                 <div className="md:col-span-2 rounded-2xl border border-flux-lime/25 bg-flux-lime/[0.06] p-4 flex flex-col justify-between gap-4">
                   <div>
                     <div className="size-10 rounded-xl bg-flux-lime/15 flex items-center justify-center text-flux-lime mb-3">
-                      <FileSpreadsheet size={20} />
+                      <AnimatedSpreadsheetIcon size={20} />
                     </div>
                     <h3 className="font-display text-base font-semibold text-foreground">
                       1-Click Excel Backup
