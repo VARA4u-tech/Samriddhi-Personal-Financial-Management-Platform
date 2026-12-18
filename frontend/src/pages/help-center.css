@@ -1,0 +1,92 @@
+.help-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 40%;
+  z-index: -1;
+  background:
+    radial-gradient(circle, oklch(0.99 0 0 / 24%) 1px, transparent 1px) center / 19px 19px,
+    radial-gradient(ellipse, oklch(0.6 0.18 48 / 28%), transparent 70%);
+  mask-image: radial-gradient(ellipse 68% 54% at 68% 50%, black 18%, transparent);
+}
+
+.help-center button {
+  cursor: pointer;
+}
+
+.help-center :is(a, button):focus-visible {
+  outline: 3px solid var(--flux-sand);
+  outline-offset: 4px;
+}
+
+.help-center [role="search"] button:focus-visible {
+  outline-color: black;
+  outline-offset: 0;
+}
+
+.help-topic[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 5px var(--flux-sand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .help-topic {
+    transition:
+      transform 220ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .help-art .help-coin {
+    animation: help-coin-in 700ms cubic-bezier(0.2, 0.85, 0.3, 1.25) both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .help-receipt {
+    transition: transform 400ms ease;
+  }
+
+  @media (hover: hover) {
+    .help-art:hover .help-receipt {
+      transform: translateY(-12px);
+    }
+
+    .help-topic:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .help-topic:active {
+    transform: scale(0.98);
+  }
+
+  @supports (animation-timeline: view()) {
+    .help-reveal {
+      animation: help-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 18%;
+    }
+  }
+}
+
+@keyframes help-rise {
+  from {
+    opacity: 0.4;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes help-coin-in {
+  from {
+    opacity: 0;
+    transform: translate(-22px, 8px) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+}
