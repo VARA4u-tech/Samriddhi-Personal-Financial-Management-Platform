@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { store } from "@/lib/store";
 import { useProfile } from "@/hooks/useFinanceData";
+import { useAuth } from "@/hooks/useAuth";
+import { logOut } from "@/lib/firebase";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -26,6 +28,16 @@ import { parseISO, format } from "date-fns";
 export default function Profile() {
   const navigate = useNavigate();
   const profile = useProfile();
+  const { user } = useAuth();
+
+  async function leaveAccount() {
+    try {
+      await logOut();
+      navigate("/onboarding", { replace: true });
+    } catch {
+      toast.error("Couldn't sign out. Please try again.");
+    }
+  }
   const { canInstall, isInstalled, isIosInstallable, promptInstall } = usePwaInstall();
 
   const [name, setName] = useState(profile.display_name);
@@ -120,18 +132,38 @@ export default function Profile() {
   const handleResetProfile = () => {
     if (
       confirm(
-        "Reset profile?\n\nThis will remove your locally stored profile information and you will be logged out.",
+        "Reset this browser's display name and avatar? Your financial records and any Firebase account will remain.",
       )
     ) {
       store.resetProfile();
       toast.success("Profile reset successfully.");
-      navigate("/");
+      if (user) void leaveAccount();
+      else navigate("/");
     }
   };
 
   return (
     <AppLayout title="Profile Settings">
       <div className="p-5 lg:p-10 max-w-4xl mx-auto space-y-8">
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-foreground/10 bg-card p-6 sm:p-8">
+          <div className="min-w-0 flex-1 basis-64">
+            <h2 className="font-display text-xl font-semibold">
+              {user ? "Signed in" : "Guest workspace"}
+            </h2>
+            {user && <p className="break-all text-sm text-flux-orange">{user.email}</p>}
+            <p className="mt-2 text-sm text-muted-foreground">
+              {user
+                ? "Your records stay in this browser. Sign back in here to reopen them."
+                : "Signing in opens a separate workspace. Your guest records stay here."}
+            </p>
+          </div>
+          <button
+            onClick={() => (user ? void leaveAccount() : navigate("/onboarding"))}
+            className="rounded-xl bg-flux-orange px-5 py-3 font-semibold text-black hover:brightness-110"
+          >
+            {user ? "Sign out" : "Sign in"}
+          </button>
+        </section>
         {/* Edit Profile Section */}
         <section className="bg-card border border-foreground/10 rounded-3xl p-6 sm:p-8">
           <h2 className="text-2xl font-display font-semibold mb-6">Edit My Profile</h2>

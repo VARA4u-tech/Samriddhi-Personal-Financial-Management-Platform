@@ -73,8 +73,8 @@ export function ConsentGate() {
                 <span>
                   <strong className="text-white">Browser-Local Data:</strong> Financial records live
                   strictly in your device&apos;s{" "}
-                  <code className="text-flux-orange">localStorage</code> with zero cloud storage or
-                  bank logins.
+                  <code className="text-flux-orange">localStorage</code>. Optional sign-in uses
+                  Firebase Authentication. Guest access requires no account.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">

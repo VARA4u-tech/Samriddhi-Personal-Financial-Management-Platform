@@ -152,20 +152,27 @@ function save<T>(key: string, data: T): void {
 }
 
 // ─── Store class ─────────────────────────────────────────────────────────────
+let workspacePrefix = "";
+
 class LocalStore {
+  // Capture the namespace once so writes always target this instance's workspace.
+  private readonly prefix = workspacePrefix;
+  private key(name: string) {
+    return this.prefix + name;
+  }
   // Listeners for re-render triggering
   private listeners = new Set<() => void>();
 
   // In-memory cache for stable references
-  private profile = load("samriddhi_profile", DEFAULT_PROFILE);
-  private transactions = load("samriddhi_transactions", SEED_TRANSACTIONS).sort((a, b) =>
+  private profile = load(this.key("samriddhi_profile"), DEFAULT_PROFILE);
+  private transactions = load(this.key("samriddhi_transactions"), SEED_TRANSACTIONS).sort((a, b) =>
     b.transaction_date.localeCompare(a.transaction_date),
   );
-  private budgets = load("samriddhi_budgets", SEED_BUDGETS);
-  private categories = load("samriddhi_categories", SEED_CATEGORIES);
-  private recurring = load("samriddhi_recurring", SEED_RECURRING);
-  private goals = load("samriddhi_goals", SEED_GOALS);
-  private notifications = load("samriddhi_notifications", [] as Notification[]);
+  private budgets = load(this.key("samriddhi_budgets"), SEED_BUDGETS);
+  private categories = load(this.key("samriddhi_categories"), SEED_CATEGORIES);
+  private recurring = load(this.key("samriddhi_recurring"), SEED_RECURRING);
+  private goals = load(this.key("samriddhi_goals"), SEED_GOALS);
+  private notifications = load(this.key("samriddhi_notifications"), [] as Notification[]);
 
   subscribe(cb: () => void) {
     this.listeners.add(cb);
@@ -182,7 +189,7 @@ class LocalStore {
   }
   updateProfile(p: Partial<Profile>): Profile {
     this.profile = { ...this.profile, ...p };
-    save("samriddhi_profile", this.profile);
+    save(this.key("samriddhi_profile"), this.profile);
     this.notify();
     return this.profile;
   }
@@ -196,7 +203,7 @@ class LocalStore {
     this.transactions = [item, ...this.transactions].sort((a, b) =>
       b.transaction_date.localeCompare(a.transaction_date),
     );
-    save("samriddhi_transactions", this.transactions);
+    save(this.key("samriddhi_transactions"), this.transactions);
 
     this.addNotification({
       title: tx.transaction_type === "expense" ? "New Expense Added" : "Income Received",
@@ -210,12 +217,12 @@ class LocalStore {
     this.transactions = this.transactions
       .map((t) => (t.id === id ? { ...t, ...updates } : t))
       .sort((a, b) => b.transaction_date.localeCompare(a.transaction_date));
-    save("samriddhi_transactions", this.transactions);
+    save(this.key("samriddhi_transactions"), this.transactions);
     this.notify();
   }
   deleteTransaction(id: string): void {
     this.transactions = this.transactions.filter((t) => t.id !== id);
-    save("samriddhi_transactions", this.transactions);
+    save(this.key("samriddhi_transactions"), this.transactions);
     this.notify();
   }
 
@@ -226,18 +233,18 @@ class LocalStore {
   addBudget(b: Omit<Budget, "id" | "created_at">): Budget {
     const item: Budget = { ...b, id: uuid(), created_at: new Date().toISOString() };
     this.budgets = [...this.budgets, item];
-    save("samriddhi_budgets", this.budgets);
+    save(this.key("samriddhi_budgets"), this.budgets);
     this.notify();
     return item;
   }
   updateBudget(id: string, updates: Partial<Budget>): void {
     this.budgets = this.budgets.map((b) => (b.id === id ? { ...b, ...updates } : b));
-    save("samriddhi_budgets", this.budgets);
+    save(this.key("samriddhi_budgets"), this.budgets);
     this.notify();
   }
   deleteBudget(id: string): void {
     this.budgets = this.budgets.filter((b) => b.id !== id);
-    save("samriddhi_budgets", this.budgets);
+    save(this.key("samriddhi_budgets"), this.budgets);
     this.notify();
   }
 
@@ -248,13 +255,13 @@ class LocalStore {
   addCategory(c: Omit<Category, "id" | "created_at">): Category {
     const item: Category = { ...c, id: uuid(), created_at: new Date().toISOString() };
     this.categories = [...this.categories, item];
-    save("samriddhi_categories", this.categories);
+    save(this.key("samriddhi_categories"), this.categories);
     this.notify();
     return item;
   }
   deleteCategory(id: string): void {
     this.categories = this.categories.filter((c) => c.id !== id);
-    save("samriddhi_categories", this.categories);
+    save(this.key("samriddhi_categories"), this.categories);
     this.notify();
   }
 
@@ -265,18 +272,18 @@ class LocalStore {
   addRecurringExpense(r: Omit<RecurringExpense, "id" | "created_at">): RecurringExpense {
     const item: RecurringExpense = { ...r, id: uuid(), created_at: new Date().toISOString() };
     this.recurring = [...this.recurring, item];
-    save("samriddhi_recurring", this.recurring);
+    save(this.key("samriddhi_recurring"), this.recurring);
     this.notify();
     return item;
   }
   updateRecurringExpense(id: string, updates: Partial<RecurringExpense>): void {
     this.recurring = this.recurring.map((r) => (r.id === id ? { ...r, ...updates } : r));
-    save("samriddhi_recurring", this.recurring);
+    save(this.key("samriddhi_recurring"), this.recurring);
     this.notify();
   }
   deleteRecurringExpense(id: string): void {
     this.recurring = this.recurring.filter((r) => r.id !== id);
-    save("samriddhi_recurring", this.recurring);
+    save(this.key("samriddhi_recurring"), this.recurring);
     this.notify();
   }
 
@@ -287,18 +294,18 @@ class LocalStore {
   addSavingsGoal(g: Omit<SavingsGoal, "id" | "created_at">): SavingsGoal {
     const item: SavingsGoal = { ...g, id: uuid(), created_at: new Date().toISOString() };
     this.goals = [...this.goals, item];
-    save("samriddhi_goals", this.goals);
+    save(this.key("samriddhi_goals"), this.goals);
     this.notify();
     return item;
   }
   updateSavingsGoal(id: string, updates: Partial<SavingsGoal>): void {
     this.goals = this.goals.map((g) => (g.id === id ? { ...g, ...updates } : g));
-    save("samriddhi_goals", this.goals);
+    save(this.key("samriddhi_goals"), this.goals);
     this.notify();
   }
   deleteSavingsGoal(id: string): void {
     this.goals = this.goals.filter((g) => g.id !== id);
-    save("samriddhi_goals", this.goals);
+    save(this.key("samriddhi_goals"), this.goals);
     this.notify();
   }
 
@@ -314,28 +321,28 @@ class LocalStore {
       created_at: new Date().toISOString(),
     };
     this.notifications = [item, ...this.notifications];
-    save("samriddhi_notifications", this.notifications);
+    save(this.key("samriddhi_notifications"), this.notifications);
     this.notify();
   }
   markNotificationAsRead(id: string): void {
     this.notifications = this.notifications.map((n) => (n.id === id ? { ...n, is_read: true } : n));
-    save("samriddhi_notifications", this.notifications);
+    save(this.key("samriddhi_notifications"), this.notifications);
     this.notify();
   }
   markAllNotificationsAsRead(): void {
     this.notifications = this.notifications.map((n) => ({ ...n, is_read: true }));
-    save("samriddhi_notifications", this.notifications);
+    save(this.key("samriddhi_notifications"), this.notifications);
     this.notify();
   }
 
   // Reset financial data (keeps profile)
   resetFinancialData(): void {
-    localStorage.removeItem("samriddhi_transactions");
-    localStorage.removeItem("samriddhi_budgets");
-    localStorage.removeItem("samriddhi_categories");
-    localStorage.removeItem("samriddhi_recurring");
-    localStorage.removeItem("samriddhi_goals");
-    localStorage.removeItem("samriddhi_notifications");
+    localStorage.removeItem(this.key("samriddhi_transactions"));
+    localStorage.removeItem(this.key("samriddhi_budgets"));
+    localStorage.removeItem(this.key("samriddhi_categories"));
+    localStorage.removeItem(this.key("samriddhi_recurring"));
+    localStorage.removeItem(this.key("samriddhi_goals"));
+    localStorage.removeItem(this.key("samriddhi_notifications"));
 
     this.transactions = SEED_TRANSACTIONS;
     this.budgets = SEED_BUDGETS;
@@ -344,33 +351,33 @@ class LocalStore {
     this.goals = SEED_GOALS;
     this.notifications = [];
 
-    save("samriddhi_transactions", this.transactions);
-    save("samriddhi_budgets", this.budgets);
-    save("samriddhi_categories", this.categories);
-    save("samriddhi_recurring", this.recurring);
-    save("samriddhi_goals", this.goals);
-    save("samriddhi_notifications", this.notifications);
+    save(this.key("samriddhi_transactions"), this.transactions);
+    save(this.key("samriddhi_budgets"), this.budgets);
+    save(this.key("samriddhi_categories"), this.categories);
+    save(this.key("samriddhi_recurring"), this.recurring);
+    save(this.key("samriddhi_goals"), this.goals);
+    save(this.key("samriddhi_notifications"), this.notifications);
 
     this.notify();
   }
 
   // Reset profile (keeps financial data)
   resetProfile(): void {
-    localStorage.removeItem("samriddhi_profile");
+    localStorage.removeItem(this.key("samriddhi_profile"));
     this.profile = DEFAULT_PROFILE;
-    save("samriddhi_profile", this.profile);
+    save(this.key("samriddhi_profile"), this.profile);
     this.notify();
   }
 
   // Reset entirely
   resetAll(): void {
-    localStorage.removeItem("samriddhi_profile");
-    localStorage.removeItem("samriddhi_transactions");
-    localStorage.removeItem("samriddhi_budgets");
-    localStorage.removeItem("samriddhi_categories");
-    localStorage.removeItem("samriddhi_recurring");
-    localStorage.removeItem("samriddhi_goals");
-    localStorage.removeItem("samriddhi_notifications");
+    localStorage.removeItem(this.key("samriddhi_profile"));
+    localStorage.removeItem(this.key("samriddhi_transactions"));
+    localStorage.removeItem(this.key("samriddhi_budgets"));
+    localStorage.removeItem(this.key("samriddhi_categories"));
+    localStorage.removeItem(this.key("samriddhi_recurring"));
+    localStorage.removeItem(this.key("samriddhi_goals"));
+    localStorage.removeItem(this.key("samriddhi_notifications"));
 
     // Reset in-memory state
     this.profile = DEFAULT_PROFILE;
@@ -382,16 +389,25 @@ class LocalStore {
     this.notifications = [];
 
     // Re-initialize local storage with defaults/seeds
-    save("samriddhi_profile", this.profile);
-    save("samriddhi_transactions", this.transactions);
-    save("samriddhi_budgets", this.budgets);
-    save("samriddhi_categories", this.categories);
-    save("samriddhi_recurring", this.recurring);
-    save("samriddhi_goals", this.goals);
-    save("samriddhi_notifications", this.notifications);
+    save(this.key("samriddhi_profile"), this.profile);
+    save(this.key("samriddhi_transactions"), this.transactions);
+    save(this.key("samriddhi_budgets"), this.budgets);
+    save(this.key("samriddhi_categories"), this.categories);
+    save(this.key("samriddhi_recurring"), this.recurring);
+    save(this.key("samriddhi_goals"), this.goals);
+    save(this.key("samriddhi_notifications"), this.notifications);
 
     this.notify();
   }
 }
 
-export const store = new LocalStore();
+export let store = new LocalStore();
+
+export function switchWorkspace(uid: string | null) {
+  // Preserve existing installations under the original guest keys.
+  const prefix = uid ? "samriddhi:user:" + uid + ":" : "";
+  if (prefix !== workspacePrefix) {
+    workspacePrefix = prefix;
+    store = new LocalStore();
+  }
+}

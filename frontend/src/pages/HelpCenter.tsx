@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "Is my financial data secure?",
-    a: "Absolutely. Samriddhi uses a 100% local architecture. All your data is saved directly in your browser's Local Storage. We do not have access to your data, and it is never sent to any remote servers.",
+    a: "Financial records stay in this browser. Optional sign-in uses Firebase Authentication. Guest and signed-in workspaces are separate, and signing in on another device won't transfer your records.",
   },
   {
     q: "How can I backup my data?",

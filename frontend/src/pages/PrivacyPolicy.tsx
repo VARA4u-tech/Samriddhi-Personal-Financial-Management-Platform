@@ -71,8 +71,15 @@ export default function PrivacyPolicy() {
               <p className="leading-relaxed">
                 Samriddhi is a <strong>privacy-first, browser-local personal finance tool</strong>.
                 Your income records, expenses, budgets, categories, recurring bills, and savings
-                goals stay strictly on your own device. Samriddhi has no user accounts, no cloud
-                databases, and no third-party bank or financial API connections.
+                goals stay in this browser. Samriddhi does not connect to banks or upload financial
+                records.
+              </p>
+              <p className="mt-3 leading-relaxed">
+                Optional sign-in uses Google Firebase Authentication to process your email and
+                password or Google identity and persist your session in this browser. Guests can
+                continue without a Firebase account. Each account has a separate local workspace.
+                Signing out leaves records on this device. Anyone with access to browser storage may
+                be able to read them. Resetting a local profile does not delete a Firebase account.
               </p>
             </section>
 

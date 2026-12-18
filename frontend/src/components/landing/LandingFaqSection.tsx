@@ -14,7 +14,7 @@ const LANDING_FAQS = [
     id: "faq-0",
     question: "Is my financial data sent to any server or cloud?",
     answer:
-      "Never. Every transaction, budget, category, recurring bill, and savings goal lives exclusively in your browser's localStorage. Samriddhi has zero remote databases, tracking scripts, or account logins.",
+      "Your financial records stay in your browser's localStorage. Optional Firebase sign-in keeps accounts separate on this device without syncing your finances.",
   },
   {
     id: "faq-1",

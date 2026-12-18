@@ -1,15 +1,8 @@
-/**
- * useAuth — stub kept for compatibility.
- * No Supabase. All auth removed.
- * @deprecated Use local store directly.
- */
+import { createContext, useContext } from "react";
+import type { User } from "firebase/auth";
+
+export const AuthContext = createContext<User | null>(null);
+
 export function useAuth() {
-  return {
-    user: null,
-    session: null,
-    loading: false,
-    signIn: async () => ({ error: null }),
-    signOut: async () => {},
-    signUp: async () => ({ error: null }),
-  };
+  return { user: useContext(AuthContext), loading: false };
 }

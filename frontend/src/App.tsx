@@ -1,8 +1,12 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
 
+import { onAuthStateChanged, type User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { AuthContext } from "@/hooks/useAuth";
+import { switchWorkspace } from "@/lib/store";
 import PageTransition from "./components/PageTransition";
 import { PwaManager } from "./components/PwaManager";
 import { ConsentGate, RequireConsent } from "./components/ConsentGate";
@@ -34,6 +38,32 @@ const DASHBOARD_ROUTES = [
 ] as const;
 
 export default function App() {
+  const [user, setUser] = useState<User | null | undefined>(auth ? undefined : null);
+
+  useEffect(() => {
+    if (!auth) return;
+    return onAuthStateChanged(auth, (current) => {
+      switchWorkspace(current?.uid ?? null);
+      setUser(current);
+    });
+  }, []);
+
+  if (user === undefined) {
+    return (
+      <div role="status" className="grid min-h-screen place-items-center">
+        Opening Samriddhi…
+      </div>
+    );
+  }
+
+  return (
+    <AuthContext.Provider value={user}>
+      <Workspace key={user ? "user:" + user.uid : "guest"} />
+    </AuthContext.Provider>
+  );
+}
+
+function Workspace() {
   const location = useLocation();
 
   useEffect(() => {
