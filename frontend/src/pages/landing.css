@@ -1,0 +1,131 @@
+.landing {
+  --lavender: oklch(0.8 0.12 295);
+  --background: oklch(0.145 0.007 60);
+  --card: oklch(0.19 0.007 60);
+  --muted-foreground: oklch(0.75 0.012 85);
+}
+
+.landing button {
+  cursor: pointer;
+}
+.landing :is(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.landing :is(.landing-btn, .landing-feature):focus-visible {
+  outline-color: var(--flux-orange);
+  box-shadow: 0 0 0 4px black;
+}
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    color 180ms,
+    background-color 180ms,
+    border-color 180ms,
+    transform 180ms;
+}
+.landing-title {
+  font: 500 clamp(2.1rem, 4.4vw, 3.75rem)/1.05 var(--font-display);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.landing-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--flux-orange);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.landing-kicker::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: currentColor;
+}
+.landing-slip {
+  mask: radial-gradient(circle at 50% 100%, transparent 5px, black 5.5px) bottom / 18px 100%
+    repeat-x;
+}
+.landing-slip .landing-kicker {
+  color: inherit;
+}
+.landing-feature {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 3.5vw, 3rem);
+  border-radius: 1.75rem;
+  color: black;
+}
+.landing-feature h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font: 600 clamp(1.6rem, 3vw, 2.5rem)/1.1 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.landing-feature h3 svg {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+.landing-feature > p {
+  margin-top: 0.7rem;
+  color: oklch(0 0 0 / 75%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-feature h3 svg,
+  .landing-btn svg {
+    transition: transform 260ms ease-out;
+  }
+  .landing-ring {
+    transition: stroke-dashoffset 500ms ease-out;
+  }
+  .landing-tick {
+    transition: transform 180ms ease-out;
+    transform-origin: bottom;
+  }
+  .landing-btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .landing-btn:hover svg {
+      transform: translateX(3px);
+    }
+    .landing-feature:hover h3 svg {
+      transform: rotate(45deg);
+    }
+    .landing-feature:hover .landing-tick {
+      transform: scaleY(1.13);
+    }
+    .landing-feature:hover .landing-ring {
+      stroke-dashoffset: -10;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .landing-reveal {
+      animation: journal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}
+@keyframes journal-rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
