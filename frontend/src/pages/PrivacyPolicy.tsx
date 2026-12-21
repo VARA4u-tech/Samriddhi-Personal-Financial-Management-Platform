@@ -81,6 +81,13 @@ export default function PrivacyPolicy() {
                 Signing out leaves records on this device. Anyone with access to browser storage may
                 be able to read them. Resetting a local profile does not delete a Firebase account.
               </p>
+              <p className="mt-3 leading-relaxed">
+                If you enable push notifications, Firebase Cloud Messaging and your browser’s push
+                service deliver alerts. Firestore stores a device token and update time under your
+                account. This browser stores the registration preference. No financial entries are
+                uploaded for push. Turn notifications off in Profile Settings. Signing out also
+                attempts to unregister this browser.
+              </p>
             </section>
 
             <section>
