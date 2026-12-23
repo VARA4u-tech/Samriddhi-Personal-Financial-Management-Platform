@@ -20,7 +20,13 @@ const config = {
 
 // Resolve popups only when requested. Unconfigured builds still work offline.
 export const auth = Object.values(config).every(Boolean)
-  ? initializeAuth(initializeApp(config), { persistence: browserLocalPersistence })
+  ? initializeAuth(
+      initializeApp({
+        ...config,
+        messagingSenderId: import.meta.env["VITE_FIREBASE_MESSAGING_SENDER_ID"],
+      }),
+      { persistence: browserLocalPersistence },
+    )
   : null;
 
 export type AuthAction = "login" | "register" | "reset" | "google";
@@ -40,7 +46,14 @@ export async function authenticate(action: AuthAction, email: string, password: 
 }
 
 export async function logOut() {
-  if (auth) await signOut(auth);
+  if (!auth) return;
+  const { disablePush } = await import("./push");
+  // The user still has permission to delete their device document before sign-out.
+  await Promise.race([
+    disablePush().catch(() => undefined),
+    new Promise((resolve) => setTimeout(resolve, 4000)),
+  ]);
+  await signOut(auth);
 }
 
 const messages: Record<string, string> = {

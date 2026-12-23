@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/devices/{deviceId} {
+      function ownsDevice() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      // The browser never needs to read back tokens, even for the signed-in user.
+      allow create, update: if ownsDevice()
+        && request.resource.data.keys().hasOnly(['token', 'updatedAt'])
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 0
+        && request.resource.data.token.size() <= 4096
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if ownsDevice();
+    }
+  }
+}

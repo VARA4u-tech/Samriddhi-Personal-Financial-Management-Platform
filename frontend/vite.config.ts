@@ -77,6 +77,7 @@ const config = {
         ],
       },
       workbox: {
+        importScripts: ["/push-handler.js"],
         globPatterns: ["**/*.{js,css,html,ico,svg,woff2}"],
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [

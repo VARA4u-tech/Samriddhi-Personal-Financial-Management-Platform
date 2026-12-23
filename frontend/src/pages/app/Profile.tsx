@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
+import { PushSettings } from "@/components/PushSettings";
 import { store } from "@/lib/store";
 import { useProfile } from "@/hooks/useFinanceData";
 import { useAuth } from "@/hooks/useAuth";
@@ -164,6 +165,7 @@ export default function Profile() {
             {user ? "Sign out" : "Sign in"}
           </button>
         </section>
+        {user && <PushSettings uid={user.uid} />}
         {/* Edit Profile Section */}
         <section className="bg-card border border-foreground/10 rounded-3xl p-6 sm:p-8">
           <h2 className="text-2xl font-display font-semibold mb-6">Edit My Profile</h2>

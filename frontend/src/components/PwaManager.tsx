@@ -3,11 +3,18 @@ import { useRegisterSW } from "virtual:pwa-register/react";
 import { toast } from "sonner";
 import { OPEN_INSTALL_GUIDE_EVENT, useOnlineStatus } from "@/hooks/usePwa";
 import { InstallGuideDialog } from "@/components/InstallGuideDialog";
+import { useAuth } from "@/hooks/useAuth";
+import { reconcilePush } from "@/lib/push";
 
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000;
 
 export function PwaManager() {
   const isOnline = useOnlineStatus();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    reconcilePush(user?.uid);
+  }, [user?.uid, isOnline]);
   const wasOfflineRef = useRef(!isOnline);
   const intervalRef = useRef<number | null>(null);
   const [installGuideOpen, setInstallGuideOpen] = useState(false);
