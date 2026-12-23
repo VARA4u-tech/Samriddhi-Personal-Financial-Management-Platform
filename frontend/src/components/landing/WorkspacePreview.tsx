@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { CategoryIcon } from "@/components/CategoryIcon";
@@ -88,6 +88,33 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
   const [activeTab, setActiveTab] = useState<PreviewTabId>("overview");
   const prefersReducedMotion = useReducedMotion();
   const tabLayoutId = useId();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = PREVIEW_TABS.length;
+    let next: number;
+    switch (event.key) {
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = count - 1;
+        break;
+      case "ArrowRight":
+        next = (index + 1) % count;
+        break;
+      case "ArrowLeft":
+        next = (index + count - 1) % count;
+        break;
+      default:
+        return;
+    }
+    const tab = PREVIEW_TABS[next];
+    if (!tab) return;
+    event.preventDefault();
+    setActiveTab(tab.id);
+    tabRefs.current[next]?.focus();
+  }
 
   const springTransition = prefersReducedMotion
     ? { duration: 0.01 }
@@ -155,7 +182,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
             aria-label="Preview workspace sections"
             className="inline-grid grid-cols-3 gap-1 rounded-2xl border border-foreground/10 bg-background/80 p-1 w-full sm:w-auto"
           >
-            {PREVIEW_TABS.map(({ id, label, icon: Icon }) => {
+            {PREVIEW_TABS.map(({ id, label, icon: Icon }, index) => {
               const active = activeTab === id;
               return (
                 <motion.button
@@ -163,6 +190,11 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  ref={(button) => {
+                    tabRefs.current[index] = button;
+                  }}
+                  tabIndex={active ? 0 : -1}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
                   whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
                   onClick={() => setActiveTab(id)}
                   className={`relative flex items-center justify-center gap-1.5 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${

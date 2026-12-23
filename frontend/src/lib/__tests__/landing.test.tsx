@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { afterEach, describe, it, vi } from "vitest";
+import { afterAll, afterEach, describe, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Index from "@/pages/Index";
@@ -8,7 +8,16 @@ import { OPEN_INSTALL_GUIDE_EVENT } from "@/hooks/usePwa";
 const profile = vi.hoisted(() => ({ is_onboarded: false }));
 vi.mock("@/hooks/useFinanceData", () => ({ useProfile: () => profile }));
 
-function renderLanding() {
+vi.hoisted(() => {
+  // ScrollTrigger reads matchMedia on import. Use reduced motion for interaction tests.
+  vi.stubGlobal("matchMedia", (media: string) => ({
+    media,
+    matches: media.includes("prefers-reduced-motion"),
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+  }));
   vi.stubGlobal(
     "IntersectionObserver",
     class {
@@ -17,6 +26,13 @@ function renderLanding() {
       disconnect() {}
     },
   );
+});
+
+afterAll(() => {
+  vi.unstubAllGlobals();
+});
+
+function renderLanding() {
   render(
     <MemoryRouter>
       <Index />
@@ -26,7 +42,6 @@ function renderLanding() {
 
 afterEach(() => {
   cleanup();
-  vi.unstubAllGlobals();
   profile.is_onboarded = false;
 });
 
@@ -70,10 +85,11 @@ describe("Landing page", () => {
     const overview = screen.getByRole("tab", { name: /Overview/ });
     fireEvent.keyDown(overview, { key: "End" });
     const reports = screen.getByRole("tab", { name: /Reports/ });
-    assert.equal(document.activeElement, reports);
+    assert.ok(document.activeElement === reports, "End should focus Reports");
     assert.equal(reports.getAttribute("aria-selected"), "true");
     await screen.findByText("Spending by Category");
     fireEvent.keyDown(reports, { key: "ArrowRight" });
+    assert.ok(document.activeElement === overview, "Right arrow should wrap focus to Overview");
     assert.equal(overview.getAttribute("aria-selected"), "true");
     await screen.findByText("Recent Activity");
   });
