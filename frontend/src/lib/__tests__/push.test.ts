@@ -124,7 +124,7 @@ describe("Web push registration", () => {
 });
 
 describe("Push worker", () => {
-  function worker() {
+  function worker(visibility?: "visible" | "hidden") {
     const listeners = new Map<string, (event: unknown) => void>();
     const showNotification = vi.fn(),
       openWindow = vi.fn();
@@ -132,7 +132,11 @@ describe("Push worker", () => {
       addEventListener: listeners.set.bind(listeners),
       registration: { showNotification },
       location: { origin: "https://app.example" },
-      clients: { matchAll: async () => [], openWindow },
+      clients: {
+        matchAll: async () =>
+          visibility ? [{ visibilityState: visibility, focused: visibility === "visible" }] : [],
+        openWindow,
+      },
     };
     runInNewContext(readFileSync("public/push-handler.js", "utf8"), { self, URL });
     async function fire(name: string, fields: object) {
@@ -150,12 +154,13 @@ describe("Push worker", () => {
     await fire("push", {
       data: {
         json: () => ({
-          notification: { body: "sensitive" },
+          notification: { title: "Private name", body: "sensitive" },
           data: { kind: "budget", url: "https://elsewhere.example" },
         }),
       },
     });
     assert.equal(showNotification.mock.calls.length, 1);
+    assert.equal(showNotification.mock.calls[0]?.[0], "Samriddhi");
     const options = showNotification.mock.calls[0]?.[1];
     assert.equal(options.body, "Time to review your budget.");
     await fire("notificationclick", { notification: { ...options, close: vi.fn() } });
@@ -165,13 +170,82 @@ describe("Push worker", () => {
     });
     assert.equal(openWindow.mock.calls[1]?.[0], "https://app.example/dashboard");
   });
-  it("uses a generic fallback for console pushes and missing payloads", async () => {
+  for (const visibility of ["visible", "hidden", undefined] as const) {
+    describe(`app ${visibility ?? "closed"}`, () => {
+      it("shows the public campaign title and body once, ignoring sender links", async () => {
+        const { fire, showNotification } = worker(visibility);
+        const { message } = JSON.parse(readFileSync("examples/fcm-campaign.json", "utf8"));
+        const { notification, data } = message;
+        assert.equal(data.kind, "campaign");
+        await fire("push", {
+          data: {
+            json: () => ({ notification, data: { ...data, url: "https://elsewhere.example" } }),
+          },
+        });
+        assert.equal(showNotification.mock.calls.length, 1);
+        const [title, options] = showNotification.mock.calls[0]!;
+        assert.equal(title, notification.title);
+        assert.equal(options.body, notification.body);
+        assert.equal(options.data.path, "/dashboard");
+      });
+      it.each([
+        ["budget", "Time to review your budget.", "/dashboard/budgets"],
+        ["recurring", "You have a reminder to review.", "/dashboard/recurring"],
+        ["savings", "Check in on your savings goals.", "/dashboard/savings"],
+      ])("keeps %s details out of the notification", async (kind, body, path) => {
+        const { fire, showNotification } = worker(visibility);
+        await fire("push", {
+          data: {
+            json: () => ({
+              notification: { title: "Private transaction", body: "₹12,345 at Example Store" },
+              data: { kind, amount: "12345", name: "Example Store" },
+            }),
+          },
+        });
+        assert.equal(showNotification.mock.calls.length, 1);
+        const [title, options] = showNotification.mock.calls[0]!;
+        assert.equal(title, "Samriddhi");
+        assert.deepEqual(structuredClone(options), {
+          body,
+          icon: "/pwa-192x192.png",
+          data: { path },
+        });
+      });
+    });
+  }
+  it("uses a fallback for each missing or invalid campaign field", async () => {
     const { fire, showNotification } = worker();
     await fire("push", {
-      data: { json: () => ({ notification: { title: "Test", body: "Private" } }) },
+      data: {
+        json: () => ({ notification: { title: " ", body: "Hello!" }, data: { kind: "campaign" } }),
+      },
     });
+    await fire("push", {
+      data: {
+        json: () => ({ notification: { title: "News", body: 42 }, data: { kind: "campaign" } }),
+      },
+    });
+    assert.equal(showNotification.mock.calls[0]?.[0], "Samriddhi");
+    assert.equal(showNotification.mock.calls[0]?.[1].body, "Hello!");
+    assert.equal(showNotification.mock.calls[1]?.[0], "News");
+    assert.equal(showNotification.mock.calls[1]?.[1].body, "Open Samriddhi to see your update.");
+  });
+  it("keeps untyped, unknown and malformed pushes private", async () => {
+    const { fire, showNotification } = worker();
+    const notification = { title: "Private name", body: "Private amount" };
+    const payloads = [
+      { notification },
+      { notification, kind: "campaign" },
+      { notification, data: { kind: "new-alert" } },
+      { notification, data: { kind: "CAMPAIGN" } },
+      { data: { kind: "campaign", title: "Private name", body: "Private amount" } },
+    ];
+    for (const payload of payloads) {
+      await fire("push", { data: { json: () => payload } });
+    }
     await fire("push", {});
-    assert.equal(showNotification.mock.calls.length, 2);
+    await fire("push", { data: { json: () => JSON.parse("invalid") } });
+    assert.equal(showNotification.mock.calls.length, payloads.length + 2);
     for (const [title, options] of showNotification.mock.calls) {
       assert.equal(title, "Samriddhi");
       assert.equal(options.body, "Open Samriddhi to see your update.");

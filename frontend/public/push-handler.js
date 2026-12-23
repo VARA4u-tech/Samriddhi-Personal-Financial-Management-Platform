@@ -1,6 +1,5 @@
 /* global self */
-// The existing Workbox worker owns the subscription. Handle Web Push once, including
-// Firebase Console notification messages, without copying sender text onto lock screens.
+// One Web Push handler displays notifications whether the app is focused or closed.
 (() => {
   const templates = new Map([
     ["budget", ["Time to review your budget.", "/dashboard/budgets"]],
@@ -10,19 +9,24 @@
   ]);
 
   self.addEventListener("push", (event) => {
-    let kind;
+    let payload;
     try {
-      kind = event.data?.json()?.data?.kind;
+      payload = event.data?.json();
     } catch {
       // Empty and non-JSON pushes use the same private fallback.
     }
-    const [body, path] = templates.get(kind) ?? [
+    const kind = payload?.data?.kind;
+    const [fallbackBody, path] = templates.get(kind) ?? [
       "Open Samriddhi to see your update.",
       "/dashboard",
     ];
+    // Only explicitly public campaigns may put sender text on the lock screen.
+    const campaign = kind === "campaign" ? payload.notification : null;
+    const title = typeof campaign?.title === "string" ? campaign.title.trim() : "";
+    const body = typeof campaign?.body === "string" ? campaign.body.trim() : "";
     event.waitUntil(
-      self.registration.showNotification("Samriddhi", {
-        body,
+      self.registration.showNotification(title || "Samriddhi", {
+        body: body || fallbackBody,
         icon: "/pwa-192x192.png",
         data: { path },
       }),

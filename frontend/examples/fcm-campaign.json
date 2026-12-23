@@ -1,0 +1,10 @@
+{
+  "message": {
+    "token": "<FCM_REGISTRATION_TOKEN>",
+    "data": { "kind": "campaign" },
+    "notification": {
+      "title": "Welcome to Samriddhi 🌸✨",
+      "body": "Your first notification is here!"
+    }
+  }
+}

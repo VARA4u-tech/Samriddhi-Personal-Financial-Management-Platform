@@ -104,7 +104,8 @@ export function PushSettings({ uid }: { uid: string }) {
       </div>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
         Receive updates even when Samriddhi is closed. Firebase stores a device token for this
-        account. Financial records stay here, and lock-screen messages hide amounts and names.
+        account. Financial records stay here. Budget, recurring and savings alerts hide names and
+        amounts. Announcements may appear in full on your lock screen.
       </p>
       {reason && (
         <p role="status" className="mt-3 text-sm text-flux-orange">
