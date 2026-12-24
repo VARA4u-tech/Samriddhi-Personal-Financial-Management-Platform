@@ -3,6 +3,7 @@ import { Bell, BellRing, Copy, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import { openInstallGuide, useOnlineStatus, usePwaInstall } from "@/hooks/usePwa";
 import {
+  canCopyTestToken,
   copyPushToken,
   disablePush,
   pushChanged,
@@ -136,7 +137,7 @@ export function PushSettings({ uid }: { uid: string }) {
             {enabled ? "Turn off notifications" : "Enable notifications"}
           </button>
         )}
-        {enabled && !reason && (
+        {enabled && !reason && canCopyTestToken() && (
           <button
             type="button"
             onClick={() => void handle("copy")}

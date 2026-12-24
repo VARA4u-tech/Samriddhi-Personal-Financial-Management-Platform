@@ -146,8 +146,14 @@ export function registerPush(uid: string, explicit: boolean) {
   });
 }
 
+export function canCopyTestToken() {
+  // Local preview and deployed sites both use the production build.
+  return !import.meta.env.DEV && window.location.hostname === "localhost";
+}
+
 export function copyPushToken(uid: string) {
   return serial(async () => {
+    if (!canCopyTestToken()) throw new PushError("Test tokens can only be copied on localhost.");
     if (auth?.currentUser?.uid !== uid || pushDevice()?.uid !== uid) {
       throw new PushError("Enable notifications on this account first.");
     }

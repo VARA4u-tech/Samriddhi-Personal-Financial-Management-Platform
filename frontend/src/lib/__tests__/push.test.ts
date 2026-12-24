@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
+import { createElement } from "react";
+import { cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -13,6 +15,11 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/firebase", () => ({
   auth: { app: { options: { messagingSenderId: "123" } }, currentUser: { uid: "alice" } },
+}));
+vi.mock("@/hooks/usePwa", () => ({
+  useOnlineStatus: () => true,
+  usePwaInstall: () => ({ isIosInstallable: false }),
+  openInstallGuide: vi.fn(),
 }));
 vi.mock("firebase/messaging", () => ({
   getMessaging: () => ({}),
@@ -51,10 +58,39 @@ describe("Web push registration", () => {
     mocks.deleteToken.mockResolvedValue(true);
   });
   afterEach(() => {
+    cleanup();
     localStorage.clear();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
   });
+
+  it.each(["localhost", "app.example", "localhost.example"])(
+    "keeps registration active and restricts token copying on %s",
+    async (hostname) => {
+      vi.stubEnv("DEV", false);
+      vi.stubGlobal("location", { hostname });
+      vi.stubGlobal("isSecureContext", true);
+      vi.stubGlobal("PushManager", class {});
+      const writeText = vi.fn();
+      Object.assign(navigator, { clipboard: { writeText } });
+      const { registerPush, copyPushToken } = await import("@/lib/push");
+      const { PushSettings } = await import("@/components/PushSettings");
+      await registerPush("alice", true);
+      assert.equal(mocks.setDoc.mock.calls.length, 1);
+      const view = render(createElement(PushSettings, { uid: "alice" }));
+      assert.ok(view.getByRole("button", { name: "Turn off notifications" }));
+      const button = view.queryByRole("button", { name: "Copy test token" });
+      if (hostname === "localhost") {
+        assert.ok(button);
+        await copyPushToken("alice");
+        assert.deepEqual(writeText.mock.calls, [["example-token"]]);
+      } else {
+        assert.equal(button, null);
+        await assert.rejects(copyPushToken("alice"), /localhost/);
+        assert.equal(writeText.mock.calls.length, 0);
+      }
+    },
+  );
 
   it("skips registration until the current account opts in and permission is granted", async () => {
     const { registerPush } = await import("@/lib/push");
