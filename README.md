@@ -1,161 +1,184 @@
-<div align="center">
-  <img src="./frontend/public/logo.png" alt="Samriddhi Logo" width="120" />
-  
-  # 🌟 Samriddhi - Personal Finance Notes
-  
-  **A simple, privacy-focused, installable PWA for manually recording and organizing your personal financial information.**
+<p align="center">
+  <img src="frontend/public/pwa-192x192.png" width="88" height="88" alt="Samriddhi logo" />
+</p>
 
-  [![React](https://img.shields.io/badge/React-19-blue.svg?style=for-the-badge&logo=react)](https://reactjs.org/)
-  [![Vite](https://img.shields.io/badge/Vite-6.x-purple.svg?style=for-the-badge&logo=vite)](https://vitejs.dev/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-  [![TailwindCSS](https://img.shields.io/badge/Tailwind-v4-38B2AC.svg?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-  [![PWA](https://img.shields.io/badge/PWA-Offline_Ready-FF7B00.svg?style=for-the-badge)](#)
-  [![Architecture](https://img.shields.io/badge/Architecture-100%25_Local-4CAF50.svg?style=for-the-badge)](#)
-</div>
+<h1 align="center">Samriddhi</h1>
 
-<br/>
+<p align="center">
+  A personal finance app for recording expenses, planning budgets and tracking savings offline.
+</p>
 
-> **Samriddhi** (సంవృద్ధి / समृद्धि) meaning prosperity and growth, is a privacy-first personal financial note-taking system and Progressive Web App (PWA). Designed for manual financial organization without bank logins or remote servers — your data stays in your browser and works even offline!
+<p align="center">
+  <a href="https://samriddhi-personal-financial-manage.vercel.app/"><strong>Live demo</strong></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform/actions/workflows/node.js.yml"><img alt="Frontend CI" src="https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform/actions/workflows/node.js.yml/badge.svg?branch=main" /></a>
+  <a href="LICENSE"><img alt="License GPL v3" src="https://img.shields.io/badge/license-GPL%20v3-7c3aed" /></a>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-087ea4?logo=react&amp;logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&amp;logoColor=white" />
+  <img alt="Installable PWA" src="https://img.shields.io/badge/PWA-installable-e76f00" />
+</p>
 
-## 📌 Project Overview
+**Your financial records stay in the browser where you enter them.** Samriddhi works without a bank connection or an account. You can start as a guest, record a purchase offline and see how it changes your monthly spending. Optional Firebase sign-in gives you a separate workspace in the same browser.
 
-### 🎯 What This Website Does
-This application helps you manually record and review financial information for your own reference, including:
-* 💰 Income and financial notes
-* 💳 Expenses & recurring subscriptions
-* 📊 Monthly, weekly, and yearly budget planning
-* 🏷️ Custom categories with icons and color tags
-* 🎯 Savings goals with progress tracking
-* 📈 Visual reports & multi-sheet Excel (`.xlsx`) data backups
+## Screenshots
 
-### 💡 What This Website Is Not
-This is **not a financial tracking or monitoring service**.
-It does not:
-* Track your bank accounts or connect to financial institutions
-* Automatically collect or sync transactions
-* Track your spending outside what you manually record
-* Provide financial, investment, tax, legal, or accounting advice
+For an interactive tour, open the [live demo](https://samriddhi-personal-financial-manage.vercel.app/) and choose **Preview**. Switch between **Overview**, **Budgets & Goals** and **Reports & Backup** to explore sample data.
 
-### 🔒 Local Browser Storage & Privacy
-Privacy is a core principle of Samriddhi. All financial information you enter is stored locally in your browser using **browser `localStorage`**.
+<!--
+Add screenshots to docs/screenshots/ using the filenames below.
+Move each image line outside this comment when its file is ready.
+Use sample data and crop out email addresses, device tokens and personal details.
 
-Because data lives locally on your device:
-* Clearing your browser's site data will permanently remove your records.
-* Switching browsers or devices will not automatically sync your data.
-* Private/incognito sessions may discard storage when closed.
-* You can download a multi-sheet **`.xlsx` backup** anytime from **Profile Settings**.
+![Samriddhi landing page](docs/screenshots/landing.png)
+![Sign-in and guest options](docs/screenshots/onboarding.png)
+![Dashboard with monthly totals and cash flow](docs/screenshots/dashboard.png)
+![Transactions and category filters](docs/screenshots/transactions.png)
+![Budget limits and spending progress](docs/screenshots/budgets.png)
+![Savings goals and contributions](docs/screenshots/savings-goals.png)
+![Reports showing income, expenses and savings trends](docs/screenshots/reports.png)
+![Mobile dashboard in the installed app](docs/screenshots/mobile.png)
+-->
 
-**Do not enter highly sensitive information** such as bank passwords, credit/debit card numbers, PINs, authentication codes, or government ID numbers.
+## What you can do
 
----
+| Area | Features |
+| --- | --- |
+| Dashboard | Review current balances, recent activity and six months of cash flow. |
+| Transactions | Add, edit and filter income and expenses. Press `Ctrl+K` or `⌘K` to search across transactions. |
+| Planning | Set weekly, monthly or yearly budgets, organize custom categories and track recurring bills. |
+| Savings | Set targets, record contributions and follow progress toward each goal. |
+| Reports | Compare 12 months of income and expenses, see spending by category and review top merchants. |
+| Export | Download a five-sheet Excel workbook from **Profile Settings → Download My Data**. |
+| Offline access | Install the app on a supported phone or desktop, then reopen your workspace offline. |
+| Notifications | Read in-app transaction updates or opt in to web push on a supported device. |
 
-## 🏗 System Architecture
+## Quick start
 
-Samriddhi eliminates backend servers for user data, pairing a client-side `localStorage` state engine with a Workbox Service Worker so the full workspace launches fast and runs offline.
-
-```mermaid
-graph TD
-    Client[Frontend App - React 19 / Vite] --> Store[LocalStore Engine]
-    Store --> LocalStorage[(Browser localStorage)]
-    Client --> SW[Workbox Service Worker - sw.js]
-    SW --> OfflineCache[(Precached App Shell, Chunks & Fonts)]
-
-    subgraph Frontend Core
-    UI[Radix UI + Vaul + Tailwind v4] --> Animations[Framer Motion + GSAP]
-    Store --> Charts[Recharts Analytics]
-    Store --> Export[SheetJS .xlsx Backup Export]
-    end
-```
-
-### Module Interactions
-* **Frontend (React 19 + Lazy Routes):** Code-split SPA routed with `react-router-dom` and styled in the obsidian-dark Flux theme.
-* **State Management (`LocalStore` + `useSyncExternalStore`):** Synchronizes React views instantaneously with `localStorage` (`src/lib/store.ts` and `src/hooks/useFinanceData.ts`).
-* **Offline & PWA Layer (`vite-plugin-pwa`):** Precaches all app chunks and assets, runtime-caches Google Fonts and DiceBear avatars, notifies users on app updates, and provides platform-aware install guidance.
-
----
-
-## ✨ Features Breakdown
-
-### 📊 Overview Dashboard & Reports
-* **Dashboard:** Live totals for balance, monthly income, monthly expenses, 6-month Cash Flow area chart, Budget Breakdown pie chart, recent transactions, and savings progress.
-* **Reports:** 12-month Income vs. Expenses bar chart, Spending by Category breakdown, Savings Rate trend line, and Top 5 Merchants by spend powered by Recharts.
-
-### 💸 Transactions, Categories & Recurring Expenses
-* **Transactions:** Add, search, filter (`All` / `Income` / `Expense`), and remove records with Zod validation and custom date-picker popovers.
-* **Categories & Recurring:** Customize categories with Lucide icons and preset colors, and track daily/weekly/monthly/yearly recurring subscriptions with active/paused status.
-
-### 🎯 Budgets, Savings Goals & Data Export
-* **Budgets & Goals:** Circular SVG progress trackers for budgets and savings goals with quick contribution flows.
-* **Excel Backup:** Export Transactions, Budgets, Categories, Savings Goals, and Recurring Expenses into a single `.xlsx` workbook from **Profile Settings**.
-
-### 📱 Installable PWA & Guided Onboarding
-* **Install Anywhere:** Installable on Android, iOS Safari, and Desktop (`standalone` mode) with app shortcuts for **Add Transaction**, **Dashboard**, and **Budgets**.
-* **Platform-Aware Install Guide (`InstallGuideDialog`):** Auto-detects the user's browser/OS to offer 1-tap Chromium installation, visual Safari *Share → Add to Home Screen* steps, or Safari copy-link rescue for third-party iOS browsers, backed by a 7-day snoozable mobile/desktop banner and permanent menu triggers.
-* **Offline Indicator & Update Prompt:** Displays an offline badge/toast when disconnected and prompts smoothly with a **Reload** action when a new version is ready.
-
-### 🔍 Command Search, Notifications & Feedback
-* **Global Command Search (`⌘K` / `Ctrl+K`):** Instant transaction lookup powered by `cmdk`.
-* **In-App Feedback (`FeedbackDialog`):** Adaptive desktop dialog / mobile swipeable drawer that builds privacy-safe pre-filled **GitHub Issues**, **`mailto:`** drafts, or clipboard text without exposing any financial records.
-
----
-
-## 🛠 Tech Stack
-
-### Frontend & State Management
-* **Core:** React 19, TypeScript 5, Vite 6
-* **State & Storage:** Custom `LocalStore` (`localStorage`) + `useSyncExternalStore`
-* **PWA & Offline:** `vite-plugin-pwa` (Workbox)
-* **Styling:** Tailwind CSS v4, `clsx`, `tailwind-merge`
-* **UI Components:** Radix UI, `vaul` (mobile drawers), `cmdk`, `sonner`
-* **Animations:** Framer Motion, GSAP, Lenis
-* **Data Visualization & Export:** Recharts, SheetJS (`xlsx`)
-* **Forms & Validation:** React Hook Form, Zod
-
-### Deployment & Testing
-* **Hosting:** Vercel (SPA rewrites + Service Worker `Cache-Control` headers)
-* **Testing & Quality:** Vitest, ESLint 9, Prettier
-
----
-
-## 📂 Folder Structure
-
-```text
-Samriddhi-Personal-Financial-Management-Platform/
-├── frontend/                     # Core Frontend Application
-│   ├── public/                   # PWA icons (192, 512, maskable, Apple touch) & logos
-│   ├── src/
-│   │   ├── assets/               # Static images
-│   │   ├── components/           # AppLayout, FeedbackDialog, InstallGuideDialog, PwaManager, UI primitives
-│   │   ├── hooks/                # useFinanceData, usePwa, use-mobile
-│   │   ├── lib/                  # store.ts, feedback.ts, avatars.ts & __tests__/
-│   │   ├── pages/                # Landing, Onboarding, HelpCenter, ContactUs, Legal & app/* views
-│   │   ├── styles.css            # Tailwind v4 theme tokens & utilities
-│   │   ├── vite-env.d.ts         # Vite & vite-plugin-pwa client types
-│   │   └── App.tsx               # Lazy routes & global PwaManager / Toaster
-│   ├── index.html                # Meta tags, fonts & Apple PWA tags
-│   ├── package.json              # Scripts & dependencies
-│   ├── vercel.json               # Vercel SPA & SW cache headers
-│   └── vite.config.ts            # Vite + VitePWA manifest & Workbox config
-└── README.md                     # Project documentation
-```
-
----
-
-## 🚀 Getting Started Locally
+We recommend **Node.js 24.12+** with npm to match the Firebase packages in the [lockfile](frontend/package-lock.json). The guest workspace runs without Firebase credentials or a database server.
 
 ```bash
-cd frontend
+git clone https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform.git
+cd Samriddhi-Personal-Financial-Management-Platform/frontend
 npm install
 npm run dev
 ```
 
-## ⚠️ Disclaimer
-This tool is provided for personal organization and record-keeping purposes only. It does not provide financial, investment, tax, legal, or accounting advice. Always verify important financial information independently.
+Open [localhost:8080](http://localhost:8080) or the URL printed by Vite. Choose **Get Started → Continue as guest**, pick a name and avatar, then add a sample transaction. Refresh the page to see the saved record.
 
----
+### Try offline mode
 
-<div align="center">
-  <i>Built with ❤️ for a secure and private approach to financial organization.</i>
-</div>
+Run the following commands from `frontend/`. The development server disables the service worker, so use the production preview for offline and push testing.
+
+```bash
+npm run build
+npm run preview
+```
+
+Open [localhost:4173](http://localhost:4173) online, set up a guest workspace and wait for **Ready for offline use**. Disconnect, reload the dashboard and add an entry. Reconnect to use sign-in and push registration. When **Update available** appears, choose **Reload** to activate the new version.
+
+> **Different addresses have separate storage.** The development server, local preview and deployed site each have their own records and notification permissions.
+
+## Workspaces and privacy
+
+- **Guest mode** saves entries in this browser’s `localStorage`. Signing in opens a separate local workspace for that account. Signing out leaves its records on this device.
+- **Guest import** offers a choice after sign-in. **Import My Data** copies new records and preserves the originals. **Start Fresh** or **Keep Separate** skips the copy. You can import later from **Profile Settings → Import guest data**. Edits stay in the workspace where you make them.
+- **Web push** requires sign-in and permission. Firestore stores the device token and update time under `users/{uid}/devices/{deviceId}`. Financial entries stay local. You can turn off notifications in Profile Settings.
+- **Shared devices** need separate browser profiles for privacy. Anyone with access to browser storage may be able to read the records. Keep passwords, PINs and payment card details out of entries.
+
+> [!IMPORTANT]
+> **Export each workspace before clearing site data or changing devices.** Sign-in does not sync financial records across browsers. Clearing site data can permanently remove them. Private browsing sessions may discard them when closed.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI[React views] <--> Store[LocalStore]
+    Store <--> Data[(localStorage)]
+    Store --> Export[Excel workbook]
+    SW[Workbox service worker] <--> Cache[(App files)]
+    SW --> Alerts[Device notifications]
+  end
+  subgraph OptionalFirebase [Optional Firebase services]
+    Auth[Authentication]
+    Devices[(Firestore device registrations)]
+    FCM[Cloud Messaging]
+  end
+  UI -->|Sign-in| Auth
+  UI -->|Opt-in registration| Devices
+  FCM -->|Web push| SW
+```
+
+React 19 and TypeScript power the interface. Vite builds the app, Tailwind CSS and Radix UI provide the styling and controls, and Recharts renders the reports. React Hook Form and Zod handle form validation. SheetJS generates the Excel export in the browser.
+
+| Start here | Responsibility |
+| --- | --- |
+| [App routes](frontend/src/App.tsx) | Lazy-loaded pages, consent checks and account changes |
+| [Local store](frontend/src/lib/store.ts) · [React hooks](frontend/src/hooks/useFinanceData.ts) | Workspace storage and UI subscriptions |
+| [Guest import](frontend/src/lib/guestImport.ts) | Validate guest records, preserve category links and skip existing IDs |
+| [Firebase](frontend/src/lib/firebase.ts) · [Push registration](frontend/src/lib/push.ts) | Optional authentication and device registration |
+| [PWA configuration](frontend/vite.config.ts) · [Push handler](frontend/public/push-handler.js) | Offline cache, notification text and click destinations |
+
+## Optional Firebase setup
+
+<details>
+<summary><strong>Enable sign-in and web push for your own deployment</strong></summary>
+
+Register a web app in your own Firebase project. Create `frontend/.env` using the variable names below. Fill in the first four values for sign-in and the last two for web push.
+
+```dotenv
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_APP_ID=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_VAPID_KEY=
+```
+
+1. Enable Google and Email/Password in Firebase Authentication. Check that `localhost` and your deployment hostname appear under **Authorized domains**. See the [Google sign-in guide](https://firebase.google.com/docs/auth/web/google-signin).
+2. For push, create a Cloud Firestore database. Review [`firestore.rules`](frontend/firestore.rules) and publish the device rules in your project. Merge them with any existing rules you need to keep. See [Firestore security rules](https://firebase.google.com/docs/firestore/security/get-started).
+3. In **Project settings → Cloud Messaging → Web Push certificates**, generate or select a key pair. Use the **public** VAPID key and the messaging sender ID in the two push variables. See [FCM for web](https://firebase.google.com/docs/cloud-messaging/web/get-started).
+4. Restart the dev server or rebuild the preview after changing environment variables.
+
+[Vite bundles `VITE_` values into browser code](https://vite.dev/guide/env-and-mode). Keep private keys, service account credentials and real device tokens out of these variables, commits and screenshots.
+
+### Send a test notification
+
+1. Open the production preview at `http://localhost:4173`, sign in and select **Profile Settings → Enable notifications**. Allow the browser prompt.
+2. Choose **Copy test token**. This control is available on the `localhost` production preview only.
+3. In Firebase Messaging, compose a notification. Under **Custom data**, add the key `kind` with the lowercase value `campaign`. See the [sample payload](frontend/examples/fcm-campaign.json) and [Firebase message types](https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type).
+4. Put the app in the background. Select **Send test message**, enter the token and choose **Test**.
+
+Only `campaign` displays the sender’s title and body. Keep campaign text suitable for a public lock screen. The worker uses fixed messages for `budget`, `recurring` and `savings`, and a generic message for missing or unknown types. This repository includes the receiving code. Automatic scheduled reminders require a separate sender.
+
+</details>
+
+## Deployment
+
+For Vercel, set the project root to `frontend`, use the Vite preset, run `npm run build` and serve `dist`. [`vercel.json`](frontend/vercel.json) handles client-side routes and service worker cache headers. Configure any Firebase web variables in the target environment before building. Use HTTPS for the deployed app.
+
+## Contributing
+
+[Open an issue](https://github.com/VARA4u-tech/Samriddhi-Personal-Financial-Management-Platform/issues) for a bug or feature idea. Include the browser, steps to reproduce and expected behavior. Use fictional financial data in reports and screenshots.
+
+For a code change, fork the repository, create a branch and run these checks from `frontend/` before opening a pull request.
+
+```bash
+npm run lint
+npx tsc --noEmit
+npx vitest run
+npm run build
+```
+
+The [test suite](frontend/src/lib/__tests__) covers workspace isolation, guest imports, onboarding, push permissions, notification privacy and install prompts. The [Frontend CI workflow](.github/workflows/node.js.yml) runs on pushes and pull requests to `main`.
+
+## License
+
+Samriddhi is licensed under the [GNU General Public License v3.0](LICENSE).
+
+Samriddhi is a personal record-keeping tool. It does not provide financial, investment, tax, legal or accounting advice.
