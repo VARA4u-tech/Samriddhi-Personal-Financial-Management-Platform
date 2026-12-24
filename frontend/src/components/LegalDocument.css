@@ -1,0 +1,76 @@
+.legal-document {
+  --legal-accent: var(--flux-orange);
+  --glow-position: 10%;
+}
+
+.legal-document[data-policy="terms"] {
+  --legal-accent: color-mix(in oklch, var(--flux-violet), white 30%);
+  --glow-position: 90%;
+}
+
+.legal-glow {
+  background: radial-gradient(
+    ellipse 42rem 30rem at var(--glow-position) 0,
+    color-mix(in srgb, var(--legal-accent) 10%, transparent),
+    transparent
+  );
+}
+
+.legal-copy {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  line-height: 1.8;
+  color: rgb(255 255 255 / 80%);
+  overflow-wrap: anywhere;
+}
+
+.legal-copy p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.legal-copy[data-left-aligned="true"] p {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.legal-copy > p {
+  margin-bottom: 2rem;
+  color: var(--foreground);
+}
+
+.legal-copy section {
+  padding-block: clamp(1.5rem, 4vw, 2rem);
+  border-top: 1px solid var(--border);
+}
+
+.legal-copy h2 {
+  margin-bottom: 0.875rem;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+
+.legal-copy p + p {
+  margin-top: 1rem;
+}
+
+.legal-copy strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.legal-copy a {
+  color: var(--legal-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  hyphens: none;
+}
+
+.legal-copy a:hover {
+  color: white;
+}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 
 export const CONSENT_STORAGE_KEY = "samriddhi_legal_consent";
-export const LEGAL_POLICY_VERSION = "2026-12";
-export const LEGAL_LAST_UPDATED = "December 2026";
+export const LEGAL_POLICY_VERSION = "2026-12-25";
+export const LEGAL_LAST_UPDATED = "December 25, 2026";
+export const LEGAL_CONTACT_EMAIL = "support@samriddhi.dev";
 export const CONSENT_CHANGED_EVENT = "samriddhi:consent-changed";
 
 const BYPASSED_CONSENT_ROUTES = new Set([

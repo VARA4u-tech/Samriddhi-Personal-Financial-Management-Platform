@@ -1,193 +1,146 @@
-import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, Shield } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
-import { LEGAL_LAST_UPDATED, LEGAL_POLICY_VERSION, useLegalConsent } from "@/lib/consent";
+import LegalDocument from "@/components/LegalDocument";
+import { LEGAL_CONTACT_EMAIL } from "@/lib/consent";
 
 export default function PrivacyPolicy() {
-  const prefersReducedMotion = useReducedMotion();
-  const location = useLocation();
-  const { hasConsented } = useLegalConsent();
-  const fromState = (location.state as { from?: string } | null)?.from;
-  const returnTo = typeof fromState === "string" ? fromState : "/";
-
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col items-center selection:bg-flux-orange/30">
-      {/* Background glow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.015]"
-          style={{
-            backgroundImage:
-              "linear-gradient(var(--color-foreground) 1px,transparent 1px),linear-gradient(90deg,var(--color-foreground) 1px,transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-flux-orange/10 blur-[150px] pointer-events-none mix-blend-screen" />
-      </div>
+    <LegalDocument policy="privacy">
+      <p>
+        Samriddhi keeps your financial records in the browser where you enter them. You can use the
+        app as a guest. Signing in gives you a separate workspace on this device. It does not upload
+        your financial records or make them available on another device.
+      </p>
 
-      <div className="w-full max-w-4xl px-6 py-12 lg:py-20 relative z-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <Link
-            to={returnTo}
-            className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors"
-          >
-            <ArrowLeft size={16} />
-            <span>{hasConsented ? "Back to Home" : "Back to Consent Prompt"}</span>
-          </Link>
+      <section>
+        <h2>What stays in your browser</h2>
+        <p>
+          Samriddhi uses your browser’s local storage to save income, expenses, merchant names,
+          notes, categories, budgets, recurring bills and savings goals. It uses these entries to
+          calculate balances, show reports and track your progress. Samriddhi does not connect to
+          your bank.
+        </p>
+        <p>
+          Your profile, currency, monthly income setting and in-app alerts also stay here. The
+          browser remembers choices such as tour progress, notification preferences and the date and
+          version of the agreement you accepted.
+        </p>
+        <p>
+          These records have no scheduled expiry. Anyone with access to your browser profile may be
+          able to read them. Signing out leaves them on the device. Use a separate browser profile
+          on a shared computer.
+        </p>
+      </section>
 
-          <Link
-            to="/terms-and-conditions"
-            state={{ from: returnTo }}
-            className="text-xs sm:text-sm font-medium text-flux-orange hover:underline underline-offset-4"
-          >
-            Read Terms &amp; Conditions →
-          </Link>
-        </div>
+      <section>
+        <h2>Guest records and sign-in</h2>
+        <p>
+          If you choose <strong>Import My Data</strong>, Samriddhi copies missing guest records into
+          your signed-in workspace in this browser. The originals stay in the guest workspace. You
+          can skip the import and return to it in Profile Settings. Deleting a record in one
+          workspace leaves the other copy intact.
+        </p>
+        <p>
+          For email and password sign-in, Google’s Firebase Authentication processes your
+          credentials. With Google sign-in it receives your Google account identity, which can
+          include your email, name and profile picture. Firebase also processes IP addresses and
+          browser information to help prevent abuse. Your browser saves a session so you can stay
+          signed in between visits.
+        </p>
+        <p>
+          Firebase keeps account information until the account is deleted. Its{" "}
+          <a href="https://firebase.google.com/support/privacy">privacy and retention guide</a>{" "}
+          explains how long it keeps authentication logs, installation identifiers and backup
+          copies. Deleting an account and removing a push registration are separate actions.
+        </p>
+      </section>
 
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-8"
-        >
-          <div className="flex items-center gap-4 border-b border-white/10 pb-8">
-            <div className="size-16 rounded-2xl bg-gradient-to-tr from-flux-orange/20 to-flux-pink/20 flex items-center justify-center border border-white/10 shrink-0">
-              <Shield className="text-flux-orange" size={32} />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60">
-                Privacy Policy
-              </h1>
-              <p className="text-white/50 mt-2 text-sm md:text-base">
-                Last updated: {LEGAL_LAST_UPDATED} · Version {LEGAL_POLICY_VERSION}
-              </p>
-            </div>
-          </div>
+      <section>
+        <h2>Optional push notifications</h2>
+        <p>
+          Push notifications require a signed-in account, a supported browser and your permission.
+          Firebase Cloud Messaging and the browser’s push service use an installation identifier and
+          a registration token to deliver messages. Samriddhi saves the token and its last update
+          time in Cloud Firestore under your account and a random device ID. The browser remembers
+          the account and device IDs to manage that registration.
+        </p>
+        <p>
+          The app does not send your financial entries to Firebase for notifications. Budget,
+          recurring bill and savings alerts use general wording that omits amounts and names. Public
+          announcements can show their full title and message on your lock screen.
+        </p>
+        <p>
+          To stop push on this browser, choose <strong>Turn off notifications</strong> in Profile
+          Settings while online. The app also tries to remove the registration when you sign out. A
+          connection failure can leave a device record in Firestore. Blocking notifications in
+          browser settings stops display but may leave that record in place.
+        </p>
+      </section>
 
-          <div className="prose prose-invert prose-orange max-w-none text-white/75 space-y-6">
-            <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                1. Local-First Privacy Architecture
-              </h2>
-              <p className="leading-relaxed">
-                Samriddhi is a <strong>privacy-first, browser-local personal finance tool</strong>.
-                Your income records, expenses, budgets, categories, recurring bills, and savings
-                goals stay in this browser. Samriddhi does not connect to banks or upload financial
-                records.
-              </p>
-              <p className="mt-3 leading-relaxed">
-                Optional sign-in uses Google Firebase Authentication to process your email and
-                password or Google identity and persist your session in this browser. Guests can
-                continue without a Firebase account. Each account has a separate local workspace.
-                Signing out leaves records on this device. Anyone with access to browser storage may
-                be able to read them. Resetting a local profile does not delete a Firebase account.
-              </p>
-              <p className="mt-3 leading-relaxed">
-                If you enable push notifications, Firebase Cloud Messaging and your browser’s push
-                service deliver alerts. Firestore stores a device token and update time under your
-                account. This browser stores the registration preference. No financial entries are
-                uploaded for push. Turn notifications off in Profile Settings. Signing out also
-                attempts to unregister this browser.
-              </p>
-            </section>
+      <section>
+        <h2>Hosting and offline access</h2>
+        <p>
+          <a href="https://vercel.com/legal/privacy-notice">Vercel</a> serves the hosted app. Your
+          browser may also request fonts from Google Fonts and preset avatar images from DiceBear.
+          These requests can share your IP address, browser details and the requested resource with
+          the provider. The app does not include advertising pixels or enable Firebase Analytics.
+          Depending on your location, service providers may process request data in another country.
+        </p>
+        <p>
+          A service worker saves app files, fonts and images in your browser’s cache so you can
+          reopen the app offline. The cache is separate from your records. Clearing site data can
+          remove both, including records for other accounts in this browser.
+        </p>
+      </section>
 
-            <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                2. Data Stored Locally on Your Device (localStorage)
-              </h2>
-              <p className="leading-relaxed mb-2">
-                To keep your workspace persistent across refreshes and offline sessions, Samriddhi
-                stores the following strictly inside your browser&apos;s <code>localStorage</code>:
-              </p>
-              <ul className="list-disc pl-5 space-y-2 text-white/65">
-                <li>
-                  Your profile display preferences (name, currency preference, monthly income goal,
-                  and avatar selection).
-                </li>
-                <li>
-                  Your financial notes: transactions, budgets, custom categories, recurring bills,
-                  savings goals, and local in-app notifications.
-                </li>
-                <li>
-                  Lightweight UI preference flags such as your Terms/Privacy consent timestamp (
-                  <code>samriddhi_legal_consent</code>), guided tour completion state, and PWA
-                  install-banner snooze state.
-                </li>
-              </ul>
-              <p className="leading-relaxed mt-3 text-white/65">
-                You remain the sole controller of this data. Clearing browser site data, using
-                Incognito/Private mode, or uninstalling the browser permanently erases local records
-                unless you download a backup first.
-              </p>
-            </section>
+      <section>
+        <h2>Feedback and messages</h2>
+        <p>
+          You can copy feedback, open an email draft or prepare a GitHub issue. If you include
+          technical context, the app adds the page path and window size. Opening a GitHub draft
+          sends its contents to GitHub in the link, even before you publish it. Published issues are
+          public. Leave out financial details, passwords and device tokens.
+        </p>
+        <p>
+          If you send an email, the maintainers receive your address and message to respond to your
+          request. The contact and newsletter forms currently display a confirmation without sending
+          their contents. For privacy requests, use the email below.
+        </p>
+      </section>
 
-            <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                3. Progressive Web App (PWA) Caching &amp; Offline Storage
-              </h2>
-              <p className="leading-relaxed">
-                When installed or accessed as a Progressive Web App (PWA), Samriddhi registers a
-                Workbox Service Worker that stores static application assets (HTML, JavaScript, CSS,
-                manifest, icons, and fonts) inside Browser Cache Storage so the workspace loads
-                reliably offline. Cached app files never transmit, index, or synchronize your
-                financial records to any external server.
-              </p>
-            </section>
+      <section>
+        <h2>Exporting and deleting your data</h2>
+        <p>
+          In Profile Settings, <strong>Download My Data</strong> creates an Excel file with
+          transactions, budgets, categories, savings goals and recurring expenses for the current
+          workspace. Keep it private. The app cannot restore a workspace from this file.
+        </p>
+        <p>
+          <strong>Reset Financial Data</strong> clears those records and in-app alerts in the
+          current workspace and restores default categories. <strong>Reset Profile</strong> resets
+          local profile settings and keeps financial records. Neither action deletes your Firebase
+          account or any files you downloaded.
+        </p>
+        <p>
+          To remove all local workspaces, turn off push, sign out and clear this site’s data in your
+          browser. Repeat on each device you used. The maintainers cannot recover lost local
+          records.
+        </p>
+      </section>
 
-            <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                4. Optional Analytics, Diagnostics &amp; Hosting Logs
-              </h2>
-              <p className="leading-relaxed mb-2">
-                Samriddhi includes{" "}
-                <strong>zero behavioral analytics, ad pixels, or tracking cookies</strong> by
-                default. Optional diagnostics occur strictly on your explicit action:
-              </p>
-              <ul className="list-disc pl-5 space-y-2 text-white/65">
-                <li>
-                  <strong>Opt-In Feedback Diagnostics:</strong> When using the Feedback form,
-                  attaching technical context (current route and viewport size) is optional via an
-                  explicit toggle and never includes your financial entries. Submitting feedback
-                  opens a pre-filled GitHub Issue, email draft, or clipboard copy that only sends if
-                  you confirm submission.
-                </li>
-                <li>
-                  <strong>Static Web Hosting:</strong> Static asset delivery (such as Vercel Edge
-                  Network) may temporarily process standard HTTP request metadata (IP address and
-                  User-Agent) strictly for security, routing, and DDoS mitigation.
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                5. Data Portability, Control &amp; Erasure
-              </h2>
-              <p className="leading-relaxed">
-                Because Samriddhi does not store your records on remote servers, you have immediate
-                portability and deletion control at any time: export all records to a multi-sheet
-                Excel (<code>.xlsx</code>) workbook or wipe your workspace under{" "}
-                <strong>Profile Settings</strong>.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl md:text-2xl font-semibold text-white mb-3">
-                6. Open-Source Transparency &amp; Policy Updates
-              </h2>
-              <p className="leading-relaxed">
-                Samriddhi&apos;s source code is publicly auditable under the GNU GPL-3.0 license on
-                GitHub. Material updates to this Privacy Policy will increment the version number (
-                <code>{LEGAL_POLICY_VERSION}</code>) and may require re-confirmation before
-                dashboard access. Questions can be submitted through{" "}
-                <Link to="/contact-us" className="text-flux-orange hover:underline">
-                  Contact Us
-                </Link>
-                .
-              </p>
-            </section>
-          </div>
-        </motion.div>
-      </div>
-    </div>
+      <section>
+        <h2>Privacy requests and policy updates</h2>
+        <p>
+          Email the Samriddhi maintainers at{" "}
+          <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a> to ask about your
+          data, request access, correction or deletion of account or device information, or raise a
+          concern. We may need to verify your account. Please describe your request without
+          attaching financial records.
+        </p>
+        <p>
+          Your rights depend on where you live and may include contacting your local data protection
+          authority. When the policy version changes, the app asks you to review and accept the
+          updated documents before you return to your workspace.
+        </p>
+      </section>
+    </LegalDocument>
   );
 }
