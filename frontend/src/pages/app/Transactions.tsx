@@ -78,7 +78,7 @@ export default function TransactionsPage() {
     setValue,
     watch,
     formState: { errors },
-  } = useForm<TxForm>({
+  } = useForm({
     resolver: zodResolver(txSchema),
     defaultValues: {
       transaction_type: "expense",

@@ -55,7 +55,7 @@ export default function RecurringPage() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<REForm>({
+  } = useForm({
     resolver: zodResolver(reSchema),
     defaultValues: {
       frequency: "monthly",

@@ -36,7 +36,7 @@ export default function BudgetsPage() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<BudgetForm>({
+  } = useForm({
     resolver: zodResolver(budgetSchema),
     defaultValues: { period: "monthly" },
   });

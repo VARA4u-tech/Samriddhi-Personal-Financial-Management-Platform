@@ -22,10 +22,7 @@ const week = 7 * 24 * 60 * 60 * 1000;
 
 function openDashboard(uid: string | null = "alice") {
   return render(
-    <MemoryRouter
-      initialEntries={["/dashboard"]}
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-    >
+    <MemoryRouter initialEntries={["/dashboard"]}>
       <AuthContext.Provider value={uid ? ({ uid } as User) : null}>
         <Routes>
           <Route path="/dashboard" element={<PushAnnouncement />} />

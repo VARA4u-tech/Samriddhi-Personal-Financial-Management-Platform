@@ -47,7 +47,7 @@ export default function SavingsGoalsPage() {
     setValue,
     watch,
     formState: { errors },
-  } = useForm<GoalForm>({
+  } = useForm({
     resolver: zodResolver(goalSchema),
     defaultValues: { current_amount: 0, color: "#ff7b00" },
   });
@@ -58,7 +58,7 @@ export default function SavingsGoalsPage() {
     handleSubmit: hC,
     reset: rsC,
     formState: { errors: eC },
-  } = useForm<{ amount: number }>({
+  } = useForm({
     resolver: zodResolver(contributeSchema),
   });
 

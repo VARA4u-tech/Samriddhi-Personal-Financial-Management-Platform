@@ -15,10 +15,7 @@ import {
 
 function renderPolicies(path = "/privacy-policy") {
   render(
-    <MemoryRouter
-      initialEntries={[{ pathname: path, state: { from: "/dashboard/budgets" } }]}
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-    >
+    <MemoryRouter initialEntries={[{ pathname: path, state: { from: "/dashboard/budgets" } }]}>
       <Routes>
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />

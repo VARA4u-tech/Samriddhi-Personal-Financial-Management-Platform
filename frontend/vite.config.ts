@@ -1,11 +1,10 @@
-import { defineConfig, type UserConfig } from "vite";
-import type { InlineConfig } from "vitest";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-const config = {
+export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
@@ -154,6 +153,4 @@ const config = {
   test: {
     environment: "jsdom",
   },
-} satisfies UserConfig & { test: InlineConfig };
-
-export default defineConfig(config);
+});
