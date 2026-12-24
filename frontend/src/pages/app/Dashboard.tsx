@@ -21,6 +21,7 @@ import {
 } from "recharts";
 import { parseISO, format, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { AppLayout } from "@/components/AppLayout";
+import { PushAnnouncement } from "@/components/PushSettings";
 import { useTransactions, useBudgets, useSavingsGoals, useProfile } from "@/hooks/useFinanceData";
 
 const COLORS = ["#ff7b00", "#9b5de5", "#ff33a1", "#d1ff26", "#00c878"];
@@ -88,6 +89,7 @@ export default function DashboardPage() {
 
   return (
     <AppLayout title="Overview">
+      {profile.is_onboarded && profile.tour_completed && <PushAnnouncement />}
       <div className="p-5 lg:p-8 max-w-7xl mx-auto space-y-6 pb-16">
         {/* Welcome Greeting */}
         <div className="mb-2">
