@@ -77,6 +77,14 @@ describe("Dashboard notification announcement", () => {
     assert.equal(vi.mocked(registerPush).mock.calls.length, 0);
   });
 
+  it("lets guests continue without signing in or requesting permission", () => {
+    openDashboard(null);
+    fireEvent.click(screen.getByRole("button", { name: "Continue as guest" }));
+    assert.ok(!screen.queryByRole("dialog"));
+    assert.ok(!screen.queryByText("Sign in page"));
+    assert.equal(requestPermission.mock.calls.length, 0);
+  });
+
   it.each(["Maybe later", "Close", "Escape"])(
     "remembers %s for seven days per account",
     (action) => {

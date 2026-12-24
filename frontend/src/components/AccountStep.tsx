@@ -205,7 +205,7 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
         Continue as guest
       </button>
       <p className="mt-3 text-center text-xs leading-relaxed text-white/60">
-        Financial records stay in this browser. Guest and signed-in workspaces are separate.
+        Records stay in this browser. After signing in, you can choose to copy your guest records.
       </p>
     </div>
   );

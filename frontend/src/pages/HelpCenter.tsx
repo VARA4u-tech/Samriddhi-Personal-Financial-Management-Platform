@@ -102,6 +102,12 @@ const faqs: { topic: Topic["id"]; question: string; answer: string; install?: bo
   },
   {
     topic: "account",
+    question: "Can I bring my guest records into my account?",
+    answer:
+      "Sign in using the same browser and select Import My Data. You can also open Profile Settings and select Import guest data later. This copies new transactions, budgets, savings goals, recurring expenses and categories. Your guest originals stay in this browser. Later edits in one workspace don’t change the other.",
+  },
+  {
+    topic: "account",
     question: "What happens if I clear the browser cache?",
     answer:
       "Cached app files and saved records are separate. Clearing site data or local storage deletes financial records in this browser. Download a backup from each workspace before removing site data.",

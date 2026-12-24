@@ -4,9 +4,11 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { AccountStep } from "@/components/AccountStep";
+import { GuestImportChoice } from "@/components/GuestImport";
 import { useAuth } from "@/hooks/useAuth";
 import { logOut } from "@/lib/firebase";
 import { AVATAR_OPTIONS } from "@/lib/avatars";
+import { reviewGuestImport } from "@/lib/guestImport";
 import { store } from "@/lib/store";
 import "./onboarding.css";
 
@@ -110,12 +112,21 @@ export default function Onboarding() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const profile = store.getProfile();
+  const [guestReview, setGuestReview] = useState(() => {
+    if (!user) return null;
+    try {
+      return reviewGuestImport(user.uid);
+    } catch {
+      // Unreadable guest data must not block sign-in. Profile Settings offers a retry.
+      return null;
+    }
+  });
   const [step, setStep] = useState<"account" | "name" | "avatar">(user ? "name" : "account");
   const [name, setName] = useState(user?.displayName ?? "");
   const [avatar, setAvatar] = useState("");
   const [leaving, setLeaving] = useState(false);
 
-  if (user && profile.is_onboarded) return <Navigate to="/dashboard" replace />;
+  if (user && profile.is_onboarded && !guestReview) return <Navigate to="/dashboard" replace />;
 
   async function back() {
     if (step === "avatar") return setStep("name");
@@ -161,13 +172,19 @@ export default function Onboarding() {
         </div>
         <WelcomeArt />
         <motion.section
-          key={step}
+          key={guestReview ? "guest-import" : step}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
           className="mx-auto flex w-full min-w-0 max-w-md flex-col justify-center px-3 py-6 sm:p-8"
         >
-          {step === "account" ? (
+          {user && guestReview ? (
+            <GuestImportChoice
+              review={guestReview}
+              email={user.email}
+              onFinish={() => setGuestReview(null)}
+            />
+          ) : step === "account" ? (
             <AccountStep
               onGuest={() =>
                 profile.is_onboarded ? navigate("/dashboard", { replace: true }) : setStep("name")

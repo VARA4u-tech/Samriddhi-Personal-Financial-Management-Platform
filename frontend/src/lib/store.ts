@@ -141,7 +141,8 @@ function load<T>(key: string, seed: T): T {
     const raw = localStorage.getItem(key);
     if (raw) return JSON.parse(raw) as T;
   } catch {
-    /* ignore */
+    // Keep the original value intact if this workspace could not be read.
+    return seed;
   }
   localStorage.setItem(key, JSON.stringify(seed));
   return seed;
@@ -149,6 +150,24 @@ function load<T>(key: string, seed: T): T {
 
 function save<T>(key: string, data: T): void {
   localStorage.setItem(key, JSON.stringify(data));
+}
+
+// Publish the new workspace to React only after all the local writes succeed.
+function saveImport(changes: Map<string, string>) {
+  const previous = new Map<string, string | null>();
+  try {
+    for (const [key, value] of changes) {
+      const original = localStorage.getItem(key);
+      localStorage.setItem(key, value);
+      previous.set(key, original);
+    }
+  } catch (error) {
+    for (const [key, value] of previous) {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    }
+    throw error;
+  }
 }
 
 // ─── Store class ─────────────────────────────────────────────────────────────
@@ -181,6 +200,51 @@ class LocalStore {
 
   notify() {
     this.listeners.forEach((cb) => cb());
+  }
+
+  guestImportTarget(uid: string, manual: boolean) {
+    const active = () => this === store && !!uid && this.prefix === "samriddhi:user:" + uid + ":";
+    if (!active()) return null;
+    const decisionKey = this.key("samriddhi_guest_import");
+    if (!manual && localStorage.getItem(decisionKey)) return null;
+
+    const { transactions, budgets, goals, recurring, categories } = this;
+    const current = { transactions, budgets, goals, recurring, categories };
+    return {
+      current,
+      defaults: SEED_CATEGORIES,
+      skip: () => {
+        if (active()) localStorage.setItem(decisionKey, "skipped");
+      },
+      append: (additions: typeof current) => {
+        // An auth change or edits in another tab invalidate the reviewed snapshot.
+        const names = Object.keys(current) as (keyof typeof current)[];
+        if (!active() || names.some((key) => this[key] !== current[key])) {
+          throw new Error("Workspace changed");
+        }
+        const changes = new Map<string, string>();
+        const merged = {
+          transactions: [...transactions, ...additions.transactions].sort((a, b) =>
+            b.transaction_date.localeCompare(a.transaction_date),
+          ),
+          budgets: [...budgets, ...additions.budgets],
+          goals: [...goals, ...additions.goals],
+          recurring: [...recurring, ...additions.recurring],
+          categories: [...categories, ...additions.categories],
+        };
+        for (const name of names) {
+          const key = this.key("samriddhi_" + name);
+          if (localStorage.getItem(key) !== JSON.stringify(current[name])) {
+            throw new Error("Stored workspace changed");
+          }
+          if (additions[name].length) changes.set(key, JSON.stringify(merged[name]));
+        }
+        changes.set(decisionKey, "imported");
+        saveImport(changes);
+        Object.assign(this, merged);
+        this.notify();
+      },
+    };
   }
 
   // Profile

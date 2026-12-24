@@ -255,7 +255,7 @@ export function PushAnnouncement() {
           <DialogDescription className="text-sm leading-relaxed text-white/75">
             {user
               ? "Get reminders and news about new features on this device, even when Samriddhi is closed."
-              : "Sign in to get reminders and news about new features. Your guest records stay in this browser’s guest workspace."}
+              : "Sign in for reminders and feature news. You can choose whether to copy your guest records after signing in."}
           </DialogDescription>
         </div>
         <p className="flex items-start gap-3 rounded-2xl bg-white/5 p-4 text-left text-sm leading-relaxed text-white/80">
@@ -286,7 +286,7 @@ export function PushAnnouncement() {
             onClick={remindLater}
             className="min-h-11 rounded-xl text-sm font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white"
           >
-            Maybe later
+            {user ? "Maybe later" : "Continue as guest"}
           </button>
         </div>
       </DialogContent>

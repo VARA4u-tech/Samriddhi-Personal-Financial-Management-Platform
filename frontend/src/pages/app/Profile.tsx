@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { PushSettings } from "@/components/PushSettings";
+import { GuestImportSettings } from "@/components/GuestImport";
 import { store } from "@/lib/store";
 import { useProfile } from "@/hooks/useFinanceData";
 import { useAuth } from "@/hooks/useAuth";
@@ -155,8 +156,9 @@ export default function Profile() {
             <p className="mt-2 text-sm text-muted-foreground">
               {user
                 ? "Your records stay in this browser. Sign back in here to reopen them."
-                : "Signing in opens a separate workspace. Your guest records stay here."}
+                : "Sign in to open a separate workspace. You can choose to copy your guest records."}
             </p>
+            {user && <GuestImportSettings uid={user.uid} email={user.email} />}
           </div>
           <button
             onClick={() => (user ? void leaveAccount() : navigate("/onboarding"))}
