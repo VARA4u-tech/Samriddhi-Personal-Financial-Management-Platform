@@ -283,14 +283,18 @@ export default function Index() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="flux-tilt absolute top-[40%] left-[30%] w-[50%] bg-background/80 backdrop-blur-md rounded-2xl border border-foreground/10 p-5 shadow-2xl"
+                  className="flux-tilt absolute top-[40%] left-1/2 sm:left-[55%] -translate-x-1/2 w-[max(50%,15rem)] max-w-[90%] bg-background/80 backdrop-blur-md rounded-2xl border border-foreground/10 p-4 sm:p-5 shadow-2xl"
                 >
-                  <div className="flex justify-between items-start mb-4">
-                    <div className="space-y-1">
-                      <div className="h-2 w-12 rounded bg-foreground/20" />
-                      <div className="h-3 w-20 rounded bg-foreground/80" />
+                  <div className="flex justify-between items-start gap-2 mb-4">
+                    <div className="space-y-0.5">
+                      <p className="font-display text-lg sm:text-xl font-semibold leading-tight tracking-tight">
+                        Samriddhi
+                      </p>
+                      <p className="text-xs font-normal italic text-foreground/75">
+                        Prosperity &amp; Abundance
+                      </p>
                     </div>
-                    <div className="size-8 rounded-full border border-foreground/10 bg-card grid place-items-center">
+                    <div className="size-8 shrink-0 rounded-full border border-foreground/10 bg-card grid place-items-center">
                       <ArrowUpRight className="size-3 text-muted-foreground" />
                     </div>
                   </div>

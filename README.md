@@ -4,6 +4,8 @@
 
 <h1 align="center">Samriddhi</h1>
 
+<p align="center"><em>Prosperity &amp; Abundance</em></p>
+
 <p align="center">
   A personal finance app for recording expenses, planning budgets and tracking savings offline.
 </p>
