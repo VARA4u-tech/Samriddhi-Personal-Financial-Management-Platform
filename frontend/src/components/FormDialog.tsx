@@ -14,9 +14,9 @@ export function FormDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         aria-describedby={undefined}
-        className="w-[calc(100%-2rem)] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-[#111] border-white/10 p-6"
+        className="max-w-md rounded-2xl bg-[#111] border-white/10 p-6"
       >
-        <DialogTitle className="font-display text-lg">{title}</DialogTitle>
+        <DialogTitle className="pr-9 font-display text-lg">{title}</DialogTitle>
         {children}
       </DialogContent>
     </Dialog>
