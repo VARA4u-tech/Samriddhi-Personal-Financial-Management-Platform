@@ -14,7 +14,7 @@ import { GitHubMark, SAMRIDDHI_GITHUB_URL } from "@/components/OpenSourceBadge";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 export function BrandMark({
-  src = "/logo.png",
+  src = "/pwa-192x192.png",
   className = "",
 }: {
   src?: string;
@@ -23,6 +23,10 @@ export function BrandMark({
   return (
     <img
       src={src}
+      width={40}
+      height={40}
+      decoding="async"
+      loading={src === "/logo-footer.png" ? "lazy" : "eager"}
       alt="Samriddhi Logo"
       className={`w-10 h-10 object-contain drop-shadow-lg ${className}`}
     />
@@ -76,7 +80,7 @@ export function Navigation() {
   const getStartedLink = profile.is_onboarded ? "/dashboard" : "/onboarding";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 100);
+    if (latest > 100 !== isScrolled) setIsScrolled(latest > 100);
   });
 
   useEffect(() => {
@@ -236,7 +240,7 @@ export function Navigation() {
 
             <div className="flex w-full shrink-0 justify-between items-center relative z-10">
               <div className="flex items-center gap-2">
-                <BrandMark src="/menu-logo.png" />
+                <BrandMark src="/logo-footer.png" />
                 <span className="font-display text-lg font-bold tracking-tight">Samriddhi</span>
               </div>
               <button

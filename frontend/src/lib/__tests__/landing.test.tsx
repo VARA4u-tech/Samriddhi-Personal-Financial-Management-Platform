@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterAll, afterEach, describe, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Index from "@/pages/Index";
 import { OPEN_INSTALL_GUIDE_EVENT } from "@/hooks/usePwa";
@@ -8,16 +8,20 @@ import { OPEN_INSTALL_GUIDE_EVENT } from "@/hooks/usePwa";
 const profile = vi.hoisted(() => ({ is_onboarded: false }));
 vi.mock("@/hooks/useFinanceData", () => ({ useProfile: () => profile }));
 
-vi.hoisted(() => {
-  // ScrollTrigger reads matchMedia on import. Use reduced motion for interaction tests.
-  vi.stubGlobal("matchMedia", (media: string) => ({
-    media,
-    matches: media.includes("prefers-reduced-motion"),
-    addListener() {},
-    removeListener() {},
-    addEventListener() {},
-    removeEventListener() {},
-  }));
+const layout = vi.hoisted(() => {
+  const viewport = Object.assign(new EventTarget(), { matches: false });
+  vi.stubGlobal("matchMedia", (media: string) =>
+    media.includes("pointer: coarse")
+      ? viewport
+      : {
+          media,
+          matches: media.includes("prefers-reduced-motion"),
+          addListener() {},
+          removeListener() {},
+          addEventListener() {},
+          removeEventListener() {},
+        },
+  );
   vi.stubGlobal(
     "IntersectionObserver",
     class {
@@ -26,6 +30,7 @@ vi.hoisted(() => {
       disconnect() {}
     },
   );
+  return viewport;
 });
 
 afterAll(() => {
@@ -43,9 +48,71 @@ function renderLanding() {
 afterEach(() => {
   cleanup();
   profile.is_onboarded = false;
+  layout.matches = false;
 });
 
 describe("Landing page", () => {
+  it("puts the interactive sample first on phones and keeps every section link reachable", () => {
+    layout.matches = true;
+    renderLanding();
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    assert.equal(hero.nextElementSibling?.id, "preview");
+    assert.equal(
+      within(hero).getByRole("link", { name: "Preview" }).getAttribute("href"),
+      "#preview",
+    );
+    assert.equal(
+      screen.getByRole("main").closest(".landing-page")?.getAttribute("data-motion"),
+      "light",
+    );
+    assert.equal(document.querySelector(".flux-marquee"), null);
+    assert.equal(screen.queryByText("Search transactions..."), null);
+    const features = within(document.getElementById("features")!);
+    assert.equal(features.getAllByRole("link").length, 7);
+    assert.equal(
+      features.getByRole("link", { name: /Transactions/ }).getAttribute("href"),
+      "/dashboard/transactions",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
+    for (const anchor of document.querySelectorAll('a[href^="#"]')) {
+      assert.ok(document.getElementById(anchor.getAttribute("href")!.slice(1)));
+    }
+  });
+
+  it("keeps the preview tab selected across layout changes", async () => {
+    layout.matches = true;
+    renderLanding();
+    const activity = screen.getByText("Recent Activity");
+    const details = activity.closest("details")!;
+    assert.equal(details.open, false);
+    fireEvent.click(activity);
+    assert.equal(details.open, true);
+    fireEvent.click(screen.getByRole("tab", { name: "Budgets" }));
+    await screen.findByText("Monthly Budgets");
+    act(() => {
+      layout.matches = false;
+      layout.dispatchEvent(new Event("change"));
+    });
+    assert.ok(screen.getByText("Platform Modules"));
+    assert.equal(
+      screen.getByRole("tab", { name: /Budgets/ }).getAttribute("aria-selected"),
+      "true",
+    );
+    assert.ok(screen.getByRole("tabpanel", { name: /Budgets/ }));
+  });
+
+  it("shows a single mobile install action and opens the manual guide when needed", () => {
+    layout.matches = true;
+    renderLanding();
+    const install = within(document.getElementById("install-app")!);
+    assert.equal(install.getAllByRole("button").length, 1);
+    const onInstall = vi.fn();
+    window.addEventListener(OPEN_INSTALL_GUIDE_EVENT, onInstall, { once: true });
+    fireEvent.click(install.getByRole("button", { name: "How to Install" }));
+    assert.equal(onInstall.mock.calls.length, 1);
+    assert.ok(!document.querySelector('img[src="/logo.png"], img[src="/menu-logo.png"]'));
+  });
+
   it("provides section destinations and sends new visitors to onboarding", () => {
     renderLanding();
     const nav = within(screen.getByRole("navigation"));
