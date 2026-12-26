@@ -37,7 +37,7 @@ export function ConsentGate() {
           onPointerDownOutside={(event) => event.preventDefault()}
           onInteractOutside={(event) => event.preventDefault()}
           aria-describedby="consent-gate-description"
-          className="fixed left-1/2 top-1/2 z-[150] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-white/15 bg-[#12100e]/95 p-6 sm:p-7 text-white shadow-[0_28px_90px_rgba(0,0,0,0.75)] outline-none max-h-[90dvh] overflow-y-auto scrollbar-hide"
+          className="viewport-dialog fixed z-[150] max-w-lg rounded-3xl border border-white/15 bg-[#12100e]/95 p-4 sm:p-7 text-white shadow-[0_28px_90px_rgba(0,0,0,0.75)] outline-none"
         >
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
@@ -46,7 +46,7 @@ export function ConsentGate() {
             className="space-y-5"
           >
             <div className="flex items-start gap-3.5">
-              <div className="size-12 shrink-0 rounded-2xl border border-flux-orange/30 bg-flux-orange/15 flex items-center justify-center text-flux-orange">
+              <div className="size-10 sm:size-12 shrink-0 rounded-2xl border border-flux-orange/30 bg-flux-orange/15 flex items-center justify-center text-flux-orange">
                 <ShieldCheck className="size-6" />
               </div>
               <div>
@@ -162,7 +162,7 @@ export function RequireConsent({ children }: { children: ReactNode }) {
     return (
       <div
         aria-busy="true"
-        className="min-h-screen bg-background text-foreground flex items-center justify-center p-6"
+        className="page-height bg-background text-foreground flex items-center justify-center p-6"
       >
         <div className="flex items-center gap-3 rounded-2xl border border-foreground/10 bg-card px-5 py-3.5 text-sm text-muted-foreground">
           <Lock className="size-4 text-flux-orange shrink-0" />
