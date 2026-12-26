@@ -115,12 +115,12 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
             </label>
             {mode !== "reset" && (
               <div>
-                <div className="flex items-center justify-between text-sm font-medium">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 text-sm font-medium">
                   <label htmlFor="password">Password</label>
                   {mode === "login" && (
                     <button
                       type="button"
-                      className="text-flux-orange hover:underline"
+                      className="min-h-11 text-flux-orange hover:underline"
                       onClick={() => change("reset")}
                     >
                       Forgot password?
@@ -179,7 +179,7 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
                   : ""}
               <button
                 type="button"
-                className="font-semibold text-white hover:underline"
+                className="min-h-11 font-semibold text-white hover:underline"
                 onClick={() => change(mode === "login" ? "register" : "login")}
               >
                 {mode === "login"
