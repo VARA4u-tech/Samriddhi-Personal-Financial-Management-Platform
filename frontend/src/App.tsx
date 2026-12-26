@@ -8,6 +8,7 @@ import { auth } from "@/lib/firebase";
 import { AuthContext } from "@/hooks/useAuth";
 import { switchWorkspace } from "@/lib/store";
 import PageTransition from "./components/PageTransition";
+import { useVisualViewport } from "./hooks/useVisualViewport";
 import { PwaManager } from "./components/PwaManager";
 import { ConsentGate, RequireConsent } from "./components/ConsentGate";
 const Index = lazy(() => import("./pages/Index"));
@@ -38,6 +39,7 @@ const DASHBOARD_ROUTES = [
 ] as const;
 
 export default function App() {
+  useVisualViewport();
   const [user, setUser] = useState<User | null | undefined>(auth ? undefined : null);
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export default function App() {
 
   if (user === undefined) {
     return (
-      <div role="status" className="grid min-h-screen place-items-center">
+      <div role="status" className="grid page-height place-items-center">
         Opening Samriddhi…
       </div>
     );
@@ -76,6 +78,12 @@ function Workspace() {
       <ConsentGate />
       <Toaster
         position="top-right"
+        offset={{ top: "calc(var(--safe-top) + 24px)", right: "calc(var(--safe-right) + 24px)" }}
+        mobileOffset={{
+          top: "calc(var(--safe-top) + 16px)",
+          left: "calc(var(--safe-left) + 16px)",
+          right: "calc(var(--safe-right) + 16px)",
+        }}
         toastOptions={{
           style: {
             background: "#111",
@@ -91,7 +99,7 @@ function Workspace() {
           fallback={
             <div
               role="status"
-              className="flex min-h-screen items-center justify-center bg-background text-sm text-foreground/70"
+              className="flex page-height items-center justify-center bg-background text-sm text-foreground/70"
             >
               Loading page…
             </div>
