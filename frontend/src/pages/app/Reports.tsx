@@ -98,9 +98,9 @@ export default function ReportsPage() {
 
   return (
     <AppLayout title="Reports">
-      <div className="p-5 lg:p-8 max-w-6xl mx-auto pb-16 space-y-6">
+      <div className="p-3 sm:p-5 lg:p-8 max-w-6xl mx-auto pb-16 space-y-6">
         {/* KPIs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3">
           {[
             {
               label: "This Month Income",
@@ -131,14 +131,16 @@ export default function ReportsPage() {
               className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4"
             >
               <p className="text-xs text-white/40 mb-2">{kpi.label}</p>
-              <p className={`font-display text-xl font-bold ${kpi.color}`}>{kpi.value}</p>
+              <p className={`font-display text-lg sm:text-xl font-bold ${kpi.color}`}>
+                {kpi.value}
+              </p>
             </motion.div>
           ))}
         </div>
 
         {/* Income vs Expenses */}
         <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
-          <div className="flex items-center justify-between mb-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <h2 className="font-display font-semibold">Income vs Expenses · Last 12 Months</h2>
             <div className="flex items-center gap-4 text-xs text-white/50">
               <span className="flex items-center gap-1.5">
@@ -155,7 +157,7 @@ export default function ReportsPage() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={monthlyData}
-                margin={{ top: 5, right: 5, left: -20, bottom: 0 }}
+                margin={{ top: 5, right: 5, left: 0, bottom: 0 }}
                 barGap={2}
               >
                 <CartesianGrid stroke="#ffffff08" strokeDasharray="3 3" />
@@ -191,7 +193,7 @@ export default function ReportsPage() {
         </div>
 
         {/* Category + Savings Rate */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
             <h2 className="font-display font-semibold mb-4">Spending by Category</h2>
             {categoryData.length === 0 ? (
@@ -215,7 +217,7 @@ export default function ReportsPage() {
                     ))}
                   </Pie>
                 </PieChart>
-                <div className="flex-1 space-y-2 w-full">
+                <div className="min-w-0 flex-1 space-y-2 w-full">
                   {categoryData.slice(0, 6).map((item, i) => {
                     const total = categoryData.reduce((s, c) => s + c.value, 0);
                     const pct = total > 0 ? Math.round((item.value / total) * 100) : 0;
@@ -251,10 +253,7 @@ export default function ReportsPage() {
             <h2 className="font-display font-semibold mb-4">Savings Rate Trend</h2>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart
-                  data={savingsRateData}
-                  margin={{ top: 5, right: 5, left: -20, bottom: 0 }}
-                >
+                <LineChart data={savingsRateData} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke="#ffffff08" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="month"
@@ -309,9 +308,9 @@ export default function ReportsPage() {
                   <div key={m.merchant} className="flex items-center gap-4">
                     <span className="text-xs text-white/30 w-4">{i + 1}</span>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-1">
+                      <div className="flex flex-wrap gap-x-2 items-center justify-between mb-1">
                         <span className="text-sm font-medium truncate">{m.merchant}</span>
-                        <span className="text-sm text-white/50 ml-3">{fmtFull(m.total)}</span>
+                        <span className="text-sm text-white/50">{fmtFull(m.total)}</span>
                       </div>
                       <div className="h-1 bg-white/[0.06] rounded-full">
                         <motion.div

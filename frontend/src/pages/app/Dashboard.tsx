@@ -90,7 +90,7 @@ export default function DashboardPage() {
   return (
     <AppLayout title="Overview">
       {profile.is_onboarded && profile.tour_completed && <PushAnnouncement />}
-      <div className="p-5 lg:p-8 max-w-7xl mx-auto space-y-6 pb-16">
+      <div className="p-3 sm:p-5 lg:p-8 max-w-7xl mx-auto space-y-6 pb-16">
         {/* Welcome Greeting */}
         <div className="mb-2">
           <p className="font-display text-3xl font-bold tracking-tight text-white">
@@ -181,9 +181,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
           {/* Cash flow area chart */}
-          <div className="lg:col-span-2 rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
+          <div className="xl:col-span-2 rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <h2 className="font-display font-semibold text-base">Cash Flow · Last 6 Months</h2>
               <div className="flex items-center gap-4 text-xs text-white/50">
@@ -207,10 +207,7 @@ export default function DashboardPage() {
             ) : (
               <div className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={cashFlowData}
-                    margin={{ top: 5, right: 5, left: -20, bottom: 0 }}
-                  >
+                  <AreaChart data={cashFlowData} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="gIncome" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#d1ff26" stopOpacity={0.5} />
@@ -292,7 +289,10 @@ export default function DashboardPage() {
                 </PieChart>
                 <div className="w-full space-y-2">
                   {budgetPieData.slice(0, 4).map((item, i) => (
-                    <div key={item.name} className="flex items-center justify-between text-xs">
+                    <div
+                      key={item.name}
+                      className="flex flex-wrap gap-1 items-center justify-between text-xs"
+                    >
                       <span className="flex items-center gap-1.5">
                         <span
                           className="size-2 rounded-full"
@@ -313,11 +313,11 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Recent Transactions */}
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center gap-x-2 justify-between mb-4">
               <h2 className="font-display font-semibold text-base">Recent Transactions</h2>
               <Link
                 to="/dashboard/transactions"
-                className="text-xs text-flux-lime hover:underline flex items-center gap-1"
+                className="min-h-11 shrink-0 text-xs text-flux-lime hover:underline flex items-center gap-1"
               >
                 View all <ArrowUpRight size={12} />
               </Link>
@@ -326,7 +326,7 @@ export default function DashboardPage() {
               <EmptyState text="No transactions yet">
                 <Link
                   to="/dashboard/transactions"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs bg-flux-orange/20 text-flux-orange px-3 py-1.5 rounded-full hover:bg-flux-orange/30 transition-colors"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-xs bg-flux-orange/20 text-flux-orange px-3 py-1.5 rounded-full hover:bg-flux-orange/30 transition-colors"
                 >
                   <Plus size={12} /> Add Transaction
                 </Link>
@@ -336,11 +336,11 @@ export default function DashboardPage() {
                 {recentTx.map((t) => (
                   <div
                     key={t.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors"
+                    className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex min-w-0 flex-[1_1_8rem] items-center gap-3">
                       <div
-                        className={`size-9 rounded-full flex items-center justify-center ${t.transaction_type === "income" ? "bg-flux-green/15" : "bg-flux-pink/15"}`}
+                        className={`size-9 shrink-0 rounded-full flex items-center justify-center ${t.transaction_type === "income" ? "bg-flux-green/15" : "bg-flux-pink/15"}`}
                       >
                         {t.transaction_type === "income" ? (
                           <ArrowDownRight size={16} className="text-flux-green" />
@@ -369,11 +369,11 @@ export default function DashboardPage() {
 
           {/* Budget Progress */}
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center gap-x-2 justify-between mb-4">
               <h2 className="font-display font-semibold text-base">Budget Progress</h2>
               <Link
                 to="/dashboard/budgets"
-                className="text-xs text-flux-lime hover:underline flex items-center gap-1"
+                className="min-h-11 shrink-0 text-xs text-flux-lime hover:underline flex items-center gap-1"
               >
                 Manage <ArrowUpRight size={12} />
               </Link>
@@ -382,7 +382,7 @@ export default function DashboardPage() {
               <EmptyState text="No budgets yet">
                 <Link
                   to="/dashboard/budgets"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs bg-flux-orange/20 text-flux-orange px-3 py-1.5 rounded-full hover:bg-flux-orange/30 transition-colors"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-xs bg-flux-orange/20 text-flux-orange px-3 py-1.5 rounded-full hover:bg-flux-orange/30 transition-colors"
                 >
                   <Plus size={12} /> Create Budget
                 </Link>
@@ -394,7 +394,7 @@ export default function DashboardPage() {
                   const over = b.spent > b.amount;
                   return (
                     <div key={b.id}>
-                      <div className="flex justify-between text-sm mb-1.5">
+                      <div className="flex flex-wrap gap-x-3 justify-between text-sm mb-1.5">
                         <span className="font-medium">{b.name}</span>
                         <span className={`text-xs ${over ? "text-flux-pink" : "text-white/50"}`}>
                           {fmt(b.spent)} / {fmt(b.amount)}
@@ -419,11 +419,11 @@ export default function DashboardPage() {
         {/* Savings Goals strip */}
         {goals.length > 0 && (
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center gap-x-2 justify-between mb-4">
               <h2 className="font-display font-semibold text-base">Savings Goals</h2>
               <Link
                 to="/dashboard/savings"
-                className="text-xs text-flux-lime hover:underline flex items-center gap-1"
+                className="min-h-11 shrink-0 text-xs text-flux-lime hover:underline flex items-center gap-1"
               >
                 View all <ArrowUpRight size={12} />
               </Link>

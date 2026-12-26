@@ -184,7 +184,7 @@ export function HowItWorksSection({ onGetStarted, ctaLabel }: HowItWorksSectionP
                 <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-foreground/10 flex items-center justify-between gap-2 text-xs">
+              <div className="mt-6 pt-4 border-t border-foreground/10 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-foreground/85">{item.badge}</span>
                 <span className="rounded-full border border-foreground/10 bg-background/70 px-2.5 py-1 text-[11px] text-muted-foreground">
                   {item.secondaryTag}

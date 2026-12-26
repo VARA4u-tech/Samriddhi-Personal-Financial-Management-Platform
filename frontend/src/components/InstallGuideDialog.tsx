@@ -245,7 +245,7 @@ export function InstallGuideDialog({ open, onOpenChange }: InstallGuideDialogPro
                 aria-selected={active}
                 whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
                 onClick={() => setActiveTab(id)}
-                className={`relative flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                className={`relative flex min-h-11 flex-col sm:flex-row items-center justify-center gap-1.5 rounded-xl px-1 sm:px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                   active ? "text-white" : "text-muted-foreground hover:text-white"
                 }`}
               >
@@ -331,7 +331,7 @@ export function InstallGuideDialog({ open, onOpenChange }: InstallGuideDialogPro
   if (isMobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="rounded-t-[1.75rem] border-white/10 bg-[#111111] text-white max-h-[90dvh] z-[120]">
+        <DrawerContent className="rounded-t-[1.75rem] border-white/10 bg-[#111111] text-white z-[120]">
           <div className="overflow-y-auto px-5 pb-6 pt-1 scrollbar-hide">
             <DrawerHeader className="px-0 pt-2 pb-4 text-left flex flex-row items-start justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -353,7 +353,7 @@ export function InstallGuideDialog({ open, onOpenChange }: InstallGuideDialogPro
                 <button
                   type="button"
                   aria-label="Close install guide"
-                  className="size-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-muted-foreground hover:text-white transition-colors shrink-0"
+                  className="size-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-muted-foreground hover:text-white transition-colors shrink-0"
                 >
                   <X size={15} />
                 </button>

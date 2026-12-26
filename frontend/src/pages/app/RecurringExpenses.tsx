@@ -100,7 +100,7 @@ export default function RecurringPage() {
 
   return (
     <AppLayout title="Recurring Expenses">
-      <div className="p-5 lg:p-8 max-w-4xl mx-auto pb-16 space-y-5">
+      <div className="p-3 sm:p-5 lg:p-8 max-w-4xl mx-auto pb-16 space-y-5">
         <div className="rounded-2xl bg-gradient-to-br from-flux-orange/15 to-flux-violet/10 border border-flux-orange/20 p-5 flex items-center justify-between">
           <div>
             <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
@@ -114,13 +114,13 @@ export default function RecurringPage() {
           <RefreshCw size={32} className="text-flux-orange/40" />
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap gap-2 items-center justify-between">
           <p className="text-sm text-white/40">
             {expenses.length} subscription{expenses.length !== 1 ? "s" : ""}
           </p>
           <button
             onClick={openAdd}
-            className="flex items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
+            className="flex min-h-11 items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
           >
             <Plus size={16} /> Add Recurring
           </button>
@@ -132,7 +132,7 @@ export default function RecurringPage() {
             <p className="text-white/30 text-sm">No recurring expenses yet</p>
             <button
               onClick={openAdd}
-              className="text-sm text-flux-orange hover:underline flex items-center gap-1"
+              className="min-h-11 text-sm text-flux-orange hover:underline flex items-center gap-1"
             >
               <Plus size={14} /> Add subscription
             </button>
@@ -150,7 +150,7 @@ export default function RecurringPage() {
                   transition={{ delay: i * 0.04 }}
                   className={`flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 py-4 group hover:bg-white/[0.03] transition-colors ${paused ? "opacity-50" : ""}`}
                 >
-                  <div className="flex items-center gap-3 sm:gap-4 flex-1">
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-4 flex-1">
                     <div
                       className="size-10 rounded-xl flex items-center justify-center flex-shrink-0"
                       style={{ background: `${freqColor}18` }}
@@ -159,7 +159,7 @@ export default function RecurringPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate">{e.name}</p>
-                      <div className="flex items-center gap-2 mt-0.5">
+                      <div className="flex flex-wrap items-center gap-2 mt-0.5">
                         <span
                           className="text-xs px-1.5 py-0.5 rounded-md capitalize"
                           style={{ background: `${freqColor}18`, color: freqColor }}
@@ -171,7 +171,7 @@ export default function RecurringPage() {
                         </span>
                       </div>
                     </div>
-                    <div className="text-right flex-shrink-0">
+                    <div className="max-w-[46%] text-right shrink-0">
                       <p className="font-semibold text-sm">{fmt(e.amount)}</p>
                       <p className="text-xs text-white/40">/{e.frequency}</p>
                     </div>
@@ -229,7 +229,7 @@ export default function RecurringPage() {
                   className="form-input"
                 />
               </Field>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3">
                 <Field label="Amount" error={errors.amount?.message}>
                   <input
                     {...register("amount")}
@@ -248,7 +248,7 @@ export default function RecurringPage() {
                   </select>
                 </Field>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3">
                 <Field label="Next Date" error={errors.next_date?.message}>
                   <input {...register("next_date")} type="date" className="form-input" />
                 </Field>

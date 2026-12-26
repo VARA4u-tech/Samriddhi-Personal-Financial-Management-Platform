@@ -71,14 +71,14 @@ export default function BudgetsPage() {
 
   return (
     <AppLayout title="Budgets">
-      <div className="p-5 lg:p-8 max-w-5xl mx-auto pb-16">
-        <div className="flex items-center justify-between mb-6">
+      <div className="p-3 sm:p-5 lg:p-8 max-w-5xl mx-auto pb-16">
+        <div className="flex flex-wrap gap-2 items-center justify-between mb-6">
           <p className="text-sm text-white/40">
             {budgets.length} budget{budgets.length !== 1 ? "s" : ""}
           </p>
           <button
             onClick={openAdd}
-            className="flex items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
+            className="flex min-h-11 items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
           >
             <Plus size={16} /> New Budget
           </button>
@@ -103,7 +103,7 @@ export default function BudgetsPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {budgets.map((b, i) => {
               const pct = b.amount > 0 ? Math.min((b.spent / b.amount) * 100, 100) : 0;
               const over = b.spent > b.amount;
@@ -151,8 +151,8 @@ export default function BudgetsPage() {
                         </span>
                       </div>
                     </div>
-                    <div className="min-w-0 pr-12">
-                      <p className="font-display font-semibold truncate flex items-center gap-2">
+                    <div className="min-w-0">
+                      <p className="font-display font-semibold flex items-center gap-2">
                         {b.name}
                         {over && (
                           <AlertTriangle size={14} className="text-flux-pink flex-shrink-0" />
@@ -161,7 +161,7 @@ export default function BudgetsPage() {
                       <p className="text-xs text-white/40 mt-0.5 capitalize">{b.period}</p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex flex-wrap gap-x-2 gap-y-1 items-center justify-between text-sm">
                     <span className={over ? "text-flux-pink font-semibold" : "text-white/70"}>
                       {fmt(b.spent)} spent
                     </span>
@@ -205,7 +205,7 @@ export default function BudgetsPage() {
               <Field label="Budget Name" error={errors.name?.message}>
                 <input {...register("name")} placeholder="e.g. Groceries" className="form-input" />
               </Field>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3">
                 <Field label="Limit Amount" error={errors.amount?.message}>
                   <input
                     {...register("amount")}

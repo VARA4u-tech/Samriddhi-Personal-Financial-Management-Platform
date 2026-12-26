@@ -148,10 +148,10 @@ export default function TransactionsPage() {
 
   return (
     <AppLayout title="Transactions">
-      <div className="p-5 lg:p-8 max-w-5xl mx-auto space-y-5 pb-16">
+      <div className="p-3 sm:p-5 lg:p-8 max-w-5xl mx-auto space-y-5 pb-16">
         {/* Toolbar */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          <div className="relative min-w-0 sm:min-w-44 sm:flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" size={16} />
             <input
               type="search"
@@ -162,13 +162,17 @@ export default function TransactionsPage() {
               className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl pl-9 pr-4 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-flux-orange placeholder:text-muted-foreground"
             />
           </div>
-          <div role="group" aria-label="Transaction type" className="flex gap-2 w-full sm:w-auto">
+          <div
+            role="group"
+            aria-label="Transaction type"
+            className="flex flex-wrap gap-1.5 w-full sm:w-auto"
+          >
             {(["all", "income", "expense"] as const).map((f) => (
               <button
                 key={f}
                 aria-pressed={typeFilter === f}
                 onClick={() => setTypeFilter(f)}
-                className={`flex-1 sm:flex-none px-3 py-2 rounded-xl text-sm font-medium transition-all capitalize whitespace-nowrap ${
+                className={`min-h-11 flex-1 sm:flex-none px-2 sm:px-3 py-2 rounded-xl text-sm font-medium transition-all capitalize whitespace-nowrap ${
                   typeFilter === f
                     ? f === "income"
                       ? "bg-flux-green/20 text-flux-green border border-flux-green/30"
@@ -191,7 +195,7 @@ export default function TransactionsPage() {
           </div>
           <button
             onClick={openAdd}
-            className="flex items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors flex-shrink-0"
+            className="flex min-h-11 items-center justify-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors flex-shrink-0"
           >
             <Plus size={16} /> Add
           </button>
@@ -199,7 +203,7 @@ export default function TransactionsPage() {
 
         {/* Table */}
         <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] overflow-hidden">
-          <div className="hidden sm:grid grid-cols-[1fr_auto_auto_auto] gap-4 px-4 py-3 border-b border-white/[0.06] text-xs text-muted-foreground uppercase tracking-wider">
+          <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_7rem_minmax(6rem,25%)_2.75rem] gap-4 px-4 py-3 border-b border-white/[0.06] text-xs text-muted-foreground uppercase tracking-wider">
             <span>Merchant</span>
             <span>Date</span>
             <span>Amount</span>
@@ -250,7 +254,7 @@ export default function TransactionsPage() {
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.02 }}
-                className={`flex items-center sm:grid sm:grid-cols-[1fr_auto_auto_auto] gap-3 sm:gap-4 px-4 py-3.5 border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors group last:border-0 ${selectedTransactionId === t.id ? "bg-flux-orange/10 ring-1 ring-inset ring-flux-orange/40" : ""}`}
+                className={`grid grid-cols-[minmax(0,1fr)_2.75rem] min-[400px]:grid-cols-[minmax(0,1fr)_fit-content(42%)_2.75rem] sm:grid-cols-[minmax(0,1fr)_7rem_minmax(6rem,25%)_2.75rem] items-center gap-x-2 gap-y-1 sm:gap-x-4 px-3 sm:px-4 py-3.5 border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors group last:border-0 ${selectedTransactionId === t.id ? "bg-flux-orange/10 ring-1 ring-inset ring-flux-orange/40" : ""}`}
               >
                 <div className="flex flex-1 items-center gap-3 min-w-0">
                   <div
@@ -277,7 +281,7 @@ export default function TransactionsPage() {
                   {format(parseISO(t.transaction_date), "MMM d, yyyy")}
                 </span>
                 <span
-                  className={`text-sm font-semibold whitespace-nowrap flex-shrink-0 ${t.transaction_type === "income" ? "text-flux-green" : "text-flux-pink"}`}
+                  className={`text-sm font-semibold max-[400px]:pl-11 max-[400px]:col-start-1 ${t.transaction_type === "income" ? "text-flux-green" : "text-flux-pink"}`}
                 >
                   {t.transaction_type === "income" ? "+" : "-"}
                   {fmt(t.amount)}
@@ -287,7 +291,7 @@ export default function TransactionsPage() {
                     <button
                       type="button"
                       aria-label={`Actions for ${t.merchant}, ${fmt(t.amount)}`}
-                      className="flex size-11 shrink-0 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-flux-orange"
+                      className="max-[400px]:col-start-2 max-[400px]:row-start-1 max-[400px]:row-span-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-flux-orange"
                     >
                       <MoreHorizontal size={18} />
                     </button>
@@ -362,7 +366,7 @@ export default function TransactionsPage() {
                   className="form-input"
                 />
               </Field>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3">
                 <Field label="Date" error={errors.transaction_date?.message}>
                   <Popover>
                     <PopoverTrigger asChild>
@@ -381,7 +385,7 @@ export default function TransactionsPage() {
                       </button>
                     </PopoverTrigger>
                     <PopoverContent
-                      className="w-auto border-white/10 bg-[#151515] p-2 text-white"
+                      className="w-auto border-white/10 bg-[#151515] p-1 sm:p-2 text-white"
                       align="start"
                     >
                       <Calendar

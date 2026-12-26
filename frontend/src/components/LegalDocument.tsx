@@ -28,7 +28,7 @@ export default function LegalDocument({ policy, children }: LegalDocumentProps) 
   return (
     <main
       lang="en"
-      className="legal-document relative isolate min-h-screen bg-background text-foreground"
+      className="legal-document relative isolate page-height bg-background text-foreground"
       data-policy={policy}
     >
       <div aria-hidden="true" className="legal-glow pointer-events-none absolute inset-0 -z-10" />

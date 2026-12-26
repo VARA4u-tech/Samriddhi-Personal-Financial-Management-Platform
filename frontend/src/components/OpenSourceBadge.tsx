@@ -37,7 +37,7 @@ export function GitHubStarPill({ className = "" }: { className?: string | undefi
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Star Samriddhi on GitHub"
-      className={`group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-foreground/15 bg-background/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-flux-orange/50 hover:text-flux-orange ${className}`}
+      className={`group inline-flex min-h-11 items-center gap-1.5 max-w-full rounded-full border border-foreground/15 bg-background/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-flux-orange/50 hover:text-flux-orange ${className}`}
     >
       <GitHubMark className="size-3.5 shrink-0" />
       <span>Star on GitHub</span>
@@ -157,7 +157,7 @@ export function AboutOpenSourceDialog({
   if (isMobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="rounded-t-[1.75rem] border-white/10 bg-[#111111] text-white max-h-[85dvh] z-[120]">
+        <DrawerContent className="rounded-t-[1.75rem] border-white/10 bg-[#111111] text-white z-[120]">
           <div className="overflow-y-auto px-5 pb-6 pt-1 scrollbar-hide">
             <DrawerHeader className="px-0 pt-2 pb-4 text-left flex flex-row items-start justify-between gap-4">
               <div>
@@ -172,7 +172,7 @@ export function AboutOpenSourceDialog({
                 <button
                   type="button"
                   aria-label="Close about drawer"
-                  className="size-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-muted-foreground hover:text-white transition-colors shrink-0"
+                  className="size-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-muted-foreground hover:text-white transition-colors shrink-0"
                 >
                   <X size={15} />
                 </button>

@@ -16,7 +16,7 @@ export const NotificationBell = () => {
       <Popover.Trigger asChild>
         <button
           aria-label="Notifications"
-          className="relative size-9 lg:size-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white hover:bg-white/[0.08] transition-all backdrop-blur-md outline-none"
+          className="relative size-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white hover:bg-white/[0.08] transition-all backdrop-blur-md outline-none"
         >
           <AnimatedBellIcon size={17} active={unreadCount > 0} />
           {unreadCount > 0 && (
@@ -30,20 +30,21 @@ export const NotificationBell = () => {
         <Popover.Content
           align="end"
           sideOffset={8}
-          className="z-[100] w-80 lg:w-96 rounded-2xl bg-[#111] border border-white/10 p-0 text-white shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2"
+          collisionPadding={12}
+          className="z-[100] flex max-h-[var(--radix-popover-content-available-height)] w-80 max-w-[var(--radix-popover-content-available-width)] flex-col lg:w-96 rounded-2xl bg-[#111] border border-white/10 p-0 text-white shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2"
         >
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+          <div className="flex flex-wrap shrink-0 items-center justify-between gap-x-2 border-b border-white/10 px-4 py-2">
             <h3 className="font-semibold">Notifications</h3>
             {unreadCount > 0 && (
               <button
                 onClick={() => store.markAllNotificationsAsRead()}
-                className="text-xs text-flux-orange hover:text-flux-orange/80 transition-colors"
+                className="min-h-11 text-xs text-flux-orange hover:text-flux-orange/80 transition-colors"
               >
                 Mark all as read
               </button>
             )}
           </div>
-          <div className="max-h-[400px] overflow-y-auto overflow-x-hidden p-2 scrollbar-hide">
+          <div className="min-h-0 max-h-[400px] overscroll-contain overflow-y-auto [overflow-wrap:anywhere] overflow-x-hidden p-2 scrollbar-hide">
             {notifications.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 text-center">
                 <div className="size-12 rounded-full bg-white/5 flex items-center justify-center mb-3">
@@ -76,7 +77,8 @@ export const NotificationBell = () => {
                     {!notif.is_read && (
                       <button
                         onClick={() => store.markNotificationAsRead(notif.id)}
-                        className="p-1 rounded-md text-white/40 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                        aria-label="Mark notification as read"
+                        className="grid size-11 place-items-center rounded-md text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0"
                       >
                         <CheckCircle2 size={16} />
                       </button>

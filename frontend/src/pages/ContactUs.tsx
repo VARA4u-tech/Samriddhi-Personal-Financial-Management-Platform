@@ -18,7 +18,7 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col items-center selection:bg-flux-orange/30">
+    <div className="page-height bg-background text-foreground flex flex-col items-center selection:bg-flux-orange/30">
       <div className="w-full max-w-4xl px-6 py-12 lg:py-20 relative z-10">
         <Link
           to="/"

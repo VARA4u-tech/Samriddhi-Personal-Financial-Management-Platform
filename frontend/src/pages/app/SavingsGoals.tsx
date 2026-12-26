@@ -103,7 +103,7 @@ export default function SavingsGoalsPage() {
 
   return (
     <AppLayout title="Savings Goals">
-      <div className="p-5 lg:p-8 max-w-5xl mx-auto pb-16 space-y-5">
+      <div className="p-3 sm:p-5 lg:p-8 max-w-5xl mx-auto pb-16 space-y-5">
         {/* Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2 rounded-2xl bg-gradient-to-br from-flux-violet/15 to-flux-pink/10 border border-flux-violet/20 p-5">
@@ -132,13 +132,13 @@ export default function SavingsGoalsPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap gap-2 items-center justify-between">
           <p className="text-sm text-white/40">
             {goals.length} goal{goals.length !== 1 ? "s" : ""}
           </p>
           <button
             onClick={openAdd}
-            className="flex items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
+            className="flex min-h-11 items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
           >
             <Plus size={16} /> New Goal
           </button>
@@ -163,7 +163,7 @@ export default function SavingsGoalsPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {goals.map((g, i) => {
               const pct =
                 g.target_amount > 0 ? Math.min((g.current_amount / g.target_amount) * 100, 100) : 0;
@@ -181,7 +181,7 @@ export default function SavingsGoalsPage() {
                 >
                   {achieved && (
                     <div
-                      className="absolute top-3 left-3 text-xs px-2 py-0.5 rounded-full font-semibold"
+                      className="inline-block text-xs px-2 py-0.5 rounded-full font-semibold"
                       style={{ background: `${g.color}30`, color: g.color }}
                     >
                       ✓ Achieved
@@ -239,7 +239,7 @@ export default function SavingsGoalsPage() {
                   </p>
                   <button
                     onClick={() => setContributing(g)}
-                    className="mt-3 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium transition-all border border-white/[0.08] text-white/50 hover:text-white hover:border-white/[0.2]"
+                    className="mt-3 w-full min-h-11 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium transition-all border border-white/[0.08] text-white/50 hover:text-white hover:border-white/[0.2]"
                   >
                     <PlusCircle size={13} /> Contribute
                   </button>
@@ -288,7 +288,7 @@ export default function SavingsGoalsPage() {
                   className="form-input"
                 />
               </Field>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3">
                 <Field label="Target Amount" error={errors.target_amount?.message}>
                   <input
                     {...register("target_amount")}
@@ -319,7 +319,7 @@ export default function SavingsGoalsPage() {
                       key={c}
                       type="button"
                       onClick={() => setValue("color", c)}
-                      className={`size-8 rounded-full transition-all ${selectedColor === c ? "ring-2 ring-white/60 ring-offset-2 ring-offset-[#111] scale-110" : "hover:scale-105"}`}
+                      className={`size-11 rounded-full transition-all ${selectedColor === c ? "ring-2 ring-white/60 ring-offset-2 ring-offset-[#111] scale-110" : "hover:scale-105"}`}
                       style={{ background: c }}
                     />
                   ))}

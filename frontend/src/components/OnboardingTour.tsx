@@ -85,7 +85,11 @@ export const OnboardingTour = () => {
 
     updateTargetRect();
     window.addEventListener("resize", updateTargetRect);
-    return () => window.removeEventListener("resize", updateTargetRect);
+    window.visualViewport?.addEventListener("resize", updateTargetRect);
+    return () => {
+      window.removeEventListener("resize", updateTargetRect);
+      window.visualViewport?.removeEventListener("resize", updateTargetRect);
+    };
   }, [currentStep, isActive]);
 
   if (!isActive) return null;
@@ -149,35 +153,28 @@ export const OnboardingTour = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -10, scale: 0.95 }}
           transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-          className="absolute z-[210]"
+          className="tour-slot absolute z-[210] flex justify-center items-center"
           style={
             targetRect && step.align === "right"
-              ? window.innerWidth < 1024
-                ? targetRect.top > window.innerHeight / 2
-                  ? {
-                      bottom: window.innerHeight - targetRect.top + 20,
-                      left: "calc(50% - 160px)",
-                    }
-                  : {
-                      top: targetRect.bottom + 20,
-                      left: "calc(50% - 160px)",
-                    }
-                : {
-                    top: Math.max(20, targetRect.top),
-                    left: targetRect.right + 24,
-                  }
-              : {
-                  top: "calc(50% - 150px)",
-                  left: window.innerWidth < 1024 ? "calc(50% - 160px)" : "calc(50% - 180px)",
-                }
+              ? window.matchMedia("(min-width: 64rem)").matches
+                ? { left: targetRect.right + 24, justifyContent: "flex-start" }
+                : targetRect.top > window.innerHeight / 2
+                  ? { bottom: window.innerHeight - targetRect.top + 16, alignItems: "flex-end" }
+                  : { top: targetRect.bottom + 16, alignItems: "flex-start" }
+              : {}
           }
         >
-          <div className="w-[320px] lg:w-[360px] bg-[#1a1118] border border-flux-orange/20 rounded-[2rem] p-6 shadow-[0_20px_50px_rgba(255,123,0,0.15)] relative overflow-hidden">
+          <div
+            role="dialog"
+            aria-labelledby="tour-title"
+            className="w-full max-w-80 lg:max-w-[360px] max-h-full bg-[#1a1118] border border-flux-orange/20 rounded-[2rem] p-5 sm:p-6 shadow-[0_20px_50px_rgba(255,123,0,0.15)] relative overflow-y-auto overscroll-contain"
+          >
             <div className="absolute inset-0 bg-gradient-to-br from-flux-orange/5 to-transparent pointer-events-none" />
 
             <button
               onClick={handleComplete}
-              className="absolute top-4 right-4 size-8 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:text-white transition-colors"
+              aria-label="Close tour"
+              className="absolute top-2 right-2 size-11 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:text-white transition-colors"
             >
               <X size={16} />
             </button>
@@ -188,20 +185,22 @@ export const OnboardingTour = () => {
               </span>
             </div>
 
-            <h3 className="text-xl font-display font-semibold text-white mb-2">{step.title}</h3>
+            <h3 id="tour-title" className="text-xl font-display font-semibold text-white mb-2 pr-6">
+              {step.title}
+            </h3>
             <p className="text-sm text-white/70 leading-relaxed mb-8">{step.content}</p>
 
-            <div className="flex items-center justify-between mt-4">
+            <div className="flex flex-wrap gap-2 items-center justify-between mt-4">
               <button
                 onClick={handleComplete}
-                className="text-xs font-medium text-white/40 hover:text-white transition-colors"
+                className="min-h-11 text-xs font-medium text-white/70 hover:text-white transition-colors"
               >
                 Skip Tour
               </button>
 
               <button
                 onClick={handleNext}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-flux-orange to-flux-pink text-white text-sm font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity"
+                className="min-h-11 px-4 py-2.5 rounded-xl bg-gradient-to-r from-flux-orange to-flux-pink text-white text-sm font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity"
               >
                 {isLast ? (
                   <>

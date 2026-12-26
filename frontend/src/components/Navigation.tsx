@@ -93,17 +93,15 @@ export function Navigation() {
 
   // Lock body scroll & support Escape key when menu is open
   useEffect(() => {
-    if (!menuOpen) {
-      document.body.style.overflow = "";
-      return;
-    }
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -148,14 +146,14 @@ export function Navigation() {
   return (
     <>
       {/* Dynamic Island Navbar */}
-      <header className="fixed bottom-6 left-0 right-0 z-[100] px-4 pointer-events-none flex justify-center">
+      <header className="landing-dock fixed z-[100] px-4 pointer-events-none flex justify-center">
         <motion.nav
           layout
           animate={{ y: isAtBottom || menuOpen ? 100 : 0, opacity: isAtBottom || menuOpen ? 0 : 1 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="pointer-events-auto flex items-center gap-2 rounded-full border border-foreground/10 bg-background/80 p-2 pl-3 backdrop-blur-xl transition-shadow hover:shadow-xl"
+          className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border border-foreground/10 bg-background/80 p-2 pl-3 backdrop-blur-xl transition-shadow hover:shadow-xl"
           style={{ borderRadius: 9999 }}
         >
           {/* Brand */}
@@ -191,7 +189,7 @@ export function Navigation() {
                 >
                   <Link
                     to={getStartedLink}
-                    className="whitespace-nowrap rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-flux-orange block"
+                    className="min-h-11 whitespace-nowrap rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-flux-orange block"
                   >
                     {profile.is_onboarded ? "Dashboard" : "Get Started"}
                   </Link>
@@ -204,7 +202,7 @@ export function Navigation() {
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 active:scale-95 cursor-pointer"
             >
               <Menu className="size-4" />
             </button>
@@ -216,11 +214,12 @@ export function Navigation() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            data-lenis-prevent
             variants={menuVars}
             initial="initial"
             animate="animate"
             exit="exit"
-            className="fixed right-4 top-4 bottom-4 w-[calc(100%-2rem)] sm:w-[420px] z-[150] rounded-[2rem] shadow-2xl flex flex-col p-6 sm:p-10 overflow-hidden text-black"
+            className="landing-menu fixed z-[150] rounded-[2rem] shadow-2xl flex flex-col gap-6 p-5 sm:p-8 overflow-y-auto overscroll-contain text-black"
             style={{
               background:
                 "linear-gradient(135deg, var(--color-flux-orange) 0%, var(--color-flux-pink) 25%, var(--color-flux-violet) 50%, var(--color-flux-lime) 75%, var(--color-flux-green) 100%)",
@@ -235,7 +234,7 @@ export function Navigation() {
               }}
             />
 
-            <div className="flex w-full justify-between items-center mb-10 relative z-10">
+            <div className="flex w-full shrink-0 justify-between items-center relative z-10">
               <div className="flex items-center gap-2">
                 <BrandMark src="/menu-logo.png" />
                 <span className="font-display text-lg font-bold tracking-tight">Samriddhi</span>
@@ -244,7 +243,7 @@ export function Navigation() {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="text-black/70 hover:text-black transition-colors p-4 group cursor-pointer"
+                className="text-black/70 hover:text-black transition-colors p-2 group cursor-pointer"
               >
                 <X className="size-8 transition-transform group-hover:rotate-90" />
               </button>
@@ -255,15 +254,15 @@ export function Navigation() {
               initial="initial"
               animate="open"
               exit="initial"
-              className="flex flex-col h-full justify-center gap-1.5 sm:gap-2.5 relative z-10 overflow-y-auto scrollbar-hide py-6"
+              className="my-auto flex shrink-0 flex-col gap-1.5 sm:gap-2.5 relative z-10"
             >
               {menuLinks.map(([label, href], i) => (
-                <div key={i} className="overflow-hidden py-1.5">
+                <div key={i} className="overflow-hidden py-0.5">
                   <motion.div variants={linkVars}>
                     <a
                       href={href}
                       onClick={() => setMenuOpen(false)}
-                      className="group flex items-center text-3xl sm:text-4xl font-display font-medium leading-[0.95] tracking-tight hover:opacity-70 transition-opacity"
+                      className="group flex min-h-11 items-center text-[clamp(1.5rem,8vw,1.875rem)] sm:text-4xl font-display font-medium leading-[0.95] tracking-tight hover:opacity-70 transition-opacity"
                     >
                       {label}
                       <ArrowUpRight className="ml-3 size-[0.65em] opacity-0 -translate-x-8 translate-y-8 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500 ease-out" />
@@ -287,15 +286,15 @@ export function Navigation() {
               </div>
             </motion.div>
 
-            <div className="mt-auto flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 justify-between text-xs sm:text-sm uppercase tracking-[0.2em] relative z-10">
+            <div className="flex shrink-0 flex-col gap-2.5 sm:gap-3 justify-between text-xs sm:text-sm uppercase tracking-[0.2em] relative z-10">
               <p className="opacity-55">Personal Financial Management</p>
-              <div className="flex items-center justify-between sm:justify-end gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <a
                   href={SAMRIDDHI_GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Star Samriddhi on GitHub"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/20 bg-black/10 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/80 hover:bg-black hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-black/20 bg-black/10 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/80 hover:bg-black hover:text-white transition-colors"
                 >
                   <GitHubMark className="size-3.5" />
                   Star on GitHub

@@ -197,7 +197,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
                   onClick={() => setActiveTab(id)}
-                  className={`relative flex items-center justify-center gap-1.5 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`relative flex min-w-0 min-h-11 flex-col sm:flex-row items-center justify-center gap-1.5 rounded-xl px-1 sm:px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -212,7 +212,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                     size={14}
                     className={`relative z-10 shrink-0 ${active ? "text-flux-orange" : ""}`}
                   />
-                  <span className="relative z-10 truncate">{label}</span>
+                  <span className="relative z-10 text-balance">{label}</span>
                 </motion.button>
               );
             })}
@@ -237,7 +237,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                 className="space-y-5"
               >
                 {/* KPI Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   {[
                     {
                       label: "Total Balance",
@@ -271,7 +271,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                         </span>
                         <Icon size={16} className={accent.split(" ")[2]} />
                       </div>
-                      <p className="font-display text-2xl font-bold text-foreground tabular-nums">
+                      <p className="font-display text-xl lg:text-2xl font-bold text-foreground tabular-nums">
                         {value}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">{note}</p>
@@ -282,7 +282,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                 {/* Chart + Recent Transactions */}
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
                   <div className="lg:col-span-3 rounded-2xl border border-foreground/10 bg-card/70 p-4">
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className="font-display text-sm font-semibold">
                         Cash Flow · Last 6 Months
                       </span>
@@ -349,9 +349,9 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                     {SAMPLE_TRANSACTIONS.map((tx) => (
                       <div
                         key={tx.id}
-                        className="flex items-center justify-between gap-2 rounded-xl bg-background/60 px-3 py-2 border border-foreground/5"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-background/60 px-2 sm:px-3 py-2 border border-foreground/5"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex items-center gap-2.5 min-w-0 flex-[1_1_7rem]">
                           <div
                             className="size-8 rounded-lg flex items-center justify-center shrink-0"
                             style={{ backgroundColor: `${tx.color}22`, color: tx.color }}
@@ -392,7 +392,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
               >
                 {/* Budget Rings */}
                 <div className="rounded-2xl border border-foreground/10 bg-card/70 p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
                     <span className="font-display text-sm font-semibold">Monthly Budgets</span>
                     <span className="text-[11px] text-flux-lime font-medium">On Track</span>
                   </div>
@@ -445,7 +445,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
 
                 {/* Savings Goals */}
                 <div className="rounded-2xl border border-foreground/10 bg-card/70 p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
                     <span className="font-display text-sm font-semibold flex items-center gap-1.5">
                       <AnimatedGoalsIcon size={15} className="text-flux-violet" /> Savings Goals
                     </span>
@@ -459,7 +459,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                         key={g.name}
                         className="rounded-xl border border-foreground/10 bg-background/60 p-3"
                       >
-                        <div className="flex items-center justify-between text-xs mb-2">
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs mb-2">
                           <span className="font-medium text-foreground">{g.name}</span>
                           <span className="text-muted-foreground tabular-nums">
                             {g.saved} / {g.target}
@@ -488,7 +488,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                 className="grid grid-cols-1 md:grid-cols-5 gap-4"
               >
                 <div className="md:col-span-3 rounded-2xl border border-foreground/10 bg-card/70 p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
                     <span className="font-display text-sm font-semibold">Spending by Category</span>
                     <span className="rounded-full bg-flux-green/15 px-2.5 py-0.5 text-[11px] font-semibold text-flux-green tabular-nums">
                       Savings Rate: 54.8%

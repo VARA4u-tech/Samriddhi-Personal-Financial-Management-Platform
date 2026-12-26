@@ -149,9 +149,9 @@ export default function Onboarding() {
   }
 
   return (
-    <main className="relative isolate flex min-h-dvh w-full flex-col px-4 pb-6 text-white sm:px-8">
+    <main className="relative isolate flex page-height w-full flex-col px-4 pb-6 text-white sm:px-8">
       <LoginBackdrop />
-      <nav className="mx-auto flex w-full max-w-[68rem] items-center justify-between py-5 sm:py-6">
+      <nav className="mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-between gap-2 py-5 sm:py-6">
         <Link
           to="/"
           className="flex items-center gap-2 font-display text-xl font-bold tracking-tight"
@@ -159,11 +159,14 @@ export default function Onboarding() {
           <img src="/logo.png" alt="" className="size-10 object-contain" />
           Samriddhi
         </Link>
-        <Link to="/privacy-policy" className="text-sm text-white/65 hover:text-white">
+        <Link
+          to="/privacy-policy"
+          className="inline-flex min-h-11 items-center text-sm text-white/65 hover:text-white"
+        >
           Privacy
         </Link>
       </nav>
-      <div className="login-panel relative my-auto grid w-full max-w-lg self-center overflow-hidden rounded-[2rem] border border-white/15 p-2 lg:max-w-[68rem] lg:grid-cols-2 lg:p-3">
+      <div className="login-panel relative my-auto grid w-full grid-cols-1 max-w-lg self-center overflow-hidden rounded-[2rem] border border-white/15 p-2 lg:max-w-[68rem] lg:grid-cols-2 lg:p-3">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-14 w-56 opacity-60 lg:hidden"
@@ -203,7 +206,7 @@ export default function Onboarding() {
                   disabled={leaving}
                   type="button"
                   onClick={back}
-                  className="flex items-center gap-2 text-sm text-white/70 hover:text-white"
+                  className="flex min-h-11 items-center gap-2 text-sm text-white/70 hover:text-white"
                 >
                   <ArrowLeft size={16} />
                   {user && step === "name" ? "Sign out" : "Back"}

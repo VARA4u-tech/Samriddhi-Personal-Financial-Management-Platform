@@ -61,7 +61,7 @@ export function PwaShowcaseSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: prefersReducedMotion ? 0.01 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-[2rem] border border-foreground/15 bg-card/90 p-6 sm:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.4)]"
+        className="relative overflow-hidden rounded-[2rem] border border-foreground/15 bg-card/90 p-4 sm:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.4)]"
       >
         {/* Ambient glows */}
         <div className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-flux-orange/10 blur-3xl" />
@@ -145,7 +145,7 @@ export function PwaShowcaseSection() {
                   <p className="font-display text-sm font-semibold text-foreground truncate">
                     Samriddhi
                   </p>
-                  <p className="text-xs text-muted-foreground truncate">
+                  <p className="text-xs text-muted-foreground">
                     Standalone App · Shortcuts: Add, Overview, Budgets
                   </p>
                 </div>
@@ -179,9 +179,7 @@ export function PwaShowcaseSection() {
                           ({platform.browser})
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-0.5 truncate">
-                        {platform.tip}
-                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{platform.tip}</p>
                     </div>
                   </div>
                   <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-flux-orange group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />

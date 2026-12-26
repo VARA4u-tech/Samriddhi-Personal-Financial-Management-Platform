@@ -85,13 +85,15 @@ export default function Index() {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    const lenis = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      ? new Lenis({ duration: 1.15, smoothWheel: true })
+      : null;
     let frame = 0;
     const raf = (time: number) => {
-      lenis.raf(time);
+      lenis?.raf(time);
       frame = requestAnimationFrame(raf);
     };
-    frame = requestAnimationFrame(raf);
+    if (lenis) frame = requestAnimationFrame(raf);
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-gsap-reveal]").forEach((element) => {
         gsap.fromTo(
@@ -109,7 +111,7 @@ export default function Index() {
     }, containerRef);
     return () => {
       cancelAnimationFrame(frame);
-      lenis.destroy();
+      lenis?.destroy();
       ctx.revert();
     };
   }, [prefersReducedMotion]);
@@ -141,7 +143,7 @@ export default function Index() {
   }, [prefersReducedMotion]);
 
   return (
-    <div ref={containerRef} className="min-h-screen overflow-hidden bg-background text-foreground">
+    <div ref={containerRef} className="page-height overflow-clip bg-background text-foreground">
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-flux-orange via-flux-pink to-flux-violet z-50 origin-left"
         style={{ scaleX: scrollYProgress }}
@@ -152,7 +154,7 @@ export default function Index() {
         <section className="relative px-5 pb-10 pt-20 sm:px-8 sm:pt-32 lg:pt-16 overflow-hidden bg-background">
           <motion.div
             style={{ y: prefersReducedMotion ? 0 : heroY }}
-            className="mx-auto max-w-7xl grid lg:grid-cols-12 gap-12 lg:gap-8 items-center"
+            className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center"
           >
             {/* Left side text content */}
             <div className="lg:col-span-6 xl:col-span-7 flex flex-col justify-center">
@@ -161,7 +163,7 @@ export default function Index() {
                 Personal Finance Notes · Privacy First
               </p>
 
-              <h1 className="max-w-4xl font-display text-[clamp(2.5rem,10vw,7rem)] font-medium leading-[0.85] tracking-[-0.06em] text-balance">
+              <h1 className="max-w-4xl font-display text-[clamp(2.25rem,10vw,7rem)] lg:text-[clamp(4rem,7.6vw,7rem)] font-medium leading-[0.85] tracking-[-0.06em] text-balance">
                 <motion.span
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -334,13 +336,15 @@ export default function Index() {
             ].map(([title, caption, classes], index) => (
               <div
                 key={title}
-                className={`flux-float flex min-h-[190px] flex-col justify-between rounded-[1rem] p-5 ${classes}`}
+                className={`flux-float flex min-h-[190px] flex-col justify-between rounded-[1rem] p-3 md:p-5 ${classes}`}
                 style={{ animationDelay: `${index * -1.2}s` }}
               >
-                <span className="font-display text-2xl sm:text-3xl font-semibold leading-none">
+                <span className="font-display text-xl md:text-2xl lg:text-3xl font-semibold leading-none">
                   {title}
                 </span>
-                <span className="text-xs uppercase tracking-[0.16em] opacity-75">{caption}</span>
+                <span className="text-[11px] tracking-wider sm:text-xs uppercase lg:tracking-[0.16em] opacity-75">
+                  {caption}
+                </span>
               </div>
             ))}
           </div>
@@ -387,7 +391,7 @@ export default function Index() {
           className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28"
           data-gsap-reveal
         >
-          <div className="mb-10 flex items-end justify-between">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-3">
             <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
               Core Capabilities
             </h2>
@@ -402,7 +406,7 @@ export default function Index() {
                 to={to}
                 className="group flex flex-col gap-3 py-6 px-2 -mx-2 rounded-xl transition-colors hover:bg-foreground/[0.03] sm:flex-row sm:items-baseline sm:justify-between"
               >
-                <div className="flex items-baseline gap-5">
+                <div className="flex items-baseline gap-3 sm:gap-5">
                   <span className="text-sm tabular-nums text-muted-foreground transition-colors group-hover:text-flux-orange">
                     {number}
                   </span>
@@ -450,7 +454,7 @@ export default function Index() {
 
         <LandingFaqSection />
 
-        <footer id="contact" className="p-2 pt-0 sm:p-3" data-gsap-reveal>
+        <footer id="contact" className="landing-footer p-2 pt-0 sm:p-3" data-gsap-reveal>
           <div className="w-full h-full">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-12 sm:gap-3">
               {/* Main CTA — big orange block */}
@@ -480,7 +484,7 @@ export default function Index() {
                       </button>
                       <MagneticLink
                         href="mailto:hello@samriddhi.app"
-                        className="font-display rounded-full border border-primary-foreground/40 px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-medium transition-colors hover:bg-primary-foreground/10"
+                        className="font-display max-w-full rounded-full border border-primary-foreground/40 px-4 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-medium transition-colors hover:bg-primary-foreground/10"
                       >
                         hello@samriddhi.app
                       </MagneticLink>
@@ -494,10 +498,10 @@ export default function Index() {
 
               {/* Sitemap — pink block */}
               <div
-                className="flux-float col-span-1 min-h-[160px] flex flex-col justify-between rounded-tr-xl rounded-bl-xl rounded-tl-[3rem] rounded-br-[3rem] bg-flux-pink p-5 sm:p-6 text-primary-foreground lg:col-span-2 lg:min-h-[200px]"
+                className="flux-float col-span-2 min-[440px]:col-span-1 min-h-[160px] flex flex-col justify-between rounded-tr-xl rounded-bl-xl rounded-tl-[3rem] rounded-br-[3rem] bg-flux-pink p-5 sm:p-6 text-primary-foreground lg:col-span-2 lg:min-h-[200px]"
                 style={{ animationDelay: "-0.5s" }}
               >
-                <span className="font-display text-4xl sm:text-7xl lg:text-8xl font-semibold leading-none">
+                <span className="font-display text-4xl sm:text-7xl lg:text-[clamp(3rem,5vw,6rem)] font-semibold leading-none">
                   Site
                 </span>
                 <div>
@@ -525,10 +529,10 @@ export default function Index() {
 
               {/* Community / Links — lime block */}
               <div
-                className="flux-float col-span-1 min-h-[160px] flex flex-col justify-between rounded-tl-xl rounded-br-xl rounded-tr-[3rem] rounded-bl-[3rem] bg-flux-lime p-5 sm:p-6 text-primary-foreground lg:col-span-3 lg:min-h-[200px]"
+                className="flux-float col-span-2 min-[440px]:col-span-1 min-h-[160px] flex flex-col justify-between rounded-tl-xl rounded-br-xl rounded-tr-[3rem] rounded-bl-[3rem] bg-flux-lime p-5 sm:p-6 text-primary-foreground lg:col-span-3 lg:min-h-[200px]"
                 style={{ animationDelay: "-1.5s" }}
               >
-                <span className="font-display text-4xl sm:text-7xl lg:text-8xl font-semibold leading-none">
+                <span className="font-display text-4xl sm:text-7xl lg:text-[clamp(3rem,5vw,6rem)] font-semibold leading-none">
                   Links
                 </span>
                 <div>
@@ -579,7 +583,7 @@ export default function Index() {
                 className="flux-float col-span-2 lg:col-span-5 min-h-[160px] flex flex-col justify-between rounded-[3rem] rounded-br-xl bg-flux-violet p-5 sm:p-6 text-primary-foreground lg:min-h-[200px]"
                 style={{ animationDelay: "-2.5s" }}
               >
-                <span className="font-display text-4xl sm:text-7xl lg:text-8xl font-semibold leading-none">
+                <span className="font-display text-4xl sm:text-7xl lg:text-[clamp(3rem,5vw,6rem)] font-semibold leading-none">
                   Help
                 </span>
                 <div>
@@ -645,7 +649,7 @@ export default function Index() {
                       onChange={(e) => setEmail(e.target.value)}
                       aria-label="Email address for newsletter"
                       placeholder="your@email.com"
-                      className="font-display flex-1 rounded-full border border-black/25 bg-white/85 px-5 py-3 text-sm text-black outline-none placeholder:text-black/55 focus:border-black transition-colors"
+                      className="font-display min-w-0 w-full sm:w-auto sm:flex-1 rounded-full border border-black/25 bg-white/85 px-5 py-3 text-sm text-black outline-none placeholder:text-black/55 focus:border-black transition-colors"
                     />
                     <button
                       type="submit"

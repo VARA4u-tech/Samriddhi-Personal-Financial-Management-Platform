@@ -70,7 +70,7 @@ export function LandingFaqSection() {
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
               to="/help-center"
-              className="group inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-card px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground hover:border-flux-orange/50 transition-colors"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/15 bg-card px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground hover:border-flux-orange/50 transition-colors"
             >
               Visit Help Center
               <ArrowUpRight className="size-4 text-flux-orange transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -79,7 +79,7 @@ export function LandingFaqSection() {
             <button
               type="button"
               onClick={openInstallGuide}
-              className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background px-4 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/10 bg-background px-4 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors cursor-pointer"
             >
               <AnimatedDownloadIcon size={14} className="text-flux-orange" />
               Install Guide

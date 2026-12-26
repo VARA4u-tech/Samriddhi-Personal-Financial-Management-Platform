@@ -65,14 +65,14 @@ export default function CategoriesPage() {
 
   return (
     <AppLayout title="Categories">
-      <div className="p-5 lg:p-8 max-w-4xl mx-auto pb-16">
-        <div className="flex items-center justify-between mb-6">
+      <div className="p-3 sm:p-5 lg:p-8 max-w-4xl mx-auto pb-16">
+        <div className="flex flex-wrap gap-2 items-center justify-between mb-6">
           <p className="text-sm text-white/40">
             {categories.length} categor{categories.length !== 1 ? "ies" : "y"}
           </p>
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
+            className="flex min-h-11 items-center gap-2 bg-flux-orange text-black font-semibold text-sm px-4 py-2 rounded-xl hover:bg-flux-orange/90 transition-colors"
           >
             <Plus size={16} /> New Category
           </button>
@@ -148,7 +148,7 @@ export default function CategoriesPage() {
                       onClick={() => setValue("icon", icon)}
                       aria-label={`Use ${icon} icon`}
                       aria-pressed={selectedIcon === icon}
-                      className={`size-9 rounded-xl flex items-center justify-center transition-all ${selectedIcon === icon ? "bg-flux-orange/20 text-flux-orange ring-2 ring-flux-orange/40" : "bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white"}`}
+                      className={`size-11 rounded-xl flex items-center justify-center transition-all ${selectedIcon === icon ? "bg-flux-orange/20 text-flux-orange ring-2 ring-flux-orange/40" : "bg-white/[0.05] text-white/60 hover:bg-white/[0.1] hover:text-white"}`}
                     >
                       <CategoryIcon icon={icon} size={17} />
                     </button>
@@ -165,7 +165,7 @@ export default function CategoriesPage() {
                       aria-pressed={selectedColor === color}
                       type="button"
                       onClick={() => setValue("color", color)}
-                      className={`size-8 rounded-full transition-all ${selectedColor === color ? "ring-2 ring-white/60 ring-offset-2 ring-offset-[#111] scale-110" : "hover:scale-105"}`}
+                      className={`size-11 rounded-full transition-all ${selectedColor === color ? "ring-2 ring-white/60 ring-offset-2 ring-offset-[#111] scale-110" : "hover:scale-105"}`}
                       style={{ background: color }}
                     />
                   ))}

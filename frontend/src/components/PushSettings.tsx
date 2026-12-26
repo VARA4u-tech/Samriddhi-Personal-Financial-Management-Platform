@@ -232,7 +232,7 @@ export function PushAnnouncement() {
 
   return (
     <Dialog open onOpenChange={(open) => !open && remindLater()}>
-      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-md gap-5 overflow-y-auto rounded-3xl border-white/10 bg-[#141312] p-6 text-center text-white shadow-2xl sm:rounded-3xl sm:p-8 motion-reduce:animate-none">
+      <DialogContent className="max-w-md gap-5 rounded-3xl border-white/10 bg-[#141312] p-6 text-center text-white shadow-2xl sm:rounded-3xl sm:p-8 motion-reduce:animate-none">
         <div
           aria-hidden="true"
           className="relative mx-auto grid size-24 place-items-center rounded-full border border-flux-orange/15 bg-flux-orange/5"

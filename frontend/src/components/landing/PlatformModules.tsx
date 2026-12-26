@@ -62,14 +62,14 @@ const MODULES: readonly ModuleItem[] = [
 function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
   if (variant === "dashboard") {
     return (
-      <div className="relative size-full p-6 sm:p-8 flex flex-col justify-center">
+      <div className="relative size-full p-3 sm:p-5 xl:p-8 flex flex-col justify-center">
         <div className="rounded-2xl border border-black/15 bg-black/15 backdrop-blur-sm p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="space-y-1.5">
-              <div className="h-2 w-16 rounded-full bg-black/30" />
-              <div className="h-4 w-28 rounded-full bg-black/75" />
+            <div className="min-w-0 space-y-1.5">
+              <div className="h-2 w-16 max-w-full rounded-full bg-black/30" />
+              <div className="h-4 w-28 max-w-full rounded-full bg-black/75" />
             </div>
-            <div className="rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-flux-orange">
+            <div className="ml-2 shrink-0 rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-flux-orange">
               +12.4%
             </div>
           </div>
@@ -89,7 +89,7 @@ function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
 
   if (variant === "transactions") {
     return (
-      <div className="relative size-full p-6 sm:p-7 flex flex-col justify-center gap-2.5">
+      <div className="relative size-full p-3 sm:p-5 xl:p-7 flex flex-col justify-center gap-2.5">
         {[
           { w: "w-24", badge: "⌘K", opacity: "bg-black/75" },
           { w: "w-32", badge: "Bill", opacity: "bg-black/60" },
@@ -99,11 +99,11 @@ function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
             key={idx}
             className="flex items-center justify-between rounded-xl border border-black/15 bg-black/15 px-3.5 py-2.5 backdrop-blur-sm"
           >
-            <div className="flex items-center gap-2.5">
-              <span className={`size-6 rounded-full ${row.opacity}`} />
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className={`size-6 shrink-0 rounded-full ${row.opacity}`} />
               <div className={`h-2.5 ${row.w} rounded-full bg-black/65`} />
             </div>
-            <span className="rounded-md bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-white">
+            <span className="ml-2 shrink-0 rounded-md bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-white">
               {row.badge}
             </span>
           </div>
@@ -114,7 +114,7 @@ function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
 
   if (variant === "offline") {
     return (
-      <div className="relative size-full p-6 sm:p-7 flex items-center justify-center">
+      <div className="relative size-full p-3 sm:p-5 xl:p-7 flex items-center justify-center">
         <div className="relative flex flex-col items-center gap-3 rounded-3xl border border-black/15 bg-black/15 px-6 py-5 backdrop-blur-sm text-black">
           <div className="flex items-center gap-3">
             <div className="size-11 rounded-2xl bg-black/80 text-flux-green flex items-center justify-center">
@@ -134,10 +134,10 @@ function ModuleArtwork({ variant }: { variant: ModuleItem["variant"] }) {
   }
 
   return (
-    <div className="relative size-full p-6 sm:p-8 flex items-center justify-center">
+    <div className="relative size-full p-3 sm:p-5 xl:p-8 flex items-center justify-center">
       <div className="grid grid-cols-2 gap-3 w-full items-center">
         <div className="rounded-2xl border border-black/15 bg-black/15 p-4 flex flex-col items-center justify-center gap-2 backdrop-blur-sm">
-          <div className="relative size-16 sm:size-20 flex items-center justify-center">
+          <div className="relative aspect-square w-full max-w-16 sm:max-w-20 flex items-center justify-center">
             <svg className="size-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
               <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(0,0,0,0.2)" strokeWidth="8" />
               <circle
@@ -188,7 +188,7 @@ function ModuleTile({ item, index }: { item: ModuleItem; index: number }) {
     <>
       <div
         data-tilt
-        className="flux-tilt relative aspect-[1.45] overflow-hidden rounded-[1.5rem] border border-foreground/10 bg-card transition-transform duration-700 group-hover:-translate-y-2"
+        className="flux-tilt relative w-full min-h-60 aspect-[1.45] overflow-hidden rounded-[1.5rem] border border-foreground/10 bg-card transition-transform duration-700 group-hover:-translate-y-2"
       >
         <motion.div
           className="pointer-events-none absolute -inset-px rounded-[1.5rem] opacity-0 transition duration-300 group-hover:opacity-100 z-10"
@@ -210,7 +210,7 @@ function ModuleTile({ item, index }: { item: ModuleItem; index: number }) {
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
         </div>
       </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="font-display text-xl font-medium tracking-tight">{item.name}</h3>
         <span className="text-sm text-muted-foreground">{item.subtitle}</span>
       </div>
@@ -219,7 +219,7 @@ function ModuleTile({ item, index }: { item: ModuleItem; index: number }) {
 
   return (
     <motion.div
-      className={`shrink-0 w-[85vw] sm:w-[45vw] md:w-auto snap-center ${item.className}`}
+      className={`shrink-0 w-[85%] sm:w-[45%] md:w-auto snap-center ${item.className}`}
       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 48 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
@@ -250,7 +250,7 @@ export function PlatformModules() {
       className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32"
       data-gsap-reveal
     >
-      <div className="mb-10 flex items-end justify-between">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
           Platform Modules
         </h2>
@@ -258,7 +258,7 @@ export function PlatformModules() {
           All-in-one Workspace
         </span>
       </div>
-      <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x md:snap-none snap-mandatory gap-5 pb-8 md:pb-0 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 md:grid-cols-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex md:grid overflow-x-auto overscroll-x-contain md:overflow-visible snap-x md:snap-none snap-mandatory gap-5 pb-8 md:pb-0 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 md:grid-cols-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {MODULES.map((item, index) => (
           <ModuleTile key={item.name} item={item} index={index} />
         ))}

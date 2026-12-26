@@ -146,7 +146,7 @@ export default function Profile() {
 
   return (
     <AppLayout title="Profile Settings">
-      <div className="p-5 lg:p-10 max-w-4xl mx-auto space-y-8">
+      <div className="p-3 sm:p-5 lg:p-10 max-w-4xl mx-auto space-y-8">
         <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-foreground/10 bg-card p-6 sm:p-8">
           <div className="min-w-0 flex-1 basis-64">
             <h2 className="font-display text-xl font-semibold">
@@ -188,7 +188,7 @@ export default function Profile() {
             </div>
             <div className="space-y-3 pt-4">
               <label className="text-sm font-medium text-muted-foreground ml-1">Avatar</label>
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-4 gap-2 sm:gap-3">
                 {AVATAR_OPTIONS.map((avatar, idx) => (
                   <button
                     key={idx}
@@ -334,7 +334,7 @@ export default function Profile() {
             These actions are irreversible. Please proceed with caution.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}

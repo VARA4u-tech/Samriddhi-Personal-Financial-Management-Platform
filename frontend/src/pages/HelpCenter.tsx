@@ -150,7 +150,7 @@ export default function HelpCenter() {
   }
 
   return (
-    <main className="help-center mx-auto min-h-dvh max-w-6xl px-5 pb-12 text-foreground selection:bg-flux-orange/30 sm:px-8 lg:pb-20">
+    <main className="help-center mx-auto page-height max-w-6xl px-5 pb-12 text-foreground selection:bg-flux-orange/30 sm:px-8 lg:pb-20">
       <nav
         aria-label="Help Center navigation"
         className="flex items-center justify-between gap-3 border-b border-white/10 py-5"
@@ -176,7 +176,7 @@ export default function HelpCenter() {
         </Link>
       </nav>
 
-      <header className="help-hero relative isolate grid grid-cols-[1.5fr_1fr] items-center gap-y-6 py-10 sm:grid-cols-[1.65fr_1fr] sm:gap-x-6 sm:py-12">
+      <header className="help-hero relative isolate grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-center gap-y-6 py-10 sm:grid-cols-[1.65fr_1fr] sm:gap-x-6 sm:py-12">
         <div className="self-end">
           <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.2em] text-flux-orange">
             <span className="h-px w-7 bg-current" />
@@ -214,7 +214,7 @@ export default function HelpCenter() {
               type="button"
               aria-label="Clear search"
               onClick={reset}
-              className="grid size-10 shrink-0 place-items-center rounded-full transition-colors hover:bg-black/10"
+              className="grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-black/10"
             >
               <X size={18} />
             </button>
@@ -238,7 +238,7 @@ export default function HelpCenter() {
                   setTopic(topic?.id === item.id ? null : item);
                   showAnswers();
                 }}
-                className={`help-topic group grid grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-3xl p-4 text-left text-black md:grid-cols-[1fr_auto] md:gap-y-6 md:p-6 ${item.color}`}
+                className={`help-topic group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 rounded-3xl p-4 text-left text-black md:grid-cols-[1fr_auto] md:gap-y-6 md:p-6 ${item.color}`}
               >
                 <item.icon
                   className="size-7 transition-transform duration-300 motion-safe:group-hover:-rotate-12 md:size-9"
