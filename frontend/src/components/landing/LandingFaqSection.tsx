@@ -43,29 +43,33 @@ const LANDING_FAQS = [
   },
 ] as const;
 
-export function LandingFaqSection() {
+export function LandingFaqSection({ compact }: { compact: boolean }) {
   return (
     <section
       id="faq"
-      className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 border-t border-foreground/10"
-      data-gsap-reveal
+      className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-24 border-t border-foreground/10"
+      data-reveal
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-10 lg:gap-12 items-start">
         {/* Left Intro */}
         <div className="lg:col-span-5 space-y-5">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-flux-orange">
-            <span className="size-1.5 rounded-full bg-flux-orange" />
-            Common Questions
-          </p>
+          {!compact && (
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-flux-orange">
+              <span className="size-1.5 rounded-full bg-flux-orange" />
+              Common Questions
+            </p>
+          )}
 
           <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
-            Everything you need to know
+            {compact ? "Common questions" : "Everything you need to know"}
           </h2>
 
-          <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-md">
-            Clear answers about browser-only privacy, offline PWA installation, and exporting
-            backups of your personal records.
-          </p>
+          {!compact && (
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-md">
+              Clear answers about browser-only privacy, offline PWA installation, and exporting
+              backups of your personal records.
+            </p>
+          )}
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
@@ -76,14 +80,16 @@ export function LandingFaqSection() {
               <ArrowUpRight className="size-4 text-flux-orange transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
 
-            <button
-              type="button"
-              onClick={openInstallGuide}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/10 bg-background px-4 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors cursor-pointer"
-            >
-              <AnimatedDownloadIcon size={14} className="text-flux-orange" />
-              Install Guide
-            </button>
+            {!compact && (
+              <button
+                type="button"
+                onClick={openInstallGuide}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground/10 bg-background px-4 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors cursor-pointer"
+              >
+                <AnimatedDownloadIcon size={14} className="text-flux-orange" />
+                Install Guide
+              </button>
+            )}
           </div>
         </div>
 
@@ -97,7 +103,7 @@ export function LandingFaqSection() {
           >
             {LANDING_FAQS.map((faq) => (
               <AccordionItem key={faq.id} value={faq.id} className="border-b-0 py-1">
-                <AccordionTrigger className="py-5 text-base sm:text-lg font-display font-medium text-foreground hover:no-underline hover:text-flux-orange transition-colors [&[data-state=open]]:text-flux-orange">
+                <AccordionTrigger className="py-4 md:py-5 text-base sm:text-lg font-display font-medium text-foreground hover:no-underline hover:text-flux-orange transition-colors [&[data-state=open]]:text-flux-orange">
                   <span className="pr-4">{faq.question}</span>
                 </AccordionTrigger>
                 <AccordionContent className="text-sm leading-relaxed text-muted-foreground pb-5">
@@ -106,7 +112,7 @@ export function LandingFaqSection() {
                     <button
                       type="button"
                       onClick={openInstallGuide}
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-flux-orange hover:underline cursor-pointer"
+                      className="mt-3 min-h-11 inline-flex items-center gap-1.5 text-xs font-semibold text-flux-orange hover:underline cursor-pointer"
                     >
                       <AnimatedDownloadIcon size={13} /> Open Install Guide
                     </button>

@@ -17,7 +17,6 @@ export default defineConfig({
         "pwa-512x512.png",
         "pwa-maskable-512x512.png",
         "logo-footer.png",
-        "menu-logo.png",
         "robots.txt",
       ],
       manifest: {

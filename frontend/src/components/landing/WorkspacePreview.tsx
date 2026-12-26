@@ -20,6 +20,7 @@ import {
 type PreviewTabId = "overview" | "budgets" | "reports";
 
 interface WorkspacePreviewProps {
+  compact: boolean;
   onGetStarted: () => void;
   ctaLabel: string;
 }
@@ -27,11 +28,12 @@ interface WorkspacePreviewProps {
 const PREVIEW_TABS: readonly {
   id: PreviewTabId;
   label: string;
+  shortLabel: string;
   icon: AnimatedIconComponent;
 }[] = [
-  { id: "overview", label: "Overview", icon: AnimatedDashboardIcon },
-  { id: "budgets", label: "Budgets & Goals", icon: AnimatedBudgetsIcon },
-  { id: "reports", label: "Reports & Backup", icon: AnimatedReportsIcon },
+  { id: "overview", label: "Overview", shortLabel: "Overview", icon: AnimatedDashboardIcon },
+  { id: "budgets", label: "Budgets & Goals", shortLabel: "Budgets", icon: AnimatedBudgetsIcon },
+  { id: "reports", label: "Reports & Backup", shortLabel: "Reports", icon: AnimatedReportsIcon },
 ];
 
 const SAMPLE_TRANSACTIONS = [
@@ -84,7 +86,7 @@ const SAMPLE_CATEGORY_BREAKDOWN = [
   { name: "Transport", pct: 14, amount: "₹5,390", color: "#38bdf8" },
 ] as const;
 
-export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewProps) {
+export function WorkspacePreview({ compact, onGetStarted, ctaLabel }: WorkspacePreviewProps) {
   const [activeTab, setActiveTab] = useState<PreviewTabId>("overview");
   const prefersReducedMotion = useReducedMotion();
   const tabLayoutId = useId();
@@ -118,77 +120,93 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
 
   const springTransition = prefersReducedMotion
     ? { duration: 0.01 }
-    : { type: "spring" as const, bounce: 0.22, duration: 0.38 };
+    : compact
+      ? { duration: 0.16 }
+      : { type: "spring" as const, bounce: 0.22, duration: 0.38 };
 
   return (
     <section
       id="preview"
-      className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24"
-      data-gsap-reveal
+      className={compact ? "mx-auto max-w-xl px-4 py-8" : "mx-auto max-w-7xl px-8 py-24"}
+      data-reveal
     >
-      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-flux-orange">
-            <span className="size-1.5 rounded-full bg-flux-orange" />
-            Inside Samriddhi
-          </p>
-          <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
-            See your workspace before you start
+      {compact ? (
+        <div className="mb-4 px-1">
+          <h2 className="font-display text-3xl font-medium tracking-tight">
+            Explore the dashboard
           </h2>
+          <p className="mt-2 text-sm text-muted-foreground">Try the tabs with sample data.</p>
         </div>
-        <p className="max-w-sm text-sm text-muted-foreground">
-          Switch tabs below to preview the real dashboard, budget rings, analytics, and Excel
-          exports using sample data.
-        </p>
-      </div>
-
-      <div className="relative rounded-[2rem] border border-foreground/15 bg-card/90 p-3 sm:p-5 shadow-[0_30px_90px_rgba(0,0,0,0.45)] overflow-hidden">
-        {/* Ambient corner glow */}
-        <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-flux-orange/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-flux-violet/10 blur-3xl" />
-
-        {/* Mock Window Top Bar */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-foreground/10 pb-4 mb-5">
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
-              <span className="size-2.5 rounded-full bg-flux-pink/70" />
-              <span className="size-2.5 rounded-full bg-flux-orange/70" />
-              <span className="size-2.5 rounded-full bg-flux-green/70" />
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/70 px-3 py-1.5 text-xs text-muted-foreground">
-              <AnimatedSearchIcon size={13} className="text-flux-orange" />
-              <span>Search transactions...</span>
-              <span className="hidden sm:inline rounded bg-foreground/10 px-1.5 py-0.5 text-[10px] font-semibold text-foreground/70">
-                ⌘K
-              </span>
-            </div>
+      ) : (
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-flux-orange">
+              <span className="size-1.5 rounded-full bg-flux-orange" />
+              Inside Samriddhi
+            </p>
+            <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
+              See your workspace before you start
+            </h2>
           </div>
-
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-flux-green/30 bg-flux-green/10 px-2.5 py-1 text-[11px] font-medium text-flux-green">
-              <AnimatedWifiOffIcon size={11} />
-              Offline Ready
-            </span>
-            <span className="rounded-full border border-foreground/10 bg-background/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
-              Sample Preview
-            </span>
-          </div>
+          <p className="max-w-sm text-sm text-muted-foreground">
+            Switch tabs below to preview the real dashboard, budget rings, analytics, and Excel
+            exports using sample data.
+          </p>
         </div>
+      )}
 
+      <div className="relative rounded-[2rem] border border-foreground/15 bg-card/90 p-3 md:p-5 md:shadow-[0_30px_90px_rgba(0,0,0,0.45)] overflow-hidden">
+        {!compact && (
+          <>
+            {/* Ambient corner glow */}
+            <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-flux-orange/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-flux-violet/10 blur-3xl" />
+
+            {/* Mock Window Top Bar */}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-foreground/10 pb-4 mb-5">
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
+                  <span className="size-2.5 rounded-full bg-flux-pink/70" />
+                  <span className="size-2.5 rounded-full bg-flux-orange/70" />
+                  <span className="size-2.5 rounded-full bg-flux-green/70" />
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/70 px-3 py-1.5 text-xs text-muted-foreground">
+                  <AnimatedSearchIcon size={13} className="text-flux-orange" />
+                  <span>Search transactions...</span>
+                  <span className="hidden sm:inline rounded bg-foreground/10 px-1.5 py-0.5 text-[10px] font-semibold text-foreground/70">
+                    ⌘K
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-flux-green/30 bg-flux-green/10 px-2.5 py-1 text-[11px] font-medium text-flux-green">
+                  <AnimatedWifiOffIcon size={11} />
+                  Offline Ready
+                </span>
+                <span className="rounded-full border border-foreground/10 bg-background/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                  Sample Preview
+                </span>
+              </div>
+            </div>
+          </>
+        )}
         {/* Interactive Tab Switcher */}
-        <div className="relative z-10 mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative z-10 mb-3 md:mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label="Preview workspace sections"
             className="inline-grid grid-cols-3 gap-1 rounded-2xl border border-foreground/10 bg-background/80 p-1 w-full sm:w-auto"
           >
-            {PREVIEW_TABS.map(({ id, label, icon: Icon }, index) => {
+            {PREVIEW_TABS.map(({ id, label, shortLabel, icon: Icon }, index) => {
               const active = activeTab === id;
               return (
                 <motion.button
                   key={id}
                   type="button"
                   role="tab"
+                  id={tabLayoutId + "-" + id}
+                  aria-controls={tabLayoutId + "-panel"}
                   aria-selected={active}
                   ref={(button) => {
                     tabRefs.current[index] = button;
@@ -208,11 +226,13 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                       className="absolute inset-0 rounded-xl bg-foreground/10 border border-foreground/15"
                     />
                   )}
-                  <Icon
-                    size={14}
-                    className={`relative z-10 shrink-0 ${active ? "text-flux-orange" : ""}`}
-                  />
-                  <span className="relative z-10 text-balance">{label}</span>
+                  {!compact && (
+                    <Icon
+                      size={14}
+                      className={`relative z-10 shrink-0 ${active ? "text-flux-orange" : ""}`}
+                    />
+                  )}
+                  <span className="relative z-10 text-balance">{compact ? shortLabel : label}</span>
                 </motion.button>
               );
             })}
@@ -225,8 +245,14 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
         </div>
 
         {/* Preview Stage */}
-        <div className="relative z-10 rounded-2xl border border-foreground/10 bg-background/80 p-4 sm:p-6 min-h-[340px]">
-          <AnimatePresence mode="wait">
+        <div
+          id={tabLayoutId + "-panel"}
+          role="tabpanel"
+          aria-labelledby={tabLayoutId + "-" + activeTab}
+          tabIndex={0}
+          className="relative z-10 rounded-2xl border border-foreground/10 bg-background/80 p-2.5 md:p-6 min-h-[340px]"
+        >
+          <AnimatePresence mode="wait" initial={false}>
             {activeTab === "overview" && (
               <motion.div
                 key="tab-overview"
@@ -234,10 +260,10 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
                 transition={springTransition}
-                className="space-y-5"
+                className="space-y-3 md:space-y-5"
               >
                 {/* KPI Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3.5">
                   {[
                     {
                       label: "Total Balance",
@@ -263,25 +289,25 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                   ].map(({ label, value, note, icon: Icon, accent }) => (
                     <div
                       key={label}
-                      className={`rounded-2xl border border-foreground/10 bg-gradient-to-br ${accent.split(" ").slice(0, 2).join(" ")} p-4`}
+                      className={`first:col-span-2 md:first:col-span-1 rounded-2xl border border-foreground/10 bg-gradient-to-br ${accent.split(" ").slice(0, 2).join(" ")} p-2.5 min-[375px]:p-3 md:p-4`}
                     >
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                          {label}
+                        <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                          {compact ? label.replace("Monthly ", "") : label}
                         </span>
-                        <Icon size={16} className={accent.split(" ")[2]} />
+                        {!compact && <Icon size={16} className={accent.split(" ")[2]} />}
                       </div>
-                      <p className="font-display text-xl lg:text-2xl font-bold text-foreground tabular-nums">
+                      <p className="font-display text-lg md:text-xl lg:text-2xl font-bold text-foreground tabular-nums">
                         {value}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-1">{note}</p>
+                      {!compact && <p className="text-xs text-muted-foreground mt-1">{note}</p>}
                     </div>
                   ))}
                 </div>
 
                 {/* Chart + Recent Transactions */}
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-                  <div className="lg:col-span-3 rounded-2xl border border-foreground/10 bg-card/70 p-4">
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 md:gap-4">
+                  <div className="lg:col-span-3 rounded-2xl border border-foreground/10 bg-card/70 p-3 md:p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className="font-display text-sm font-semibold">
                         Cash Flow · Last 6 Months
@@ -297,7 +323,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                     </div>
                     <svg
                       viewBox="0 0 360 110"
-                      className="w-full h-32 overflow-visible"
+                      className="w-full h-auto md:h-32 overflow-visible"
                       role="img"
                       aria-label="Sample 6-month income vs expense cash flow chart"
                     >
@@ -342,10 +368,13 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                     </div>
                   </div>
 
-                  <div className="lg:col-span-2 rounded-2xl border border-foreground/10 bg-card/70 p-4 space-y-2.5">
-                    <span className="font-display text-sm font-semibold block mb-1">
+                  <details
+                    open={!compact}
+                    className="lg:col-span-2 rounded-2xl border border-foreground/10 bg-card/70 px-3 md:px-4 md:py-4 space-y-2.5 open:pb-3"
+                  >
+                    <summary className="font-display text-sm font-semibold cursor-pointer py-3 md:py-0">
                       Recent Activity
-                    </span>
+                    </summary>
                     {SAMPLE_TRANSACTIONS.map((tx) => (
                       <div
                         key={tx.id}
@@ -376,7 +405,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                         </span>
                       </div>
                     ))}
-                  </div>
+                  </details>
                 </div>
               </motion.div>
             )}
@@ -497,7 +526,7 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
                   <div className="space-y-3 pt-1">
                     {SAMPLE_CATEGORY_BREAKDOWN.map((cat) => (
                       <div key={cat.name}>
-                        <div className="flex items-center justify-between text-xs mb-1">
+                        <div className="flex flex-wrap items-center justify-between gap-x-1 text-xs mb-1">
                           <span className="text-foreground font-medium">{cat.name}</span>
                           <span className="text-muted-foreground tabular-nums">
                             {cat.amount} ({cat.pct}%)
@@ -547,13 +576,13 @@ export function WorkspacePreview({ onGetStarted, ctaLabel }: WorkspacePreviewPro
 
         {/* Bottom CTA Strip */}
         <div className="relative z-10 mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-          <p className="text-xs text-muted-foreground">
+          <p className="hidden md:block text-xs text-muted-foreground">
             No bank sync required · Start with your own numbers in seconds.
           </p>
           <button
             type="button"
             onClick={onGetStarted}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-flux-orange px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer self-start sm:self-auto"
+            className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-flux-orange px-5 py-2.5 text-sm font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer self-start sm:self-auto"
           >
             {ctaLabel}
             <ArrowUpRight size={15} />

@@ -245,11 +245,7 @@ function ModuleTile({ item, index }: { item: ModuleItem; index: number }) {
 
 export function PlatformModules() {
   return (
-    <section
-      id="features"
-      className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32"
-      data-gsap-reveal
-    >
+    <section id="features" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
           Platform Modules
