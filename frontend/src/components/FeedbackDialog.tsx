@@ -276,7 +276,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
           </div>
 
           {/* Optional quick mood selector */}
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-medium text-muted-foreground">
               Experience <span className="opacity-70">(optional)</span>
             </span>
@@ -293,7 +293,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                     whileHover={prefersReducedMotion ? {} : { scale: 1.08 }}
                     whileTap={prefersReducedMotion ? {} : { scale: 0.92 }}
                     onClick={() => setSentiment(active ? undefined : item.id)}
-                    className={`size-9 rounded-xl border text-base flex items-center justify-center transition-colors cursor-pointer ${
+                    className={`size-11 rounded-xl border text-base flex items-center justify-center transition-colors cursor-pointer ${
                       active
                         ? "border-flux-orange/60 bg-flux-orange/15 shadow-[0_0_12px_rgba(255,123,0,0.2)]"
                         : "border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08]"
@@ -438,7 +438,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
   if (isMobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="rounded-t-[1.75rem] border-white/10 bg-[#111111] text-white max-h-[90dvh] z-[120]">
+        <DrawerContent className="rounded-t-[1.75rem] border-white/10 bg-[#111111] text-white z-[120]">
           <div className="overflow-y-auto px-5 pb-6 pt-1 scrollbar-hide">
             <DrawerHeader className="px-0 pt-2 pb-4 text-left flex flex-row items-start justify-between gap-4">
               <div>
@@ -453,7 +453,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                 <button
                   type="button"
                   aria-label="Close feedback drawer"
-                  className="size-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-muted-foreground hover:text-white transition-colors shrink-0"
+                  className="size-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-muted-foreground hover:text-white transition-colors shrink-0"
                 >
                   <X size={15} />
                 </button>
