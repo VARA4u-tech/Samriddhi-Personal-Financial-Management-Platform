@@ -70,6 +70,13 @@
 }
 
 :root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --screen-height: 100vh;
+  --page-height: calc(var(--screen-height) - var(--safe-top) - var(--safe-bottom));
+  --safe-width: calc(100% - var(--safe-left) - var(--safe-right));
   --radius: 0.25rem;
   --background: oklch(0.08 0.006 70);
   --foreground: oklch(0.96 0.025 90);
@@ -148,6 +155,18 @@
   --sidebar-ring: oklch(0.72 0.19 45);
 }
 
+@supports (height: 100svh) {
+  :root {
+    --screen-height: 100svh;
+  }
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --screen-height: 100dvh;
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -158,15 +177,34 @@
     color: var(--color-foreground);
     font-family: var(--font-body);
     letter-spacing: 0;
-    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   html {
     scroll-behavior: auto;
+    scroll-padding-block: var(--safe-top) var(--safe-bottom);
+  }
+
+  #root {
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    overflow-wrap: anywhere;
+  }
+
+  :where(input, textarea, select, fieldset) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :where(input, textarea, select) {
+    scroll-margin-block: 1rem;
   }
 }
 
 @layer utilities {
+  .page-height {
+    min-height: var(--page-height);
+  }
   .font-display {
     font-family: var(--font-display);
   }
@@ -185,6 +223,8 @@
   }
   .form-input {
     width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 0.75rem;
@@ -215,6 +255,126 @@
     background-size:
       100% 25%,
       25% 100%;
+  }
+}
+
+/* Keep the focused field legible without disabling user zoom on iOS. */
+@media (pointer: coarse), (max-width: 48rem) {
+  :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    font-size: max(1rem, 16px);
+    min-height: 2.75rem;
+  }
+
+  :where(
+    [role="menuitem"],
+    [role="dialog"] button:not([role="checkbox"], [role="switch"], .rdp-day_button)
+  ) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Portals and fixed elements sit outside the padded page flow. */
+.viewport-dialog {
+  --room: calc(var(--visible-height, var(--screen-height)) - var(--safe-top) - var(--safe-bottom));
+  --dialog-height: min(90vh, var(--room) - 1.5rem);
+  width: calc(var(--safe-width) - 2rem);
+  max-height: var(--dialog-height);
+  left: calc(var(--safe-left) + var(--safe-width) / 2);
+  top: calc(var(--visible-top, 0px) + var(--safe-top) + var(--room) / 2);
+  translate: -50% -50%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 1rem;
+}
+
+.viewport-drawer {
+  max-height: calc(var(--screen-height) - var(--safe-top) - 1rem);
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+  overflow-wrap: anywhere;
+}
+
+.viewport-drawer > .overflow-y-auto {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 30rem) {
+  .viewport-dialog:not(.search-dialog) {
+    padding: 1rem;
+  }
+}
+
+.landing-dock {
+  left: var(--safe-left);
+  right: var(--safe-right);
+  bottom: calc(var(--safe-bottom) + 1.5rem);
+}
+
+.landing-menu {
+  top: calc(var(--safe-top) + 1rem);
+  right: calc(var(--safe-right) + 1rem);
+  width: min(26.25rem, var(--safe-width) - 2rem);
+  height: calc(var(--page-height) - 2rem);
+}
+
+@media (pointer: coarse), (max-width: 48rem) {
+  .landing-footer :is(ul a, a[href^="/"]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+.tour-slot {
+  inset: calc(var(--safe-top) + 1rem) calc(var(--safe-right) + 1rem) calc(var(--safe-bottom) + 1rem)
+    calc(var(--safe-left) + 1rem);
+}
+
+/* Keep the dashboard to one scroll region, including with mobile browser bars open. */
+.workspace-shell {
+  height: var(--page-height);
+  --dock-clearance: 6rem;
+  --action-clearance: 10.5rem;
+}
+
+.workspace-scroll {
+  padding-bottom: var(--action-clearance);
+  scroll-padding-bottom: var(--action-clearance);
+}
+
+.workspace-dock {
+  bottom: calc(var(--safe-bottom) + 0.75rem);
+  left: calc(var(--safe-left) + 0.75rem);
+  right: calc(var(--safe-right) + 0.75rem);
+}
+
+.workspace-add {
+  bottom: calc(var(--safe-bottom) + var(--dock-clearance));
+  right: calc(var(--safe-right) + 1rem);
+}
+
+/* In landscape, put the add button beside the dock to leave room for rows. */
+@media (min-width: 32rem) and (max-height: 30rem) and (width < 64rem) {
+  .workspace-shell {
+    --dock-clearance: 1.25rem;
+    --action-clearance: 6rem;
+  }
+
+  .workspace-dock {
+    right: calc(var(--safe-right) + 5.5rem);
+    max-width: 25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .workspace-shell {
+    --dock-clearance: 2.5rem;
+    --action-clearance: 6.5rem;
+  }
+
+  .workspace-add {
+    right: calc(var(--safe-right) + 2.5rem);
   }
 }
 
@@ -253,9 +413,6 @@
     width 220ms ease,
     height 220ms ease;
   will-change: transform;
-}
-[data-tilt] {
-  touch-action: pan-y;
 }
 @media (pointer: fine) {
   [data-tilt]:hover {
