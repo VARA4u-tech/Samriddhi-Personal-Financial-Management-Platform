@@ -108,7 +108,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex overflow-hidden relative selection:bg-flux-orange/30">
+    <div className="workspace-shell bg-background text-foreground flex overflow-hidden relative selection:bg-flux-orange/30">
       <GlobalSearch open={searchOpen} setOpen={setSearchOpen} />
       <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
       <AboutOpenSourceDialog open={aboutOpen} onOpenChange={setAboutOpen} />
@@ -128,8 +128,8 @@ export function AppLayout({ children, title }: AppLayoutProps) {
       </div>
 
       {/* Desktop segmented sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-72 flex-col lg:static lg:flex lg:w-[320px] lg:bg-transparent lg:p-6 lg:border-none">
-        <div className="relative h-full flex flex-col lg:gap-4 z-10">
+      <aside className="hidden lg:flex w-[320px] shrink-0 flex-col overflow-y-auto p-6">
+        <div className="relative min-h-full flex flex-col lg:gap-4 z-10">
           <div className="shrink-0 px-5 py-4">
             <Link to="/" className="flex items-center gap-3">
               <div className="relative size-12 flex items-center justify-center shrink-0">
@@ -143,7 +143,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
 
           <nav
             aria-label="Main navigation"
-            className="flex-1 space-y-1 overflow-y-auto rounded-2xl border border-border bg-card p-3"
+            className="min-h-32 flex-1 space-y-1 overflow-y-auto rounded-2xl border border-border bg-card p-3"
           >
             {navItems.map(({ to, icon: Icon, label }) => {
               const active = location.pathname === to;
@@ -188,7 +188,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 type="button"
                 onClick={dismissBanner}
                 aria-label="Snooze install prompt for 7 days"
-                className="absolute top-2.5 right-2.5 size-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="absolute top-0 right-0 size-11 rounded-full flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X size={13} />
               </button>
@@ -204,7 +204,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 <button
                   type="button"
                   onClick={() => void handleInstallClick()}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-flux-orange px-3 py-2 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
+                  className="flex-1 min-h-11 flex items-center justify-center gap-1.5 rounded-xl bg-flux-orange px-3 py-2 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
                 >
                   <AnimatedDownloadIcon size={13} /> {canInstall ? "Install App" : "How to Install"}
                 </button>
@@ -212,7 +212,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                   <button
                     type="button"
                     onClick={openInstallGuide}
-                    className="rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 text-[11px] font-medium text-white/80 hover:bg-white/[0.1] hover:text-white transition-colors cursor-pointer"
+                    className="min-h-11 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 text-[11px] font-medium text-white/80 hover:bg-white/[0.1] hover:text-white transition-colors cursor-pointer"
                   >
                     Guide
                   </button>
@@ -290,11 +290,11 @@ export function AppLayout({ children, title }: AppLayoutProps) {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 flex flex-col h-dvh overflow-hidden min-w-0 relative z-10">
+      <main className="flex-1 flex flex-col min-h-0 overflow-hidden min-w-0 relative z-10">
         {/* Top header */}
-        <header className="min-h-16 lg:min-h-20 flex-shrink-0 flex items-center justify-between gap-2 px-3 py-2 sm:px-5 lg:px-10 z-10 relative">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-            <Link to="/" className="lg:hidden flex shrink-0 items-center justify-center sm:mr-2">
+        <header className="min-h-16 lg:min-h-20 shrink-0 flex items-center justify-between gap-1 px-2 py-2 sm:gap-2 sm:px-5 lg:px-8 z-10 relative">
+          <div className="relative flex min-w-0 items-center gap-1 sm:gap-3">
+            <Link to="/" className="lg:hidden flex size-11 shrink-0 items-center justify-center">
               <div className="relative size-10 flex items-center justify-center shrink-0">
                 <img src="/logo.png" alt="Samriddhi" className="w-full h-full object-contain" />
               </div>
@@ -305,26 +305,26 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             {!isOnline && (
               <span
                 role="status"
-                className="inline-flex items-center gap-1.5 rounded-full border border-flux-orange/30 bg-flux-orange/15 px-2.5 py-1 text-[11px] font-medium text-flux-orange shrink-0"
+                className="max-sm:absolute max-sm:bottom-0 max-sm:left-0 inline-flex items-center gap-1.5 rounded-full border border-flux-orange/30 bg-background p-1 sm:bg-flux-orange/15 sm:px-2.5 text-[11px] font-medium text-flux-orange shrink-0"
               >
                 <WifiOff size={12} />
-                <span className="hidden sm:inline">Offline</span>
+                <span className="sr-only sm:not-sr-only">Offline</span>
               </span>
             )}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 lg:gap-5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-5">
             {/* Command Search Mockup */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden sm:flex items-center gap-2 px-3 py-2 lg:px-4 lg:py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-white/40 hover:bg-white/[0.08] hover:text-white transition-all group backdrop-blur-md"
+              className="hidden min-h-11 sm:flex items-center gap-2 px-3 py-2 lg:px-4 lg:py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-white/40 hover:bg-white/[0.08] hover:text-white transition-all group backdrop-blur-md"
             >
               <AnimatedSearchIcon
                 size={16}
                 className="group-hover:text-flux-orange transition-colors"
               />
               <span className="text-[13px] font-medium hidden sm:block">Search anything...</span>
-              <div className="hidden lg:flex items-center gap-0.5 ml-6 text-[10px] font-bold text-white/30 bg-white/5 px-2 py-0.5 rounded-md shadow-inner border border-white/5">
+              <div className="hidden xl:flex items-center gap-0.5 ml-6 text-[10px] font-bold text-white/30 bg-white/5 px-2 py-0.5 rounded-md shadow-inner border border-white/5">
                 <span>⌘</span>
                 <span>K</span>
               </div>
@@ -332,7 +332,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search transactions"
-              className="sm:hidden size-9 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white transition-colors backdrop-blur-md"
+              className="sm:hidden size-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] text-white/60 hover:text-white transition-colors backdrop-blur-md"
             >
               <AnimatedSearchIcon size={16} />
             </button>
@@ -341,7 +341,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               type="button"
               onClick={() => setFeedbackOpen(true)}
               aria-label="Send feedback"
-              className="size-9 md:w-auto lg:h-11 md:px-3.5 flex items-center justify-center gap-2 rounded-full bg-white/[0.03] border border-white/[0.08] text-white/70 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md group cursor-pointer"
+              className="hidden sm:flex size-11 md:w-auto md:px-3.5 items-center justify-center gap-2 rounded-full bg-white/[0.03] border border-white/[0.08] text-white/70 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md group cursor-pointer"
             >
               <AnimatedFeedbackIcon
                 size={16}
@@ -359,7 +359,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                   <button
                     data-tour="tour-profile"
                     aria-label="Open profile menu"
-                    className="size-9 rounded-full bg-gradient-to-tr from-flux-violet to-flux-pink flex items-center justify-center text-xs font-bold text-white shadow-inner flex-shrink-0 outline-none overflow-hidden"
+                    className="size-11 rounded-full bg-gradient-to-tr from-flux-violet to-flux-pink flex items-center justify-center text-xs font-bold text-white shadow-inner flex-shrink-0 outline-none overflow-hidden"
                   >
                     {profile.avatar ? (
                       <img
@@ -411,18 +411,18 @@ export function AppLayout({ children, title }: AppLayoutProps) {
         </header>
 
         {/* Scrollable page content */}
-        <div className="flex-1 overflow-y-auto scrollbar-hide pb-[calc(9rem+env(safe-area-inset-bottom))] lg:pb-10 relative">
+        <div className="workspace-scroll min-h-0 flex-1 overflow-y-auto overscroll-y-contain scrollbar-hide relative">
           {!isInstalled && !bannerDismissed && (
-            <div className="lg:hidden px-4 pt-1 pb-2">
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-flux-orange/25 bg-[#181412]/95 px-3.5 py-2.5 shadow-md">
+            <div className="lg:hidden px-2 sm:px-4 pt-1 pb-2">
+              <div className="flex items-center justify-between gap-1 rounded-2xl border border-flux-orange/25 bg-[#181412]/95 px-2 sm:px-3.5 py-2 shadow-md">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <img
                     src="/pwa-192x192.png"
                     alt="Samriddhi"
-                    className="size-8 rounded-lg border border-white/10 bg-[#141210] p-0.5 shrink-0"
+                    className="max-[360px]:hidden size-8 rounded-lg border border-white/10 bg-[#141210] p-0.5 shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white truncate">Get Samriddhi App</p>
+                    <p className="text-xs font-semibold text-white">Get Samriddhi App</p>
                     <p className="text-[11px] text-muted-foreground truncate">
                       Install for fast offline access
                     </p>
@@ -432,7 +432,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                   <button
                     type="button"
                     onClick={() => void handleInstallClick()}
-                    className="rounded-xl bg-flux-orange px-3 py-1.5 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
+                    className="min-h-11 rounded-xl bg-flux-orange px-3 py-1.5 text-xs font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
                   >
                     Install
                   </button>
@@ -440,7 +440,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                     type="button"
                     onClick={dismissBanner}
                     aria-label="Snooze install banner for 7 days"
-                    className="size-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="size-11 rounded-full flex items-center justify-center text-muted-foreground hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     <X size={14} />
                   </button>
@@ -468,7 +468,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             aria-label="Add transaction"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="fixed z-50 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] right-4 flex size-14 items-center justify-center rounded-full bg-flux-orange text-black shadow-[0_4px_20px_rgba(255,123,0,0.4)] transition-shadow hover:shadow-[0_4px_30px_rgba(255,123,0,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:bottom-10 lg:right-10"
+            className="workspace-add fixed z-40 flex size-14 items-center justify-center rounded-full bg-flux-orange text-black shadow-[0_4px_20px_rgba(255,123,0,0.4)] transition-shadow hover:shadow-[0_4px_30px_rgba(255,123,0,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <Plus size={24} strokeWidth={2.5} />
           </motion.button>
@@ -476,7 +476,10 @@ export function AppLayout({ children, title }: AppLayoutProps) {
       </main>
 
       {/* Mobile Bottom Navbar (Floating Dock Style) Optimized for Performance */}
-      <nav className="fixed bottom-3 left-3 right-3 md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-[400px] z-40 overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#050505]/90 pb-[env(safe-area-inset-bottom)] shadow-xl backdrop-blur-lg will-change-transform transform-gpu lg:hidden">
+      <nav
+        aria-label="Mobile navigation"
+        className="workspace-dock fixed mx-auto md:max-w-[400px] z-40 overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#050505]/90 shadow-xl backdrop-blur-lg will-change-transform transform-gpu lg:hidden"
+      >
         <div className="flex items-center justify-around px-1 py-1.5 relative">
           {bottomNavItems.map(({ to, icon: Icon, label }) => {
             const active = location.pathname === to;
@@ -488,7 +491,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 aria-label={label}
                 aria-current={active ? "page" : undefined}
                 data-tour={tourId}
-                className="relative z-10 flex-1 flex flex-col items-center justify-center gap-1 h-14"
+                className="relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-1 h-14"
               >
                 {active && (
                   <motion.div
@@ -509,7 +512,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                     }`}
                   />
                   {!active && (
-                    <span className="text-[9px] font-medium tracking-tight text-white/40">
+                    <span className="text-[9px] min-[375px]:text-[10px] font-medium tracking-tight text-white/70">
                       {label}
                     </span>
                   )}
@@ -521,14 +524,19 @@ export function AppLayout({ children, title }: AppLayoutProps) {
           {/* More Menu Trigger */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="relative z-10 flex-1 flex flex-col items-center justify-center gap-1 h-14 text-white/40 hover:text-white/80 outline-none">
+              <button
+                data-tour="tour-savings"
+                className="relative z-10 flex-1 min-w-0 flex flex-col items-center justify-center gap-1 h-14 text-white/70 hover:text-white/80 outline-none"
+              >
                 <motion.div
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="relative z-10 flex flex-col items-center gap-1 w-full h-full justify-center will-change-transform"
                 >
                   <MoreHorizontal size={22} strokeWidth={2} />
-                  <span className="text-[9px] font-medium tracking-tight">More</span>
+                  <span className="text-[9px] min-[375px]:text-[10px] font-medium tracking-tight">
+                    More
+                  </span>
                 </motion.div>
               </button>
             </DropdownMenuTrigger>
