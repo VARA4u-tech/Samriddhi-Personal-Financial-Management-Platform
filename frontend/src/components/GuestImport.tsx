@@ -144,7 +144,7 @@ export function GuestImportSettings({ uid, email }: { uid: string; email: string
       </button>
       {review && (
         <Dialog open onOpenChange={(open) => !open && setReview(null)}>
-          <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-3xl border-white/10 bg-[#141312] sm:rounded-3xl">
+          <DialogContent className="max-w-md rounded-3xl border-white/10 bg-[#141312] sm:rounded-3xl">
             <GuestImportChoice
               review={review}
               email={email}
