@@ -80,7 +80,6 @@ describe("Landing page", () => {
     }
   });
 
-backup/landing-optimization
   it("collapses footer links on mobile and preserves the signup draft across layouts", () => {
     layout.matches = true;
     renderLanding();
@@ -114,7 +113,7 @@ backup/landing-optimization
     assert.equal(footer.getByRole("link", { name: "Preview" }).closest("details"), null);
   });
 
- it("keeps the preview tab selected across layout changes", async () => {
+  it("keeps the preview tab selected across layout changes", async () => {
     layout.matches = true;
     renderLanding();
     const activity = screen.getByText("Recent Activity");
