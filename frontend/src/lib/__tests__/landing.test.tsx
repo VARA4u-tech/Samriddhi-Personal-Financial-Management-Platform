@@ -3,6 +3,7 @@ import { afterAll, afterEach, describe, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Index from "@/pages/Index";
+import { SAMRIDDHI_GITHUB_URL } from "@/components/OpenSourceBadge";
 import { OPEN_INSTALL_GUIDE_EVENT } from "@/hooks/usePwa";
 
 const profile = vi.hoisted(() => ({ is_onboarded: false }));
@@ -77,6 +78,39 @@ describe("Landing page", () => {
     for (const anchor of document.querySelectorAll('a[href^="#"]')) {
       assert.ok(document.getElementById(anchor.getAttribute("href")!.slice(1)));
     }
+  });
+
+  it("collapses footer links on mobile and preserves the signup draft across layouts", () => {
+    layout.matches = true;
+    renderLanding();
+    const footer = within(document.getElementById("contact")!);
+    assert.ok(footer.getByRole("button", { name: "Get Started Free" }));
+    assert.equal(footer.getByRole("link", { name: "Back to top" }).getAttribute("href"), "#top");
+
+    for (const [group, link, href] of [
+      ["Explore", "Preview", "#preview"],
+      ["Community", "Report Issue", `${SAMRIDDHI_GITHUB_URL}/issues`],
+      ["Help & legal", "Privacy Policy", "/privacy-policy"],
+    ] as const) {
+      const summary = footer.getByText(group);
+      const details = summary.closest("details")!;
+      assert.equal(details.open, false);
+      fireEvent.click(summary);
+      assert.equal(details.open, true);
+      assert.equal(within(details).getByRole("link", { name: link }).getAttribute("href"), href);
+      fireEvent.click(summary);
+      assert.equal(details.open, false);
+    }
+
+    const email = () =>
+      footer.getByRole<HTMLInputElement>("textbox", { name: "Email address for newsletter" });
+    fireEvent.change(email(), { target: { value: "reader@example.com" } });
+    act(() => {
+      layout.matches = false;
+      layout.dispatchEvent(new Event("change"));
+    });
+    assert.equal(email().value, "reader@example.com");
+    assert.equal(footer.getByRole("link", { name: "Preview" }).closest("details"), null);
   });
 
   it("keeps the preview tab selected across layout changes", async () => {
