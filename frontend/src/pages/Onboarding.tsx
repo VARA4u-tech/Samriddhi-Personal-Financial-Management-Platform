@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { AccountStep } from "@/components/AccountStep";
+import { AuthInput } from "@/components/AuthInput";
 import { GuestImportChoice } from "@/components/GuestImport";
 import { useAuth } from "@/hooks/useAuth";
 import { logOut } from "@/lib/firebase";
@@ -123,6 +124,12 @@ export default function Onboarding() {
   });
   const [step, setStep] = useState<"account" | "name" | "avatar">(user ? "name" : "account");
   const [name, setName] = useState(user?.displayName ?? "");
+  // Allow marks attached to letters, including vowel signs in Indian scripts.
+  const nameError = !name.trim()
+    ? "Enter your name."
+    : /^(?:\p{L}[\p{Mn}\p{Mc}]*| )+$/u.test(name)
+      ? ""
+      : "Use only letters and spaces in your name.";
   const [avatar, setAvatar] = useState("");
   const [leaving, setLeaving] = useState(false);
 
@@ -141,7 +148,7 @@ export default function Onboarding() {
   }
 
   function next() {
-    if (!name.trim()) return;
+    if (leaving || nameError) return;
     if (step === "name") return setStep("avatar");
     if (!avatar) return;
     store.updateProfile({ display_name: name.trim(), avatar, is_onboarded: true });
@@ -195,6 +202,7 @@ export default function Onboarding() {
             />
           ) : (
             <form
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
                 next();
@@ -225,18 +233,18 @@ export default function Onboarding() {
                       Signed in as {user.email}
                     </p>
                   )}
-                  <label className="text-sm font-medium">
+                  <label htmlFor="name" className="block text-sm font-medium">
                     What should we call you?
-                    <input
-                      autoFocus
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      autoComplete="nickname"
-                      placeholder="Your name"
-                      className="mt-2 block h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-base focus:border-flux-orange focus:outline-none"
-                    />
                   </label>
+                  <AuthInput
+                    id="name"
+                    autoFocus
+                    error={nameError}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="nickname"
+                    placeholder="Your name"
+                  />
                 </div>
               ) : (
                 <div className="grid grid-cols-4 gap-3">
@@ -264,7 +272,7 @@ export default function Onboarding() {
                 </div>
               )}
               <button
-                disabled={leaving || !name.trim() || (step === "avatar" && !avatar)}
+                disabled={leaving || !!nameError || (step === "avatar" && !avatar)}
                 className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-flux-orange font-semibold text-black transition hover:brightness-110 disabled:opacity-50"
               >
                 {step === "name" ? "Choose avatar" : "Open dashboard"}

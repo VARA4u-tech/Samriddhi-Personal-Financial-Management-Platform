@@ -1,8 +1,32 @@
 import { useState } from "react";
 import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { z } from "zod";
+import { AuthInput } from "@/components/AuthInput";
 import { auth, authenticate, authMessage, type AuthAction } from "@/lib/firebase";
 
 const titles = { login: "Sign in", register: "Create account", reset: "Reset password" };
+
+const requirementList = new Intl.ListFormat("en");
+const minimumRegistrationLength = 6;
+
+function passwordErrorFor(password: string, mode: keyof typeof titles) {
+  if (mode === "reset") return "";
+  if (!password) return "Enter your password.";
+
+  const missing = [];
+  if (!/[A-Z]/.test(password)) missing.push("an uppercase letter (A–Z)");
+  if (!/[0-9]/.test(password)) missing.push("a number (0–9)");
+  if (!/[\p{P}\p{S}]/u.test(password)) missing.push("a special character like @ or #");
+  const messages = [];
+  if (mode === "register" && password.length < minimumRegistrationLength) {
+    messages.push(`Use at least ${minimumRegistrationLength} characters.`);
+  }
+  if (missing.length) {
+    messages.push("Password needs " + requirementList.format(missing) + ".");
+    if (mode === "login") messages.push("Use “Forgot password?” to reset it.");
+  }
+  return messages.join(" ");
+}
 
 export function AccountStep({ onGuest }: { onGuest: () => void }) {
   const [mode, setMode] = useState<Exclude<AuthAction, "google">>("login");
@@ -12,6 +36,13 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
   const [pending, setPending] = useState<AuthAction | null>(null);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const emailError = !email.trim()
+    ? "Enter your email address."
+    : z.regexes.html5Email.test(email.trim())
+      ? ""
+      : "Enter a valid email address, like you@example.com.";
+  const passwordError = passwordErrorFor(password, mode);
+  const invalid = !!(emailError || passwordError);
 
   function change(next: typeof mode) {
     setMode(next);
@@ -22,6 +53,7 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
   }
 
   async function submit(action: AuthAction) {
+    if (pending || (action !== "google" && invalid)) return;
     setPending(action);
     setError("");
     setSent(false);
@@ -45,6 +77,7 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
       </h1>
       {auth ? (
         <form
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             void submit(mode);
@@ -97,22 +130,25 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
                 Enter the email you use for Samriddhi to request a reset link.
               </p>
             )}
-            <label className="block text-sm font-medium">
-              Email
-              <input
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium">
+                Email
+              </label>
+              <AuthInput
+                id="email"
                 type="email"
                 name="email"
-                required
+                error={emailError}
                 autoComplete="username"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
+                  setError("");
                   setSent(false);
                 }}
-                className="mt-2 block h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-base focus:border-flux-orange focus:outline-none"
               />
-            </label>
+            </div>
             {mode !== "reset" && (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-x-2 text-sm font-medium">
@@ -127,21 +163,25 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
                     </button>
                   )}
                 </div>
-                <div className="relative mt-2">
-                  <input
-                    id="password"
-                    name="password"
-                    type={visible ? "text" : "password"}
-                    required
-                    minLength={mode === "register" ? 6 : undefined}
-                    autoComplete={mode === "register" ? "new-password" : "current-password"}
-                    placeholder={
-                      mode === "register" ? "At least 6 characters" : "Enter your password"
-                    }
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="block h-12 w-full rounded-xl border border-white/15 bg-white/5 pl-4 pr-12 focus:border-flux-orange focus:outline-none"
-                  />
+                <AuthInput
+                  key={mode}
+                  id="password"
+                  name="password"
+                  type={visible ? "text" : "password"}
+                  error={passwordError}
+                  minLength={mode === "register" ? minimumRegistrationLength : undefined}
+                  autoComplete={mode === "register" ? "new-password" : "current-password"}
+                  placeholder={
+                    mode === "register"
+                      ? `At least ${minimumRegistrationLength} characters`
+                      : "Enter your password"
+                  }
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setError("");
+                  }}
+                >
                   <button
                     type="button"
                     aria-label={visible ? "Hide password" : "Show password"}
@@ -150,7 +190,7 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
                   >
                     {visible ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
-                </div>
+                </AuthInput>
               </div>
             )}
             {error && (
@@ -163,7 +203,11 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
                 If this email has an account, check your inbox for a reset link.
               </p>
             )}
-            <button className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-flux-orange font-semibold text-black transition hover:brightness-110">
+            <button
+              type="submit"
+              disabled={invalid}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-flux-orange font-semibold text-black transition enabled:hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            >
               {mode === "reset" ? "Send reset link" : titles[mode]}{" "}
               {pending === mode ? (
                 <LoaderCircle className="size-5 animate-spin" />
