@@ -154,7 +154,8 @@ describe("Onboarding", () => {
     fireEvent.click(screen.getByText("Forgot password?"));
     assert.equal(screen.queryByText(/to reset it/), null);
     fireEvent.click(screen.getByText("Send reset link"));
-    await screen.findByRole("status");
+    const status = await screen.findByRole("status");
+    assert.match(status.textContent ?? "", /check your spam or junk folder/i);
     assert.deepEqual(vi.mocked(authenticate).mock.calls.at(-1), ["reset", "test@example.org", ""]);
   });
   it("isolates signed-in workspaces, restores returning profiles and preserves guest records", () => {
