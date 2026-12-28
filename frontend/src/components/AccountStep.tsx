@@ -200,7 +200,10 @@ export function AccountStep({ onGuest }: { onGuest: () => void }) {
             )}
             {sent && (
               <p role="status" className="text-sm text-flux-lime">
-                If this email has an account, check your inbox for a reset link.
+                If this email is registered, check your inbox for a password reset link.
+                <span className="mt-1 block font-medium text-amber-300">
+                  Don’t see the email? Please check your spam or junk folder.
+                </span>
               </p>
             )}
             <button
