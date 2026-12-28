@@ -129,6 +129,7 @@ function usePushControls(uid: string | undefined) {
 
 export function PushSettings({ uid }: { uid: string }) {
   const { enabled, busy, reason, error, isIosInstallable, handle } = usePushControls(uid);
+  const showTokenDetails = canCopyTestToken();
 
   return (
     <section
@@ -144,9 +145,10 @@ export function PushSettings({ uid }: { uid: string }) {
         </h2>
       </div>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-        Receive updates even when Samriddhi is closed. Firebase stores a device token for this
-        account. Financial records stay here. Budget, recurring and savings alerts hide names and
-        amounts. Announcements may appear in full on your lock screen.
+        Receive updates even when Samriddhi is closed.{" "}
+        {showTokenDetails && "Firebase stores a device token for this account. "}
+        Financial records stay here. Budget, recurring and savings alerts hide names and amounts.
+        Announcements may appear in full on your lock screen.
       </p>
       {reason && (
         <p role="status" className="mt-3 text-sm text-flux-orange">
@@ -177,7 +179,7 @@ export function PushSettings({ uid }: { uid: string }) {
             {enabled ? "Turn off notifications" : "Enable notifications"}
           </button>
         )}
-        {enabled && !reason && canCopyTestToken() && (
+        {enabled && !reason && showTokenDetails && (
           <button
             type="button"
             onClick={() => void handle("copy")}

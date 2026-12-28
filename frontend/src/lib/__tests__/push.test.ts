@@ -65,7 +65,7 @@ describe("Web push registration", () => {
   });
 
   it.each(["localhost", "app.example", "localhost.example"])(
-    "keeps registration active and restricts token copying on %s",
+    "keeps registration active and restricts token details and copying on %s",
     async (hostname) => {
       vi.stubEnv("DEV", false);
       vi.stubGlobal("location", { hostname });
@@ -79,6 +79,7 @@ describe("Web push registration", () => {
       assert.equal(mocks.setDoc.mock.calls.length, 1);
       const view = render(createElement(PushSettings, { uid: "alice" }));
       assert.ok(view.getByRole("button", { name: "Turn off notifications" }));
+      assert.equal(!!view.queryByText(/Firebase stores a device token/), hostname === "localhost");
       const button = view.queryByRole("button", { name: "Copy test token" });
       if (hostname === "localhost") {
         assert.ok(button);
