@@ -378,6 +378,47 @@
   }
 }
 
+/* Keep touch scrolling native and avoid blurring moving content under the dock. */
+.landing-page[data-motion="light"] .landing-dock nav {
+  background: var(--background);
+  backdrop-filter: none;
+}
+.landing-page[data-motion="light"] :is(.flux-float, .flux-marquee) {
+  animation: none;
+}
+.landing-page[data-motion="light"] .flux-tilt {
+  transform: none;
+  transform-style: flat;
+  background: var(--card);
+}
+.landing-page[data-motion="light"] :is(.backdrop-blur-sm, .backdrop-blur-md) {
+  backdrop-filter: none;
+}
+.landing-page[data-motion="light"] .blur-3xl {
+  display: none;
+}
+.landing-page[data-motion="full"] :is(.flux-float, .flux-marquee):not(.landing-in-view) {
+  animation-play-state: paused;
+}
+@keyframes landing-entrance {
+  from {
+    opacity: 0.7;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-revealed {
+    animation: landing-entrance 260ms ease-out;
+  }
+  .landing-page[data-motion="full"] .landing-revealed {
+    animation-duration: 500ms;
+  }
+}
+
 @keyframes flux-float {
   0%,
   100% {
@@ -404,7 +445,6 @@
 .flux-tilt {
   transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
-  will-change: transform;
 }
 .flux-cursor {
   opacity: 0;

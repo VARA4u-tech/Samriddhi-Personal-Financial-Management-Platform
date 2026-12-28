@@ -1,5 +1,6 @@
-import type { ComponentType } from "react";
+import { useContext, type ComponentType } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { IconMotion } from "./iconMotion";
 
 export interface AnimatedIconProps {
   size?: number | undefined;
@@ -10,7 +11,7 @@ export type AnimatedIconComponent = ComponentType<AnimatedIconProps>;
 
 function useIconMotion() {
   const reduced = useReducedMotion();
-  return !reduced;
+  return useContext(IconMotion) && !reduced;
 }
 
 /** Dashboard grid — bento tiles gently pulse in staggered cadence */

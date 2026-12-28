@@ -35,7 +35,7 @@ const TARGET_PLATFORMS = [
   },
 ] as const;
 
-export function PwaShowcaseSection() {
+export function PwaShowcaseSection({ compact }: { compact: boolean }) {
   const prefersReducedMotion = useReducedMotion();
   const { canInstall, isInstalled, promptInstall } = usePwaInstall();
 
@@ -50,12 +50,41 @@ export function PwaShowcaseSection() {
     }
   };
 
-  return (
-    <section
-      id="install-app"
-      className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24"
-      data-gsap-reveal
+  const installAction = isInstalled ? (
+    <span className="inline-flex items-center gap-2 rounded-full border border-flux-green/30 bg-flux-green/15 px-5 py-3 text-sm font-semibold text-flux-green">
+      <CheckCircle2 size={17} /> Installed on This Device
+    </span>
+  ) : (
+    <button
+      type="button"
+      onClick={() => void handlePrimaryInstall()}
+      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-flux-orange px-6 py-3 text-sm font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 active:scale-[0.98] transition-transform cursor-pointer"
     >
+      <AnimatedDownloadIcon size={16} />
+      {canInstall ? "Install App Now" : "How to Install"}
+    </button>
+  );
+
+  if (compact) {
+    return (
+      <section id="install-app" className="mx-auto max-w-xl px-5 py-7" data-reveal>
+        <div className="rounded-[1.75rem] border border-flux-green/25 bg-gradient-to-br from-flux-green/15 to-card p-5">
+          <h2 className="font-display text-2xl font-medium leading-tight tracking-tight">
+            Samriddhi <span className="text-flux-green">offline</span>
+          </h2>
+          <p className="mt-3 mb-5 text-sm leading-relaxed text-muted-foreground">
+            {isInstalled
+              ? "Open Samriddhi from your home screen to record expenses offline."
+              : "Add Samriddhi to your home screen and record expenses even without a connection."}
+          </p>
+          {installAction}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="install-app" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <motion.div
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -104,30 +133,17 @@ export function PwaShowcaseSection() {
 
             {/* CTAs */}
             <div className="pt-1 flex flex-wrap items-center gap-3">
-              {isInstalled ? (
-                <span className="inline-flex items-center gap-2 rounded-full border border-flux-green/30 bg-flux-green/15 px-5 py-3 text-sm font-semibold text-flux-green">
-                  <CheckCircle2 size={17} />
-                  Installed on This Device
-                </span>
-              ) : (
+              {installAction}
+              {canInstall && !isInstalled && (
                 <button
                   type="button"
-                  onClick={() => void handlePrimaryInstall()}
-                  className="inline-flex items-center gap-2 rounded-full bg-flux-orange px-6 py-3 text-sm font-semibold text-[#0f0e0d] hover:bg-flux-orange/90 transition-colors cursor-pointer"
+                  onClick={openInstallGuide}
+                  className="group inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/70 px-5 py-3 text-sm font-medium text-foreground hover:border-flux-orange/50 transition-colors cursor-pointer"
                 >
-                  <AnimatedDownloadIcon size={16} />
-                  {canInstall ? "Install App Now" : "How to Install"}
+                  Open Install Guide
+                  <ArrowUpRight className="size-4 text-flux-orange transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
               )}
-
-              <button
-                type="button"
-                onClick={openInstallGuide}
-                className="group inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/70 px-5 py-3 text-sm font-medium text-foreground hover:border-flux-orange/50 transition-colors cursor-pointer"
-              >
-                Open Install Guide
-                <ArrowUpRight className="size-4 text-flux-orange transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
             </div>
           </div>
 
