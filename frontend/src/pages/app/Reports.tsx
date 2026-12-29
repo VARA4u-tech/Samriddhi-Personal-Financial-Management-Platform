@@ -17,12 +17,14 @@ import {
   Area,
 } from "recharts";
 import { parseISO, format, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
-import { AppLayout } from "@/components/AppLayout";
+import { DashboardItem } from "@/components/DashboardItem";
+import { useOutletContext } from "react-router-dom";
 import { useTransactions, useCategories, useProfile } from "@/hooks/useFinanceData";
 
 const COLORS = ["#ff7b00", "#9b5de5", "#ff33a1", "#d1ff26", "#00c878", "#38bdf8", "#f59e0b"];
 
 export default function ReportsPage() {
+  const fullMotion = useOutletContext<boolean>();
   const transactions = useTransactions();
   const categories = useCategories();
   const profile = useProfile();
@@ -97,7 +99,7 @@ export default function ReportsPage() {
     thisMonth.income > 0 ? Math.round((thisMonth.savings / thisMonth.income) * 100) : 0;
 
   return (
-    <AppLayout title="Reports">
+    <>
       <div className="p-3 sm:p-5 lg:p-8 max-w-6xl mx-auto pb-16 space-y-6">
         {/* KPIs */}
         <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3">
@@ -123,7 +125,7 @@ export default function ReportsPage() {
               color: savingsRate >= 20 ? "text-flux-green" : "text-flux-orange",
             },
           ].map((kpi, i) => (
-            <motion.div
+            <DashboardItem
               key={i}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -134,7 +136,7 @@ export default function ReportsPage() {
               <p className={`font-display text-lg sm:text-xl font-bold ${kpi.color}`}>
                 {kpi.value}
               </p>
-            </motion.div>
+            </DashboardItem>
           ))}
         </div>
 
@@ -185,8 +187,20 @@ export default function ReportsPage() {
                   }}
                   formatter={(v: number) => [fmtFull(v), ""]}
                 />
-                <Bar dataKey="income" fill="#d1ff26" radius={[4, 4, 0, 0]} maxBarSize={24} />
-                <Bar dataKey="expenses" fill="#ff33a1" radius={[4, 4, 0, 0]} maxBarSize={24} />
+                <Bar
+                  isAnimationActive={fullMotion}
+                  dataKey="income"
+                  fill="#d1ff26"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={24}
+                />
+                <Bar
+                  isAnimationActive={fullMotion}
+                  dataKey="expenses"
+                  fill="#ff33a1"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={24}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -204,6 +218,7 @@ export default function ReportsPage() {
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 <PieChart width={160} height={160}>
                   <Pie
+                    isAnimationActive={fullMotion}
                     data={categoryData}
                     cx={75}
                     cy={75}
@@ -281,6 +296,7 @@ export default function ReportsPage() {
                     formatter={(v: number) => [`${v}%`, "Savings Rate"]}
                   />
                   <Line
+                    isAnimationActive={fullMotion}
                     type="monotone"
                     dataKey="rate"
                     stroke="#9b5de5"
@@ -314,9 +330,11 @@ export default function ReportsPage() {
                       </div>
                       <div className="h-1 bg-white/[0.06] rounded-full">
                         <motion.div
-                          initial={{ width: 0 }}
+                          initial={fullMotion ? { width: 0 } : false}
                           animate={{ width: `${pct}%` }}
-                          transition={{ duration: 0.8, delay: i * 0.08 }}
+                          transition={
+                            fullMotion ? { duration: 0.8, delay: i * 0.08 } : { duration: 0 }
+                          }
                           className="h-full rounded-full"
                           style={{ background: COLORS[i % COLORS.length] }}
                         />
@@ -329,6 +347,6 @@ export default function ReportsPage() {
           )}
         </div>
       </div>
-    </AppLayout>
+    </>
   );
 }

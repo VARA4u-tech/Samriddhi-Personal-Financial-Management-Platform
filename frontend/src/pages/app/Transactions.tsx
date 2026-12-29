@@ -2,7 +2,7 @@ import { FormField as Field } from "@/components/FormField";
 import { FormDialog as Modal } from "@/components/FormDialog";
 import { ModalActions } from "@/components/ModalActions";
 import React, { useEffect, useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import {
   Plus,
   Pencil,
@@ -27,7 +27,7 @@ import { z } from "zod";
 import { parseISO, format } from "date-fns";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { AppLayout } from "@/components/AppLayout";
+import { DashboardItem } from "@/components/DashboardItem";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useTransactions, useCategories, useProfile, store } from "@/hooks/useFinanceData";
@@ -147,7 +147,7 @@ export default function TransactionsPage() {
   };
 
   return (
-    <AppLayout title="Transactions">
+    <>
       <div className="p-3 sm:p-5 lg:p-8 max-w-5xl mx-auto space-y-5 pb-16">
         {/* Toolbar */}
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -247,7 +247,7 @@ export default function TransactionsPage() {
             </div>
           ) : (
             filtered.map((t, i) => (
-              <motion.div
+              <DashboardItem
                 key={t.id}
                 id={`transaction-${t.id}`}
                 tabIndex={-1}
@@ -315,7 +315,7 @@ export default function TransactionsPage() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              </motion.div>
+              </DashboardItem>
             ))
           )}
         </div>
@@ -427,6 +427,6 @@ export default function TransactionsPage() {
           </Modal>
         )}
       </AnimatePresence>
-    </AppLayout>
+    </>
   );
 }

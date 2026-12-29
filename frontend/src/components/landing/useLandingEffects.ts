@@ -1,17 +1,6 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, type RefObject } from "react";
 import { useReducedMotion } from "framer-motion";
-
-function useMedia(query: string) {
-  const [media] = useState(() => window.matchMedia(query));
-  const [matches, setMatches] = useState(media.matches);
-  useEffect(() => {
-    const update = () => setMatches(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [media]);
-  return matches;
-}
+import { useMedia } from "@/hooks/useMedia";
 
 export function useLandingEffects(root: RefObject<HTMLDivElement | null>) {
   const compact = useMedia("(max-width: 47.999rem), (max-width: 63.999rem) and (pointer: coarse)");

@@ -8,7 +8,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { AppLayout } from "@/components/AppLayout";
+import { DashboardItem } from "@/components/DashboardItem";
+import { useOutletContext } from "react-router-dom";
 import { useBudgets, useCategories, useProfile, store } from "@/hooks/useFinanceData";
 import type { Budget } from "@/lib/store";
 
@@ -21,6 +22,7 @@ const budgetSchema = z.object({
 type BudgetForm = z.infer<typeof budgetSchema>;
 
 export default function BudgetsPage() {
+  const fullMotion = useOutletContext<boolean>();
   const budgets = useBudgets();
   const categories = useCategories();
   const profile = useProfile();
@@ -70,7 +72,7 @@ export default function BudgetsPage() {
   };
 
   return (
-    <AppLayout title="Budgets">
+    <>
       <div className="p-3 sm:p-5 lg:p-8 max-w-5xl mx-auto pb-16">
         <div className="flex flex-wrap gap-2 items-center justify-between mb-6">
           <p className="text-sm text-white/40">
@@ -111,7 +113,7 @@ export default function BudgetsPage() {
               const circumference = 2 * Math.PI * radius;
               const strokeDash = (pct / 100) * circumference;
               return (
-                <motion.div
+                <DashboardItem
                   key={b.id}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -138,9 +140,13 @@ export default function BudgetsPage() {
                           strokeWidth="7"
                           strokeLinecap="round"
                           strokeDasharray={circumference}
-                          initial={{ strokeDashoffset: circumference }}
+                          initial={fullMotion ? { strokeDashoffset: circumference } : false}
                           animate={{ strokeDashoffset: circumference - strokeDash }}
-                          transition={{ duration: 0.9, delay: i * 0.07, ease: "easeOut" }}
+                          transition={
+                            fullMotion
+                              ? { duration: 0.9, delay: i * 0.07, ease: "easeOut" }
+                              : { duration: 0 }
+                          }
                         />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -185,7 +191,7 @@ export default function BudgetsPage() {
                       <Trash2 size={16} />
                     </button>
                   </div>
-                </motion.div>
+                </DashboardItem>
               );
             })}
           </div>
@@ -244,6 +250,6 @@ export default function BudgetsPage() {
           </Modal>
         )}
       </AnimatePresence>
-    </AppLayout>
+    </>
   );
 }

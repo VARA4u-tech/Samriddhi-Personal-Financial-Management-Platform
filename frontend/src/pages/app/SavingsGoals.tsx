@@ -9,7 +9,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format, parseISO } from "date-fns";
 import { toast } from "sonner";
-import { AppLayout } from "@/components/AppLayout";
+import { DashboardItem } from "@/components/DashboardItem";
+import { useOutletContext } from "react-router-dom";
 import { useSavingsGoals, useProfile, store } from "@/hooks/useFinanceData";
 import type { SavingsGoal } from "@/lib/store";
 
@@ -27,6 +28,7 @@ const contributeSchema = z.object({ amount: z.coerce.number().positive("Must be 
 const GOAL_COLORS = ["#ff7b00", "#9b5de5", "#ff33a1", "#d1ff26", "#00c878", "#38bdf8", "#f59e0b"];
 
 export default function SavingsGoalsPage() {
+  const fullMotion = useOutletContext<boolean>();
   const goals = useSavingsGoals();
   const profile = useProfile();
   const currency = profile.currency;
@@ -102,7 +104,7 @@ export default function SavingsGoalsPage() {
   };
 
   return (
-    <AppLayout title="Savings Goals">
+    <>
       <div className="p-3 sm:p-5 lg:p-8 max-w-5xl mx-auto pb-16 space-y-5">
         {/* Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -111,11 +113,11 @@ export default function SavingsGoalsPage() {
             <p className="font-display text-3xl font-bold">{fmt(totalSaved)}</p>
             <div className="mt-3 h-1.5 bg-white/[0.07] rounded-full">
               <motion.div
-                initial={{ width: 0 }}
+                initial={fullMotion ? { width: 0 } : false}
                 animate={{
                   width: `${totalTarget > 0 ? Math.min((totalSaved / totalTarget) * 100, 100) : 0}%`,
                 }}
-                transition={{ duration: 1 }}
+                transition={{ duration: fullMotion ? 1 : 0 }}
                 className="h-full rounded-full bg-gradient-to-r from-flux-violet to-flux-pink"
               />
             </div>
@@ -171,7 +173,7 @@ export default function SavingsGoalsPage() {
               const radius = 42;
               const circumference = 2 * Math.PI * radius;
               return (
-                <motion.div
+                <DashboardItem
                   key={g.id}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -207,11 +209,13 @@ export default function SavingsGoalsPage() {
                           strokeWidth="8"
                           strokeLinecap="round"
                           strokeDasharray={circumference}
-                          initial={{ strokeDashoffset: circumference }}
+                          initial={fullMotion ? { strokeDashoffset: circumference } : false}
                           animate={{
                             strokeDashoffset: circumference - (pct / 100) * circumference,
                           }}
-                          transition={{ duration: 1, delay: i * 0.07 }}
+                          transition={
+                            fullMotion ? { duration: 1, delay: i * 0.07 } : { duration: 0 }
+                          }
                         />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -264,7 +268,7 @@ export default function SavingsGoalsPage() {
                       <Trash2 size={16} />
                     </button>
                   </div>
-                </motion.div>
+                </DashboardItem>
               );
             })}
           </div>
@@ -374,6 +378,6 @@ export default function SavingsGoalsPage() {
           </Modal>
         )}
       </AnimatePresence>
-    </AppLayout>
+    </>
   );
 }

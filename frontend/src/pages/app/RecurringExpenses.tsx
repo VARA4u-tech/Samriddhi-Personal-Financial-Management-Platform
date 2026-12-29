@@ -2,14 +2,14 @@ import { FormField as Field } from "@/components/FormField";
 import { FormDialog as Modal } from "@/components/FormDialog";
 import { ModalActions } from "@/components/ModalActions";
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Plus, Pencil, Trash2, X, RefreshCw, Pause, Play } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format, parseISO } from "date-fns";
 import { toast } from "sonner";
-import { AppLayout } from "@/components/AppLayout";
+import { DashboardItem } from "@/components/DashboardItem";
 import { useRecurringExpenses, useProfile, store } from "@/hooks/useFinanceData";
 import type { RecurringExpense } from "@/lib/store";
 
@@ -99,7 +99,7 @@ export default function RecurringPage() {
   };
 
   return (
-    <AppLayout title="Recurring Expenses">
+    <>
       <div className="p-3 sm:p-5 lg:p-8 max-w-4xl mx-auto pb-16 space-y-5">
         <div className="rounded-2xl bg-gradient-to-br from-flux-orange/15 to-flux-violet/10 border border-flux-orange/20 p-5 flex items-center justify-between">
           <div>
@@ -143,7 +143,7 @@ export default function RecurringPage() {
               const freqColor = FREQ_COLORS[e.frequency] ?? "#fff";
               const paused = e.status === "paused";
               return (
-                <motion.div
+                <DashboardItem
                   key={e.id}
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -205,7 +205,7 @@ export default function RecurringPage() {
                       <Trash2 size={16} />
                     </button>
                   </div>
-                </motion.div>
+                </DashboardItem>
               );
             })}
           </div>
@@ -270,6 +270,6 @@ export default function RecurringPage() {
           </Modal>
         )}
       </AnimatePresence>
-    </AppLayout>
+    </>
   );
 }
