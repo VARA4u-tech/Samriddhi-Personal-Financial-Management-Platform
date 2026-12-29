@@ -343,6 +343,85 @@
   scroll-padding-bottom: var(--action-clearance);
 }
 
+/* Only the new page enters. The dock, header and scroll container stay put. */
+@keyframes workspace-enter {
+  from {
+    opacity: var(--enter-opacity, 0);
+    transform: translateY(var(--enter-offset, 15px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-page {
+    animation: workspace-enter 300ms ease-out;
+  }
+
+  .workspace-shell[data-motion="light"] .workspace-page {
+    --enter-opacity: 0.7;
+    --enter-offset: 4px;
+    animation-duration: 160ms;
+  }
+}
+
+.workspace-shell[data-motion="light"] .workspace-backdrop {
+  background:
+    radial-gradient(
+      ellipse 55% 50% at 20% 10%,
+      color-mix(in oklab, var(--flux-orange) 10%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 55% 50% at 80% 90%,
+      color-mix(in oklab, var(--flux-violet) 10%, transparent),
+      transparent
+    );
+}
+
+.workspace-shell[data-motion="light"] :is(.workspace-dock, header button) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.workspace-shell[data-motion="light"] .workspace-dock {
+  background-color: rgb(5 5 5 / 97%);
+}
+
+/* Radix portals render outside the shell. Keep positioning on the outer wrapper. */
+@keyframes workspace-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--popup-offset));
+  }
+}
+
+@keyframes workspace-popup-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--popup-offset));
+  }
+}
+
+@media (max-width: 63.999rem) and (pointer: coarse) {
+  .workspace-popup {
+    --popup-offset: -4px;
+  }
+  .workspace-popup[data-side="top"] {
+    --popup-offset: 4px;
+  }
+  .workspace-popup[data-state="open"] {
+    animation: workspace-popup-in 120ms ease-out;
+  }
+  .workspace-popup[data-state="closed"] {
+    animation: workspace-popup-out 120ms ease-in forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-popup[data-state] {
+    animation: none;
+  }
+}
+
 .workspace-dock {
   bottom: calc(var(--safe-bottom) + 0.75rem);
   left: calc(var(--safe-left) + 0.75rem);
