@@ -20,13 +20,15 @@ import {
   Cell,
 } from "recharts";
 import { parseISO, format, subMonths, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
-import { AppLayout } from "@/components/AppLayout";
+import { DashboardItem } from "@/components/DashboardItem";
+import { useOutletContext } from "react-router-dom";
 import { PushAnnouncement } from "@/components/PushSettings";
 import { useTransactions, useBudgets, useSavingsGoals, useProfile } from "@/hooks/useFinanceData";
 
 const COLORS = ["#ff7b00", "#9b5de5", "#ff33a1", "#d1ff26", "#00c878"];
 
 export default function DashboardPage() {
+  const fullMotion = useOutletContext<boolean>();
   const transactions = useTransactions();
   const budgets = useBudgets();
   const goals = useSavingsGoals();
@@ -88,7 +90,7 @@ export default function DashboardPage() {
   const monthlyNet = monthlyIncome - monthlyExpenses;
 
   return (
-    <AppLayout title="Overview">
+    <>
       {profile.is_onboarded && profile.tour_completed && <PushAnnouncement />}
       <div className="p-3 sm:p-5 lg:p-8 max-w-7xl mx-auto space-y-6 pb-16">
         {/* Welcome Greeting */}
@@ -161,7 +163,7 @@ export default function DashboardPage() {
               ic: "text-flux-pink",
             },
           ].map((card, i) => (
-            <motion.div
+            <DashboardItem
               key={i}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -176,7 +178,7 @@ export default function DashboardPage() {
               <p className="text-xs text-white/70 uppercase tracking-wider mb-1">{card.label}</p>
               <p className="font-display text-2xl font-bold">{card.value}</p>
               <p className="text-xs text-white/60 mt-1">{i === 0 ? "All time" : "This month"}</p>
-            </motion.div>
+            </DashboardItem>
           ))}
         </div>
 
@@ -246,6 +248,7 @@ export default function DashboardPage() {
                       formatter={(v: number) => [fmt(v), ""]}
                     />
                     <Area
+                      isAnimationActive={fullMotion}
                       type="monotone"
                       dataKey="income"
                       stroke="#d1ff26"
@@ -253,6 +256,7 @@ export default function DashboardPage() {
                       fill="url(#gIncome)"
                     />
                     <Area
+                      isAnimationActive={fullMotion}
                       type="monotone"
                       dataKey="expenses"
                       stroke="#ff33a1"
@@ -274,6 +278,7 @@ export default function DashboardPage() {
               <div className="flex-1 flex flex-col items-center justify-center gap-4">
                 <PieChart width={140} height={140}>
                   <Pie
+                    isAnimationActive={fullMotion}
                     data={budgetPieData}
                     cx={65}
                     cy={65}
@@ -402,9 +407,13 @@ export default function DashboardPage() {
                       </div>
                       <div className="h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
                         <motion.div
-                          initial={{ width: 0 }}
+                          initial={fullMotion ? { width: 0 } : false}
                           animate={{ width: `${pct}%` }}
-                          transition={{ duration: 0.8, delay: i * 0.1, ease: "easeOut" }}
+                          transition={
+                            fullMotion
+                              ? { duration: 0.8, delay: i * 0.1, ease: "easeOut" }
+                              : { duration: 0 }
+                          }
                           className={`h-full rounded-full ${over ? "bg-flux-pink" : "bg-flux-lime"}`}
                         />
                       </div>
@@ -453,7 +462,7 @@ export default function DashboardPage() {
           </div>
         )}
       </div>
-    </AppLayout>
+    </>
   );
 }
 

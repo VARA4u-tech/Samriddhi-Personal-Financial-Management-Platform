@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, useMatch } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
 
@@ -18,6 +18,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
 const HelpCenter = lazy(() => import("./pages/HelpCenter"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
+const AppLayout = lazy(() => import("./components/AppLayout"));
 const DashboardPage = lazy(() => import("./pages/app/Dashboard"));
 const TransactionsPage = lazy(() => import("./pages/app/Transactions"));
 const BudgetsPage = lazy(() => import("./pages/app/Budgets"));
@@ -67,10 +68,12 @@ export default function App() {
 
 function Workspace() {
   const location = useLocation();
+  // Dashboard pages share a scroll container and navigation for the entire visit.
+  const pageKey = useMatch("/dashboard/*") ? "/dashboard" : location.pathname;
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [pageKey]);
 
   return (
     <>
@@ -105,7 +108,7 @@ function Workspace() {
             </div>
           }
         >
-          <Routes location={location} key={location.pathname}>
+          <Routes location={location} key={pageKey}>
             {/* Landing */}
             <Route
               path="/"
@@ -125,17 +128,17 @@ function Workspace() {
             />
 
             {/* App — gated behind explicit legal consent */}
-            {DASHBOARD_ROUTES.map(([path, PageComponent]) => (
-              <Route
-                key={path}
-                path={path}
-                element={
-                  <RequireConsent>
-                    <PageComponent />
-                  </RequireConsent>
-                }
-              />
-            ))}
+            <Route
+              element={
+                <RequireConsent>
+                  <AppLayout />
+                </RequireConsent>
+              }
+            >
+              {DASHBOARD_ROUTES.map(([path, PageComponent]) => (
+                <Route key={path} path={path} element={<PageComponent />} />
+              ))}
+            </Route>
 
             {/* Legal & Support */}
             <Route

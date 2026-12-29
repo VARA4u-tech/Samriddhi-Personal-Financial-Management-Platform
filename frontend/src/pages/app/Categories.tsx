@@ -2,13 +2,13 @@ import { FormDialog as Modal } from "@/components/FormDialog";
 import { FormField } from "@/components/FormField";
 import { ModalActions } from "@/components/ModalActions";
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Plus, Trash2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { AppLayout } from "@/components/AppLayout";
+import { DashboardItem } from "@/components/DashboardItem";
 import { useCategories, store } from "@/hooks/useFinanceData";
 import { CATEGORY_ICON_OPTIONS, CategoryIcon } from "@/components/CategoryIcon";
 
@@ -64,7 +64,7 @@ export default function CategoriesPage() {
   };
 
   return (
-    <AppLayout title="Categories">
+    <>
       <div className="p-3 sm:p-5 lg:p-8 max-w-4xl mx-auto pb-16">
         <div className="flex flex-wrap gap-2 items-center justify-between mb-6">
           <p className="text-sm text-white/40">
@@ -92,7 +92,7 @@ export default function CategoriesPage() {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {categories.map((c, i) => (
-              <motion.div
+              <DashboardItem
                 key={c.id}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -115,7 +115,7 @@ export default function CategoriesPage() {
                 >
                   <Trash2 size={16} />
                 </button>
-              </motion.div>
+              </DashboardItem>
             ))}
           </div>
         )}
@@ -198,6 +198,6 @@ export default function CategoriesPage() {
           </Modal>
         )}
       </AnimatePresence>
-    </AppLayout>
+    </>
   );
 }

@@ -4,7 +4,7 @@ import { Command } from "cmdk";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Search, TrendingUp, TrendingDown, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useFinanceData } from "@/hooks/useFinanceData";
+import { useProfile, useTransactions } from "@/hooks/useFinanceData";
 
 export const GlobalSearch = ({
   open,
@@ -13,9 +13,6 @@ export const GlobalSearch = ({
   open: boolean;
   setOpen: (open: boolean) => void;
 }) => {
-  const { transactions, profile } = useFinanceData();
-  const navigate = useNavigate();
-
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
@@ -26,11 +23,6 @@ export const GlobalSearch = ({
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
   }, [setOpen]);
-
-  const runCommand = (command: () => void) => {
-    setOpen(false);
-    command();
-  };
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -69,46 +61,7 @@ export const GlobalSearch = ({
                 </div>
               </Command.Empty>
 
-              <Command.Group heading="Transactions">
-                {transactions.map((tx) => (
-                  <Command.Item
-                    key={tx.id}
-                    value={`${tx.merchant} ${tx.amount} ${tx.notes || ""} ${tx.transaction_type}`}
-                    onSelect={() =>
-                      runCommand(() =>
-                        navigate(
-                          `/dashboard/transactions?transaction=${encodeURIComponent(tx.id)}`,
-                        ),
-                      )
-                    }
-                    className="relative flex cursor-pointer select-none items-center rounded-xl px-4 py-3 text-sm outline-none aria-selected:bg-white/10 aria-selected:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
-                  >
-                    <div className="flex size-10 items-center justify-center rounded-full bg-white/5 mr-2 sm:mr-4 shrink-0">
-                      {tx.transaction_type === "income" ? (
-                        <TrendingUp className="size-5 text-flux-lime" />
-                      ) : (
-                        <TrendingDown className="size-5 text-flux-pink" />
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-medium truncate text-white">{tx.merchant}</p>
-                      <p className="text-xs text-white/50 truncate">
-                        {tx.notes ? `${tx.notes} • ` : ""}
-                        {parseISO(tx.transaction_date).toLocaleDateString()}
-                      </p>
-                    </div>
-                    <div className="max-w-[45%] text-right ml-2 sm:ml-4">
-                      <p
-                        className={`font-semibold ${tx.transaction_type === "income" ? "text-flux-lime" : "text-white"}`}
-                      >
-                        {tx.transaction_type === "income" ? "+" : "-"}
-                        {profile.currency}
-                        {tx.amount.toLocaleString("en-IN")}
-                      </p>
-                    </div>
-                  </Command.Item>
-                ))}
-              </Command.Group>
+              <TransactionResults setOpen={setOpen} />
             </Command.List>
           </Command>
         </Dialog.Content>
@@ -116,3 +69,49 @@ export const GlobalSearch = ({
     </Dialog.Root>
   );
 };
+
+// Radix mounts these rows only while the search portal is present.
+function TransactionResults({ setOpen }: { setOpen: (open: boolean) => void }) {
+  const transactions = useTransactions();
+  const profile = useProfile();
+  const navigate = useNavigate();
+  return (
+    <Command.Group heading="Transactions">
+      {transactions.map((tx) => (
+        <Command.Item
+          key={tx.id}
+          value={`${tx.merchant} ${tx.amount} ${tx.notes || ""} ${tx.transaction_type}`}
+          onSelect={() => {
+            setOpen(false);
+            navigate(`/dashboard/transactions?transaction=${encodeURIComponent(tx.id)}`);
+          }}
+          className="relative flex cursor-pointer select-none items-center rounded-xl px-4 py-3 text-sm outline-none aria-selected:bg-white/10 aria-selected:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+        >
+          <div className="flex size-10 items-center justify-center rounded-full bg-white/5 mr-2 sm:mr-4 shrink-0">
+            {tx.transaction_type === "income" ? (
+              <TrendingUp className="size-5 text-flux-lime" />
+            ) : (
+              <TrendingDown className="size-5 text-flux-pink" />
+            )}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-medium truncate text-white">{tx.merchant}</p>
+            <p className="text-xs text-white/50 truncate">
+              {tx.notes ? `${tx.notes} • ` : ""}
+              {parseISO(tx.transaction_date).toLocaleDateString()}
+            </p>
+          </div>
+          <div className="max-w-[45%] text-right ml-2 sm:ml-4">
+            <p
+              className={`font-semibold ${tx.transaction_type === "income" ? "text-flux-lime" : "text-white"}`}
+            >
+              {tx.transaction_type === "income" ? "+" : "-"}
+              {profile.currency}
+              {tx.amount.toLocaleString("en-IN")}
+            </p>
+          </div>
+        </Command.Item>
+      ))}
+    </Command.Group>
+  );
+}

@@ -40,15 +40,12 @@ export function AnimatedDashboardIcon({ size = 18, className }: AnimatedIconProp
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
         style={{ transformOrigin: "6.5px 7.5px" }}
       />
-      <motion.rect
-        x="14"
-        y="3"
-        width="7"
-        height="5"
-        rx="1.5"
+      <motion.g
         animate={animate ? { opacity: [0.65, 1, 0.65], y: [0, -0.7, 0] } : {}}
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.45 }}
-      />
+      >
+        <rect x="14" y="3" width="7" height="5" rx="1.5" />
+      </motion.g>
       <motion.rect
         x="14"
         y="12"
@@ -59,15 +56,12 @@ export function AnimatedDashboardIcon({ size = 18, className }: AnimatedIconProp
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.9 }}
         style={{ transformOrigin: "17.5px 16.5px" }}
       />
-      <motion.rect
-        x="3"
-        y="16"
-        width="7"
-        height="5"
-        rx="1.5"
+      <motion.g
         animate={animate ? { opacity: [0.65, 1, 0.65], y: [0, 0.7, 0] } : {}}
         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 1.35 }}
-      />
+      >
+        <rect x="3" y="16" width="7" height="5" rx="1.5" />
+      </motion.g>
     </svg>
   );
 }

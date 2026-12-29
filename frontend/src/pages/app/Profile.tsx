@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { AppLayout } from "@/components/AppLayout";
 import { PushSettings } from "@/components/PushSettings";
 import { GuestImportSettings } from "@/components/GuestImport";
 import { store } from "@/lib/store";
@@ -145,7 +144,7 @@ export default function Profile() {
   };
 
   return (
-    <AppLayout title="Profile Settings">
+    <>
       <div className="p-3 sm:p-5 lg:p-10 max-w-4xl mx-auto space-y-8">
         <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-foreground/10 bg-card p-6 sm:p-8">
           <div className="min-w-0 flex-1 basis-64">
@@ -355,6 +354,6 @@ export default function Profile() {
           </div>
         </section>
       </div>
-    </AppLayout>
+    </>
   );
 }

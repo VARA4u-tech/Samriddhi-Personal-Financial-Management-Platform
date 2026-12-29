@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   X,
   ChevronRight,
@@ -23,9 +23,10 @@ import {
   AnimatedTransactionsIcon,
   type AnimatedIconComponent,
 } from "@/components/icons/AnimatedIcons";
-import { useProfile, useFinanceData } from "@/hooks/useFinanceData";
+import { IconMotion } from "@/components/icons/iconMotion";
+import { useProfile } from "@/hooks/useFinanceData";
+import { useMedia } from "@/hooks/useMedia";
 import { openInstallGuide, useOnlineStatus, usePwaInstall } from "@/hooks/usePwa";
-import { store } from "@/lib/store";
 import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback";
 import { FeedbackDialog } from "./FeedbackDialog";
 import { AboutOpenSourceDialog, GitHubMark } from "./OpenSourceBadge";
@@ -41,12 +42,22 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const navItems: readonly { to: string; icon: AnimatedIconComponent; label: string }[] = [
-  { to: "/dashboard", icon: AnimatedDashboardIcon, label: "Dashboard" },
+const navItems: readonly {
+  to: string;
+  icon: AnimatedIconComponent;
+  label: string;
+  title?: string;
+}[] = [
+  { to: "/dashboard", icon: AnimatedDashboardIcon, label: "Dashboard", title: "Overview" },
   { to: "/dashboard/transactions", icon: AnimatedTransactionsIcon, label: "Transactions" },
   { to: "/dashboard/budgets", icon: AnimatedBudgetsIcon, label: "Budgets" },
   { to: "/dashboard/categories", icon: AnimatedCategoriesIcon, label: "Categories" },
-  { to: "/dashboard/recurring", icon: AnimatedRecurringIcon, label: "Recurring" },
+  {
+    to: "/dashboard/recurring",
+    icon: AnimatedRecurringIcon,
+    label: "Recurring",
+    title: "Recurring Expenses",
+  },
   { to: "/dashboard/savings", icon: AnimatedGoalsIcon, label: "Savings Goals" },
   { to: "/dashboard/reports", icon: AnimatedReportsIcon, label: "Reports" },
 ];
@@ -54,15 +65,25 @@ const navItems: readonly { to: string; icon: AnimatedIconComponent; label: strin
 const bottomNavLabels = ["Transactions", "Budgets", "Dashboard", "Reports"];
 const bottomNavItems = bottomNavLabels.map((label) => navItems.find((n) => n.label === label)!);
 
-interface AppLayoutProps {
-  children: React.ReactNode;
-  title?: string;
+type Menu = "desktop-profile" | "profile" | "more" | "notifications";
+
+export default function AppLayout() {
+  const lightMotion = useMedia(
+    "(max-width: 63.999rem) and (pointer: coarse), (prefers-reduced-motion: reduce)",
+  );
+  return (
+    <IconMotion.Provider value={!lightMotion}>
+      <DashboardShell fullMotion={!lightMotion} />
+    </IconMotion.Provider>
+  );
 }
 
-export function AppLayout({ children, title }: AppLayoutProps) {
-  const location = useLocation();
+function DashboardShell({ fullMotion }: { fullMotion: boolean }) {
+  const { pathname } = useLocation();
+  const currentPath = pathname.toLowerCase().replace(/\/+$/, "");
   const navigate = useNavigate();
-  const profile = useFinanceData().profile;
+  const profile = useProfile();
+  const scrollRef = useRef<HTMLDivElement>(null);
   const isOnline = useOnlineStatus();
   const {
     canInstall,
@@ -75,6 +96,23 @@ export function AppLayout({ children, title }: AppLayoutProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [menu, setMenu] = useState<Menu | null>(null);
+
+  function menuProps(name: Menu) {
+    return {
+      open: menu === name,
+      onOpenChange: (open: boolean) =>
+        setMenu((current) => (open ? name : current === name ? null : current)),
+    };
+  }
+
+  useLayoutEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    setMenu(null);
+    setSearchOpen(false);
+    setFeedbackOpen(false);
+    setAboutOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleOpenFeedback = () => setFeedbackOpen(true);
@@ -98,23 +136,23 @@ export function AppLayout({ children, title }: AppLayoutProps) {
     .toUpperCase()
     .slice(0, 2);
 
-  const pageTitle = title ?? navItems.find((n) => n.to === location.pathname)?.label ?? "Dashboard";
-
-  const handleReset = () => {
-    if (confirm("Are you sure you want to reset all data? This cannot be undone.")) {
-      store.resetAll();
-      navigate("/");
-    }
-  };
+  const currentItem = navItems.find((item) => item.to === currentPath);
+  const pageTitle =
+    currentPath === "/dashboard/profile"
+      ? "Profile Settings"
+      : (currentItem?.title ?? currentItem?.label ?? "Dashboard");
 
   return (
-    <div className="workspace-shell bg-background text-foreground flex overflow-hidden relative selection:bg-flux-orange/30">
+    <div
+      data-motion={fullMotion ? "full" : "light"}
+      className="workspace-shell bg-background text-foreground flex overflow-hidden relative selection:bg-flux-orange/30"
+    >
       <GlobalSearch open={searchOpen} setOpen={setSearchOpen} />
       <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
       <AboutOpenSourceDialog open={aboutOpen} onOpenChange={setAboutOpen} />
       <OnboardingTour />
       {/* Ambient background glow & grid */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="workspace-backdrop absolute inset-0 pointer-events-none overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.015]"
           style={{
@@ -123,8 +161,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             backgroundSize: "48px 48px",
           }}
         />
-        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-flux-orange/10 blur-[150px] pointer-events-none mix-blend-screen" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-flux-violet/10 blur-[150px] pointer-events-none mix-blend-screen" />
+        {fullMotion && (
+          <>
+            <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-flux-orange/10 blur-[150px] pointer-events-none mix-blend-screen" />
+            <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-flux-violet/10 blur-[150px] pointer-events-none mix-blend-screen" />
+          </>
+        )}
       </div>
 
       {/* Desktop segmented sidebar */}
@@ -146,7 +188,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             className="min-h-32 flex-1 space-y-1 overflow-y-auto rounded-2xl border border-border bg-card p-3"
           >
             {navItems.map(({ to, icon: Icon, label }) => {
-              const active = location.pathname === to;
+              const active = currentPath === to;
               // Extract the base path name for the tour ID (e.g., /dashboard/transactions -> transactions, /dashboard -> dashboard)
               const tourId = to === "/dashboard" ? "tour-dashboard" : `tour-${to.split("/").pop()}`;
               return (
@@ -163,7 +205,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 >
                   {active && (
                     <motion.div
-                      layoutId="sidebar-active-indicator"
+                      {...(fullMotion && { layoutId: "sidebar-active-indicator" })}
                       className="absolute left-0 top-1/4 bottom-1/4 w-1 rounded-r-full bg-flux-orange"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                     />
@@ -223,7 +265,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
 
           {/* User Profile Island */}
           <div className="p-4 lg:p-0 mt-auto hidden lg:block shrink-0 relative">
-            <DropdownMenu>
+            <DropdownMenu {...menuProps("desktop-profile")}>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
@@ -258,7 +300,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-white/10" />
                 <DropdownMenuItem
-                  onClick={() => navigate("/dashboard/profile")}
+                  onSelect={() => navigate("/dashboard/profile")}
                   className="cursor-pointer focus:bg-white/10 focus:text-white"
                 >
                   Profile Settings
@@ -350,11 +392,11 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               <span className="hidden md:inline text-[13px] font-medium">Feedback</span>
             </button>
 
-            <NotificationBell />
+            <NotificationBell {...menuProps("notifications")} />
 
             {/* Mobile User Profile */}
             <div className="lg:hidden">
-              <DropdownMenu>
+              <DropdownMenu {...menuProps("profile")}>
                 <DropdownMenuTrigger asChild>
                   <button
                     data-tour="tour-profile"
@@ -374,12 +416,12 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
-                  className="w-56 bg-[#111] border-white/10 text-white rounded-xl mt-2 z-[100]"
+                  className="workspace-popup w-56 bg-[#111] border-white/10 text-white rounded-xl mt-2 z-[100]"
                 >
                   <DropdownMenuLabel>{displayName}</DropdownMenuLabel>
                   <DropdownMenuSeparator className="bg-white/10" />
                   <DropdownMenuItem
-                    onClick={() => navigate("/dashboard/profile")}
+                    onSelect={() => navigate("/dashboard/profile")}
                     className="cursor-pointer focus:bg-white/10 focus:text-white"
                   >
                     Profile Settings
@@ -411,7 +453,10 @@ export function AppLayout({ children, title }: AppLayoutProps) {
         </header>
 
         {/* Scrollable page content */}
-        <div className="workspace-scroll min-h-0 flex-1 overflow-y-auto overscroll-y-contain scrollbar-hide relative">
+        <div
+          ref={scrollRef}
+          className="workspace-scroll min-h-0 flex-1 overflow-y-auto overscroll-y-contain scrollbar-hide relative"
+        >
           {!isInstalled && !bannerDismissed && (
             <div className="lg:hidden px-2 sm:px-4 pt-1 pb-2">
               <div className="flex items-center justify-between gap-1 rounded-2xl border border-flux-orange/25 bg-[#181412]/95 px-2 sm:px-3.5 py-2 shadow-md">
@@ -449,17 +494,17 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             </div>
           )}
           <div className="lg:pr-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={location.pathname}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                {children}
-              </motion.div>
-            </AnimatePresence>
+            <Suspense
+              fallback={
+                <p role="status" className="p-5 text-sm text-muted-foreground">
+                  Loading page…
+                </p>
+              }
+            >
+              <div key={pathname} className="workspace-page">
+                <Outlet context={fullMotion} />
+              </div>
+            </Suspense>
           </div>
 
           {/* Floating Action Button (FAB) */}
@@ -478,11 +523,11 @@ export function AppLayout({ children, title }: AppLayoutProps) {
       {/* Mobile Bottom Navbar (Floating Dock Style) Optimized for Performance */}
       <nav
         aria-label="Mobile navigation"
-        className="workspace-dock fixed mx-auto md:max-w-[400px] z-40 overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#050505]/90 shadow-xl backdrop-blur-lg will-change-transform transform-gpu lg:hidden"
+        className="workspace-dock fixed mx-auto md:max-w-[400px] z-40 overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#050505]/90 shadow-xl backdrop-blur-lg lg:hidden"
       >
         <div className="flex items-center justify-around px-1 py-1.5 relative">
           {bottomNavItems.map(({ to, icon: Icon, label }) => {
-            const active = location.pathname === to;
+            const active = currentPath === to;
             const tourId = to === "/dashboard" ? "tour-dashboard" : `tour-${to.split("/").pop()}`;
             return (
               <Link
@@ -495,15 +540,15 @@ export function AppLayout({ children, title }: AppLayoutProps) {
               >
                 {active && (
                   <motion.div
-                    layoutId="bottom-nav-active-pill"
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-10 bg-gradient-to-tr from-flux-orange via-flux-pink to-flux-violet rounded-xl shadow-md will-change-transform"
+                    {...(fullMotion && { layoutId: "bottom-nav-active-pill" })}
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-10 bg-gradient-to-tr from-flux-orange via-flux-pink to-flux-violet rounded-xl shadow-md"
                     transition={{ type: "spring", bounce: 0.25, duration: 0.4 }}
                   />
                 )}
                 <motion.div
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative z-10 flex flex-col items-center gap-1 w-full h-full justify-center will-change-transform"
+                  className="relative z-10 flex flex-col items-center gap-1 w-full h-full justify-center"
                 >
                   <Icon
                     size={22}
@@ -522,7 +567,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
           })}
 
           {/* More Menu Trigger */}
-          <DropdownMenu>
+          <DropdownMenu {...menuProps("more")}>
             <DropdownMenuTrigger asChild>
               <button
                 data-tour="tour-savings"
@@ -531,7 +576,7 @@ export function AppLayout({ children, title }: AppLayoutProps) {
                 <motion.div
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative z-10 flex flex-col items-center gap-1 w-full h-full justify-center will-change-transform"
+                  className="relative z-10 flex flex-col items-center gap-1 w-full h-full justify-center"
                 >
                   <MoreHorizontal size={22} strokeWidth={2} />
                   <span className="text-[9px] min-[375px]:text-[10px] font-medium tracking-tight">
@@ -543,31 +588,31 @@ export function AppLayout({ children, title }: AppLayoutProps) {
             <DropdownMenuContent
               align="end"
               sideOffset={15}
-              className="w-56 bg-[#111] border-white/10 text-white rounded-xl mb-2 z-[100]"
+              className="workspace-popup w-56 bg-[#111] border-white/10 text-white rounded-xl mb-2 z-[100]"
             >
               <DropdownMenuLabel>More Options</DropdownMenuLabel>
               <DropdownMenuSeparator className="bg-white/10" />
               <DropdownMenuItem
-                onClick={() => navigate("/dashboard/categories")}
+                onSelect={() => navigate("/dashboard/categories")}
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
                 <AnimatedCategoriesIcon size={16} /> Categories
               </DropdownMenuItem>
               <DropdownMenuItem
-                onClick={() => navigate("/dashboard/recurring")}
+                onSelect={() => navigate("/dashboard/recurring")}
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
                 <AnimatedRecurringIcon size={16} /> Recurring
               </DropdownMenuItem>
               <DropdownMenuItem
-                onClick={() => navigate("/dashboard/savings")}
+                onSelect={() => navigate("/dashboard/savings")}
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
                 <AnimatedGoalsIcon size={16} /> Savings Goals
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/10" />
               <DropdownMenuItem
-                onClick={() => navigate("/dashboard/profile")}
+                onSelect={() => navigate("/dashboard/profile")}
                 className="cursor-pointer focus:bg-white/10 focus:text-white gap-2"
               >
                 Profile Settings
